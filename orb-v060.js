@@ -93,7 +93,7 @@
     img.alt = '';
     img.setAttribute('aria-hidden', 'true');
     img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
-    img.src = 'photos/orb-anim-v060.webp';
+    img.src = 'photos/orb-anim-v060.webp?v=24';
     motion.append(img);
     for (const v of motion.querySelectorAll('video')) v.hidden = true;
     motion.hidden = false;

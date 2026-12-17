@@ -7,6 +7,9 @@ window.LK_NUDGE = function (root, scene, scale) {
  for (const sel of ['.lk-print-1', '.lk-business-card', '.lk-clip-0', '.lk-clip-1']) {
   const el = q(sel); if (el) el.style.left = (parseFloat(el.style.left) || el.offsetLeft) - dx + 'px';
  }
+ // FF LABS maketa (okrugli dio koji se vrti): malo gore i ulijevo.
+ const mq = q('.lk-maquette');
+ if (mq) { mq.style.left = mq.offsetLeft - 45 * scale + 'px'; mq.style.top = mq.offsetTop - 45 * scale + 'px'; }
  const stone = q('.lk-clay-stone');
  if (stone) {
   stone.style.left = ''; stone.style.left = stone.offsetLeft - dx + 'px';
