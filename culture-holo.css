@@ -15,7 +15,7 @@ html[data-culture-holo] #lk-balanced-table .lk-culture-underprint {
  aspect-ratio: 484 / 646;
  z-index: 0;
  transform: rotate(9deg);
- background: url("photos/culture-56-red-pair.png") center / cover no-repeat;
+ background: url("photos/culture-56-red-pair.webp") center / cover no-repeat;
  box-shadow: .4px 1.1px .8px #1118236c, 1px 2px 2px #11182340;
  pointer-events: none;
 }

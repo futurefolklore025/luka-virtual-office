@@ -1,6 +1,6 @@
 html { background:#25282b; }
 body { isolation:isolate; background:transparent; }
-.ira-table { position:fixed; inset:0; z-index:-1; pointer-events:none; background:#ccd0d2 url("../table-v006-8000-lossless.webp") 22% center / cover no-repeat; }
+.ira-table { position:fixed; inset:0; z-index:-1; pointer-events:none; background:#ccd0d2 url("../table-v006-8000.webp") 22% center / cover no-repeat; }
 body:has(.case-editorial) .nav { background:#24272bf2; color:#fff; }
 body:has(.case-editorial) .nav-location { color:inherit; }
 .case-route[data-project="ira-rumora"] .project-header {
