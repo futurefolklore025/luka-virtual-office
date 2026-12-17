@@ -81,7 +81,8 @@
   const f = forward(heading()), H = bodyH();
   hx = f.x; hy = f.y;
   rx = car.offsetLeft - hx * H * .3; ry = car.offsetTop - hy * H * .3;
-  steerAngle = 0; speed = 0;
+  // ako se auto još kotrlja nakon puštanja, ponovno hvatanje zadržava brzinu i volan (inercija)
+  if (!rolling || Math.abs(speed) < .01) { steerAngle = 0; speed = 0; }
   const frontX = rx + hx * wheelbase(), frontY = ry + hy * wheelbase();
   drag.offX = frontX - (event.clientX - box.left);   // prednja osovina se dovuče do miša
   drag.offY = frontY - (event.clientY - box.top);
