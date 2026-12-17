@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="mammii-v007.css?v=tray-cleanup-20261217">
 <link rel="stylesheet" href="skyn-staklo.css">
 <link rel="stylesheet" href="poem-otisak.css">
-<script src="poem-voznja.js?v=nos-20261217b" defer></script>
+<script src="poem-voznja.js?v=kotaci-20261217c" defer></script>
 <link rel="stylesheet" href="culture-holo.css?v=visible-glint-20261217">
 <script src="culture-holo.js?v=radni-stol" defer></script>
 <link rel="stylesheet" href="supplement-uredaj.css?v=blender-v003">
@@ -468,7 +468,7 @@ c.fillStyle=falloff;c.fillRect(0,floorStart,width,height-floorStart);
 function layout(){
  const viewport=root.clientWidth||pan.clientWidth;if(!viewport)return;
  const previousMax=Math.max(0,home.offsetWidth-viewport),fraction=previousMax?pan.scrollLeft/previousMax:0;
- mobile=viewport<=640;scale=mobile?Math.max(.36,Math.min(.5,viewport/1000)):(planPreview?Math.min(.65,viewport/4400):.65);
+ mobile=false;scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):.65;
  const length=mobile?1600:4000,worldLength=mobile?2000:4400.000095367432;
  const width=worldLength*scale,height=1399.7500303387642*scale;
  home.style.width=width+'px';home.style.height=(2063.8905*scale)+'px';
