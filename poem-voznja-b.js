@@ -38,7 +38,7 @@
   const W = car.offsetWidth, H = car.offsetHeight;
   const fx = -Math.sin(a), fy = Math.cos(a), sx = Math.cos(a), sy = Math.sin(a);
   for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) {
-   const u = i / 3 * H * .46, v = j / 2 * W * .42;
+   const u = i / 3 * H * .46, v = j / 2 * W * .21;
    const px = x + fx * u + sx * v, py = y + fy * u + sy * v;
    for (const shape of shapes) if (footprintDistance(shape, px, py) < 0) return true;
   }
