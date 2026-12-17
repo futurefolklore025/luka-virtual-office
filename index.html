@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="hr"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <script>/* Bez parametara otvori aktualni stol. */(()=>{const q=new URLSearchParams(location.search);if(!q.has('stol')&&!q.has('layout')){q.set('stol','aktualni');q.set('poem','figurica');q.set('layout','plan');history.replaceState(history.state,'',location.pathname+'?'+q+location.hash);}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Luka Kedžo — portfolio</title><style>body{margin:0;background:#11151a}
 #lk-balanced-table .lk-pan{touch-action:pan-x pan-y pinch-zoom}
@@ -141,9 +142,9 @@
 </header>
 <div class="lk-pan" aria-label="Dugi stol — pomakni lijevo ili desno"><div class="lk-home">
 
-<img class="lk-table-render" src="table-v006-8000-lossless.webp" alt="">
+<img class="lk-table-render" src="table-v006-8000.webp" alt="">
 
-<img class="lk-spaghetti-seat" src="photos/spaghetti-topdown-posed.png" alt="Plavosiva stolica Alias Spaghetti 109">
+<img class="lk-spaghetti-seat" src="photos/spaghetti-topdown-posed.webp" alt="Plavosiva stolica Alias Spaghetti 109">
 <div class="lk-studio-light" aria-hidden="true"></div>
 
 <div class="lk-scene">
@@ -154,7 +155,7 @@
  <image data-desktop-src="photos/moment-desktop-phone.webp" data-desktop-x="3507.0000" data-mobile-src="photos/moment-mobile-phone.webp" data-mobile-x="1107.0000" y="-299.8750" width="825.0000" height="1399.7500" preserveAspectRatio="none"/>
 </svg>
 <div class="lk-spring">
- <img src="photos/spring-v002-topdown.png" alt="Stolna lampa Spring">
+ <img src="photos/spring-v002-topdown.webp" alt="Stolna lampa Spring">
  <button class="lk-cord-switch" type="button" aria-label="Svjetlo lampe Spring" title="Prekidač lampe Spring" aria-pressed="false"></button>
 </div>
 
@@ -755,7 +756,7 @@ root.querySelectorAll('[data-media]').forEach(image=>{
  const isPoemMiniature=poemPreview==='figurica'&&image.dataset.media==='print7';
  const isCultureSeated=cultureSeatedPreview&&image.dataset.media==='print9';
  const src=isCultureSeated?'photos/culture-59-red-person.webp':
-  isPoemMiniature?'photos/poem-auto-figurica-v001.png':
+  isPoemMiniature?'photos/poem-auto-figurica-v001.webp':
   isIraPrint?(iraEyesProof?'photos/ira-print-oci.webp':iraYellowPrint):media[image.dataset.media];
  if(isIraPrint)image.alt=iraEyesProof?'Ira Rumora — srebrni lik pred uzorkom očiju':'Ira Rumora — Žuti šešir';
  if(isPoemMiniature)image.alt='A Poem Unfair — crvena figurica na krovu minijaturnog auta';
