@@ -4,6 +4,7 @@
  const pan = document.querySelector('.lk-pan');
  const scene = pan.querySelector('.lk-scene');
  const car = scene.querySelector('.lk-print-7');
+ { const st = document.createElement('style'); st.textContent = '#lk-balanced-table .lk-print-7:focus,#lk-balanced-table .lk-print-7:focus-visible{outline:none}'; document.head.appendChild(st); }
  car.setAttribute('aria-label', 'A Poem Unfair — povuci za vožnju ili koristi strelice');
 
 
@@ -57,13 +58,13 @@
  // da bi skrenuo, mora voziti u luku, a da bi se okrenuo, mora imati prostora.
  // Ako miš povučeš iza autića, vozi unatrag.
  const CAR = {
-  maxSteer: .70,        // rad, najveći zakret prednjih kotača (~40°)
-  steerRate: .0055,     // rad/ms, brzina okretanja volana
-  maxSpeed: .32,        // px/ms naprijed
-  maxReverse: .16,      // px/ms unatrag
-  accel: .0011,         // px/ms²
-  gain: .014,           // brzina po pikselu udaljenosti nosa od miša
-  friction: .0009       // kočenje kad pustiš
+  maxSteer: .95,        // rad, najveći zakret prednjih kotača (~54°)
+  steerRate: .012,      // rad/ms, brzina okretanja volana
+  maxSpeed: 1.1,        // px/ms naprijed
+  maxReverse: .5,       // px/ms unatrag
+  accel: .006,          // px/ms²
+  gain: .03,            // brzina po pikselu udaljenosti nosa od miša
+  friction: .002        // kočenje kad pustiš
  };
  let rx = 0, ry = 0, hx = 0, hy = 1;   // zadnja osovina i smjer
  let steerAngle = 0, speed = 0;
