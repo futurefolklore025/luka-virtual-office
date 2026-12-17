@@ -1,0 +1,54 @@
+// Komentari Luke na raspored stola (desktop). Poziva se na kraju svakog rasporeda iz index.html.
+window.LK_PHONE = window.LK_PHONE || '';   // broj za telefon na stolu, npr. '+385…'
+window.LK_NUDGE = function (root, scene, scale) {
+ const q = s => root.querySelector(s);
+ // 1) Grupa IKEA listovi + vizitka + spajalice + otisak kamena malo ulijevo.
+ const dx = 60 * scale;
+ for (const sel of ['.lk-print-1', '.lk-business-card', '.lk-clip-0', '.lk-clip-1']) {
+  const el = q(sel); if (el) el.style.left = (parseFloat(el.style.left) || el.offsetLeft) - dx + 'px';
+ }
+ const stone = q('.lk-clay-stone');
+ if (stone) { stone.style.left = ''; stone.style.left = stone.offsetLeft - dx + 'px'; }
+
+ // 2) Bomboni: gore, jedan bliže drugome, uz mali uređaj koji mijenja boje.
+ const device = q('.lk-print-3'), candy = q('.lk-bonbons');
+ if (device && candy) {
+  const dw = device.offsetWidth, dh = device.offsetHeight;
+  const dl = parseFloat(device.style.left) || device.offsetLeft, dt = parseFloat(device.style.top) || device.offsetTop;
+  candy.style.left = dl - dw * .33 + 'px';
+  candy.style.top = dt - dh * .08 + 'px';
+  const star = candy.querySelector('.lk-star-candy'), heart = candy.querySelector('.lk-heart-candy');
+  if (star) { star.style.left = '15%'; star.style.top = '42%'; }
+  if (heart) { heart.style.left = '50%'; heart.style.top = '24%'; }
+ }
+
+ // 3) Telefon: klik odmah zove.
+ const phone = q('.lk-contact');
+ if (phone && window.LK_PHONE) phone.setAttribute('href', 'tel:' + window.LK_PHONE.replace(/\s+/g, ''));
+};
+
+// Pleksi kod SKYN-a: može se malo pomaknuti rukom (do ~45 px od početnog mjesta).
+document.addEventListener('DOMContentLoaded', () => {
+ const pane = document.querySelector('#lk-balanced-table .lk-skyn-staklo');
+ if (!pane) return;
+ const MAX = 45;
+ let drag = null, ox = 0, oy = 0;
+ Object.assign(pane.style, { pointerEvents: 'auto', cursor: 'grab', touchAction: 'none' });
+ pane.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  e.stopPropagation();
+  drag = { id: e.pointerId, x: e.clientX - ox, y: e.clientY - oy };
+  try { pane.setPointerCapture(e.pointerId); } catch (_) {}
+  pane.style.cursor = 'grabbing';
+ });
+ pane.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  ox = Math.max(-MAX, Math.min(MAX, e.clientX - drag.x));
+  oy = Math.max(-MAX, Math.min(MAX, e.clientY - drag.y));
+  pane.style.translate = ox + 'px ' + oy + 'px';
+ });
+ const end = e => { if (drag && e.pointerId === drag.id) { drag = null; pane.style.cursor = 'grab'; } };
+ pane.addEventListener('pointerup', end);
+ pane.addEventListener('pointercancel', end);
+ pane.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+});

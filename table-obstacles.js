@@ -3,9 +3,9 @@ function tableFootprints(scene) {
   const shapes = [
     { selector: '.lk-spring', circle: [.589, .5, .283] },
     { selector: '.lk-maquette', circle: [.5, .5, .49] },
-    { selector: '.lk-world-cube-preview', bounds: [.15, .15, .85, .85] },
+    { selector: '.lk-cord-switch', bounds: [0, 0, 1, 1] },
+    { selector: '.lk-v007-tray', bounds: [0, 0, 1, 1] },
     { selector: '.lk-contact', bounds: [.32, .08, .92, .60] },
-    { selector: '.lk-es', bounds: [.06, .12, .94, .88] },
     { selector: '.lk-pikula', bounds: [.07, .12, .93, .88] },
     { selector: '.lk-supplement-device', bounds: [.08, .08, .92, .92] },
     { selector: '.lk-v007-box', bounds: [.065, .26, .462, .835] },

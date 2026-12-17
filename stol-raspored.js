@@ -9,7 +9,7 @@ window.LK_DEFAULT_PLAN=[
  {id:'business-card',n:'Žuta vizitka',x:1232,y:415,w:170,h:110,r:-8,k:'photo'},
  {id:'world',n:'World • print',x:1455,y:275,w:208,h:277,r:-5,k:'photo'},
  {id:'vogue',n:'Vogue Adria',x:1691,y:619,w:619,h:438,r:0,k:'photo'},
- {id:'cube',n:'Mliječni kubus',x:2040,y:361,w:550,h:550,r:0,k:'thing'},
+ {id:'cube',n:'Mliječni kubus',x:2040,y:300,w:550,h:550,r:0,k:'thing'},
  {id:'supplement',n:'Supplement Works',x:2344,y:181,w:275,h:262,r:0,k:'thing'},
  {id:'candy',n:'Bomboni',x:2213,y:233,w:118,h:90,r:0,k:'thing'},
  {id:'mammii',n:'MAMMII • tacna',x:2525,y:638,w:238,h:229,r:3,k:'photo'},

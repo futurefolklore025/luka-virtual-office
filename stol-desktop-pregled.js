@@ -8,7 +8,7 @@
 
  const cube = new Image();
  cube.className = 'lk-world-cube-preview';
- cube.src = 'photos/world-v002-a-desktop-preview.webp';
+ cube.src = 'photos/world-mlijecni-kubus-proba.webp';
  cube.alt = '';
  cube.setAttribute('aria-hidden', 'true');
  // World v002 A crop on the 8000 px base. The scene itself starts at the table edge.
@@ -16,8 +16,8 @@
   position: 'absolute',
   left: '29.63625%',
   top: '3.834375%',
-  width: '13.75%',
-  height: '68.75%',
+  width: '15.15%',
+  height: '60%',
   // The glass cube is a raised tabletop object; keep it above paper/tray layers.
   zIndex: '7',
   filter: 'contrast(1.22) saturate(1.12) drop-shadow(0 2px 3px #26364136)',
