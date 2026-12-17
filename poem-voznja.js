@@ -5,6 +5,23 @@
  const scene = pan.querySelector('.lk-scene');
  const car = scene.querySelector('.lk-print-7');
  { const st = document.createElement('style'); st.textContent = '#lk-balanced-table .lk-print-7:focus,#lk-balanced-table .lk-print-7:focus-visible{outline:none}'; document.head.appendChild(st); }
+ // Vidljivi kotači (sprite ih nema): stražnji stoje, prednji se okreću sa zakretom volana.
+ const wheelEls = [];
+ [['27.5%','24%',false],['72.5%','24%',false],['27.5%','77%',true],['72.5%','77%',true]].forEach(([l,t,front]) => {
+  const w = document.createElement('span');
+  w.setAttribute('aria-hidden','true');
+  w.style.cssText = 'position:absolute;left:'+l+';top:'+t+';width:7.5%;height:15%;margin:-7.5% 0 0 -3.75%;border-radius:28%;background:linear-gradient(90deg,#0b0d10,#2b2f35 50%,#0b0d10);box-shadow:0 0 .6px rgba(255,255,255,.35);pointer-events:none;z-index:2;transform-origin:50% 50%';
+  car.appendChild(w);
+  if (front) wheelEls.push(w);
+ });
+ let shownSteer = null;
+ let pausedVids = [];   // videi se zaustave dok voziš da stranica ne trza
+ car.style.willChange = 'transform, left, top';
+ function showWheels(a){
+  if (shownSteer !== null && Math.abs(a - shownSteer) < .004) return;
+  shownSteer = a;
+  wheelEls.forEach(w => { w.style.transform = 'rotate(' + a + 'rad)'; });
+ }
  car.setAttribute('aria-label', 'A Poem Unfair — povuci za vožnju ili koristi strelice');
 
 
@@ -96,7 +113,7 @@
   const L = wheelbase();
   const frontX = rx + hx * L, frontY = ry + hy * L;
 
-  let targetSpeed = 0, targetSteer = steerAngle;
+  let targetSpeed = 0, targetSteer = drag?.moving ? steerAngle : 0;
   if (drag?.moving) {
    const viewport = pan.getBoundingClientRect();
    const buffer = 42;
@@ -119,6 +136,7 @@
   }
   const ds = CAR.steerRate * dt;
   steerAngle += Math.max(-ds, Math.min(ds, targetSteer - steerAngle));
+  showWheels(steerAngle);
   const rate = drag?.moving ? CAR.accel : CAR.friction;
   const dv = rate * dt;
   speed += Math.max(-dv, Math.min(dv, targetSpeed - speed));
@@ -138,7 +156,7 @@
    place(lim.x, lim.y);
   }
   if (drag?.moving || speed !== 0) rolling = requestAnimationFrame(step);
-  else { last = 0; car.classList.remove('is-driving'); }
+  else { last = 0; car.classList.remove('is-driving'); pausedVids.forEach(v => { try { v.play(); } catch(e){} }); pausedVids = []; }
  }
 
  function roll(){ if (!rolling) { last = 0; rolling = requestAnimationFrame(step); } }
@@ -159,6 +177,8 @@
    startDrive(event);
    try { car.setPointerCapture(event.pointerId); } catch (e) {}
    car.classList.add('is-driving');
+   if (!pausedVids.length) pausedVids = [...document.querySelectorAll('video')].filter(v => !v.paused);
+   pausedVids.forEach(v => v.pause());
    roll();
   }
  });
