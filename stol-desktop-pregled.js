@@ -16,15 +16,15 @@
   position: 'absolute',
   left: '29.63625%',
   top: '3.834375%',
-  width: '15.15%',
-  height: '60%',
+  width: '6.1%',
+  height: '24.2%',
   // The glass cube is a raised tabletop object; keep it above paper/tray layers.
   zIndex: '7',
   filter: 'contrast(1.22) saturate(1.12) drop-shadow(0 2px 3px #26364136)',
   pointerEvents: 'none'
  });
  // Avoid briefly showing the old World print while the cube image loads.
- world.style.opacity = '0';
+ // World print (slika iz Flabbergast World casea) ostaje na stolu; kocka je mali predmet uz njega.
  cube.addEventListener('load', () => {
   world.before(cube);
   let plan = [];

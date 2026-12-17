@@ -2,3 +2,5 @@
 html[data-mammii-final-tray] #lk-balanced-table .lk-print-4 > img[data-media="print4"]{translate:-72% -8%;rotate:3deg;z-index:2}
 html[data-mammii-final-tray] #lk-balanced-table .lk-print-4 > .lk-v007-tray{clip-path:none;mask-image:linear-gradient(to right,#000 61.5%,transparent 65%),linear-gradient(to bottom,#000 82%,transparent 88%);-webkit-mask-image:linear-gradient(to right,#000 61.5%,transparent 65%),linear-gradient(to bottom,#000 82%,transparent 88%);mask-composite:intersect;-webkit-mask-composite:source-in}
 html[data-mammii-final-tray] #lk-balanced-table .lk-print-4 > .lk-v007-polaroids{translate:-28% -9%}
+
+#lk-balanced-table .lk-kamen{position:absolute;display:block;height:auto;z-index:6;transform:translate(-50%,-50%) rotate(8deg);pointer-events:none;filter:drop-shadow(.7px 1.4px .7px #14182266) drop-shadow(2px 3px 2px #14182230)}

@@ -8,7 +8,17 @@ window.LK_NUDGE = function (root, scene, scale) {
   const el = q(sel); if (el) el.style.left = (parseFloat(el.style.left) || el.offsetLeft) - dx + 'px';
  }
  const stone = q('.lk-clay-stone');
- if (stone) { stone.style.left = ''; stone.style.left = stone.offsetLeft - dx + 'px'; }
+ if (stone) {
+  stone.style.left = ''; stone.style.left = stone.offsetLeft - dx + 'px';
+  // Kamen koji je ostavio otisak: leži uz glinenu ploču (izrez iz izvorne slike K-stone-impression-v014).
+  let pebble = scene.querySelector(':scope > .lk-kamen');
+  if (!pebble) {
+   pebble = new Image(); pebble.className = 'lk-kamen'; pebble.alt = ''; pebble.setAttribute('aria-hidden', 'true');
+   pebble.src = 'photos/kamen-izrez-v001.webp'; scene.append(pebble);
+  }
+  const w = stone.offsetWidth, cx = stone.offsetLeft + w * .42, cy = stone.offsetTop + w * .74;
+  pebble.style.width = w * .5 + 'px'; pebble.style.left = cx + 'px'; pebble.style.top = cy + 'px';
+ }
 
  // 2) Bomboni: gore, jedan bliže drugome, uz mali uređaj koji mijenja boje.
  const device = q('.lk-print-3'), candy = q('.lk-bonbons');
