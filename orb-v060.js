@@ -85,8 +85,22 @@
   document.addEventListener('visibilitychange', sync);
   new MutationObserver(sync).observe(home, {attributes: true, attributeFilter: ['hidden']});
   home.addEventListener('pointerdown', sync);
+  // Safari i drugi preglednici bez WebM alfe: ista kugla kao animirani WebP (s alfom), da se kotrlja sama.
+  function animatedFallback() {
+    if (reduced.matches || motion.querySelector('.lk-orb-anim')) return;
+    const img = new Image();
+    img.className = 'lk-orb-anim';
+    img.alt = '';
+    img.setAttribute('aria-hidden', 'true');
+    img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+    img.src = 'photos/orb-anim-v060.webp';
+    motion.append(img);
+    for (const v of motion.querySelectorAll('video')) v.hidden = true;
+    motion.hidden = false;
+    still.hidden = true;
+  }
   detectAlpha().then(supported => {
-    supportsAlpha = supported;
-    sync();
+    supportsAlpha = supported && !/[?&]orbanim=1/.test(location.search);
+    if (supportsAlpha) sync(); else animatedFallback();
   });
 })();
