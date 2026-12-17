@@ -30,6 +30,21 @@
   };
  }
 
+ // Autić ne smije u predmete koje je Luka označio (carBlockers u table-obstacles.js).
+ function blockedAt(x, y, a){
+  if (typeof carBlockers !== 'function') return false;
+  const shapes = carBlockers(scene);
+  if (!shapes.length) return false;
+  const W = car.offsetWidth, H = car.offsetHeight;
+  const fx = -Math.sin(a), fy = Math.cos(a), sx = Math.cos(a), sy = Math.sin(a);
+  for (let i = -3; i <= 3; i++) for (let j = -2; j <= 2; j++) {
+   const u = i / 3 * H * .46, v = j / 2 * W * .42;
+   const px = x + fx * u + sx * v, py = y + fy * u + sy * v;
+   for (const shape of shapes) if (footprintDistance(shape, px, py) < 0) return true;
+  }
+  return false;
+ }
+
  function setAngle(a){
   angle = a;
   car.style.setProperty('--poem-angle', angle + 'rad');
@@ -47,9 +62,12 @@
   const length = Math.max(car.offsetWidth, car.offsetHeight) || 40;
   const maxTurn = Math.abs(distance) / (length * .9);
   const turn = Math.max(-maxTurn, Math.min(maxTurn, steer));
-  setAngle(heading() + (distance < 0 ? -turn : turn));
+  const oldAngle = heading();
+  setAngle(oldAngle + (distance < 0 ? -turn : turn));
   const f = forward(angle);
-  place(car.offsetLeft + f.x * distance, car.offsetTop + f.y * distance);
+  const nx = car.offsetLeft + f.x * distance, ny = car.offsetTop + f.y * distance;
+  if (blockedAt(nx, ny, angle)) { setAngle(oldAngle); return; }
+  place(nx, ny);
  }
 
  // Vožnja kao pravi auto: prednji kotači se okreću (najviše oko 40°) prema mjestu na koje
@@ -127,6 +145,7 @@
   if (speed !== 0) {
    // model bicikla: zadnja osovina ide duž trupa, trup se okreće oko nje
    const dist = speed * dt;
+   const before = { rx, ry, hx, hy };
    const turn = dist * Math.sin(steerAngle) / L;
    rx += hx * dist * Math.cos(steerAngle); ry += hy * dist * Math.cos(steerAngle);
    const h = rotate(hx, hy, turn); hx = h.x; hy = h.y;
@@ -135,7 +154,11 @@
    const lim = limit(c.x, c.y, box);
    if (Math.abs(lim.x - c.x) > .5 || Math.abs(lim.y - c.y) > .5) speed = 0;   // udar u rub stola
    rx += lim.x - c.x; ry += lim.y - c.y;
-   place(lim.x, lim.y);
+   if (blockedAt(lim.x, lim.y, angle)) {   // udar u predmet: ostaje gdje je
+    ({ rx, ry, hx, hy } = before);
+    syncAngle();
+    speed = 0;
+   } else place(lim.x, lim.y);
   }
   if (drag?.moving || speed !== 0) rolling = requestAnimationFrame(step);
   else { last = 0; car.classList.remove('is-driving'); }
