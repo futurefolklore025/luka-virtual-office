@@ -1,0 +1,4 @@
+#lk-balanced-table .lk-clay-stone{position:absolute;display:block;left:33%;top:62.5%;width:5%;aspect-ratio:1;z-index:6;transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(.7px 1.4px .7px #14182266) drop-shadow(2px 3px 2px #14182230);line-height:0;cursor:zoom-in}
+#lk-balanced-table .lk-clay-stone img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#lk-balanced-table[data-layout="mobile"] .lk-clay-stone{left:48.75%;top:76.25%;width:12.5%}
+#lk-balanced-table .lk-clay-stone:focus-visible{outline:2px solid #536c93;outline-offset:3px}

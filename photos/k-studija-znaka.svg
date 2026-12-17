@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" width="21mm" height="49mm" viewBox="0 0 210 490">
+  <title>Luka Kedžo — K, detalj spoja</title>
+  <defs>
+    <path id="k" d="M 11 8 L 21 8 L 21 29 L 22 29 L 43 8 L 53 12 L 29 33 L 54 49 L 44 56 L 27 40 L 21 40 L 21 56 L 11 56 Z"/>
+  </defs>
+  <rect width="210" height="490" fill="#fcfcfb"/>
+  <g fill="#191919" font-family="Helvetica Neue,Helvetica,Arial,sans-serif">
+    <text x="14" y="23" font-size="10.5" letter-spacing=".25">Luka Kedžo</text>
+    <svg x="0" y="158" width="210" height="210" viewBox="14 22 20 20">
+      <use xlink:href="#k" fill="none" stroke="#242424" stroke-width=".105" stroke-linejoin="miter"/>
+    </svg>
+    <path d="M0 158H210 M0 368H210" fill="none" stroke="#b3b3b1" stroke-width=".45"/>
+    <use xlink:href="#k" transform="translate(-2.44 384) scale(1.3125)"/>
+    <rect x="15.935" y="412.875" width="26.25" height="26.25" fill="none" stroke="#888" stroke-width=".6"/>
+    <g font-size="10.5">
+      <text x="92" y="414">Osobni znak</text>
+      <text x="92" y="430">Uvećanje ×8</text>
+    </g>
+    <text x="12" y="482" font-family="Menlo,monospace" font-size="9">21 × 49 mm</text>
+  </g>
+</svg>

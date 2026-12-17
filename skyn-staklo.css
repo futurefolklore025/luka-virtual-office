@@ -1,0 +1,42 @@
+#lk-balanced-table .lk-skyn-staklo {
+ position: absolute;
+ inset: 1.6px 1.6px 1.6px 50%;
+ z-index: 2;
+ pointer-events: none;
+ border-radius: .65px;
+ background: linear-gradient(113deg, #f8fbff28, #eaf3ff18 64%, #fafcff35);
+ -webkit-backdrop-filter: blur(1.9px) saturate(.78);
+ backdrop-filter: blur(1.9px) saturate(.78);
+ box-shadow: inset .5px 0 .65px #f8fcff, inset 0 .35px #fff9,
+             -.45px 0 .6px #344c6d55, .4px .7px .65px #10243940;
+}
+
+#lk-balanced-table[data-layout="mobile"] .lk-skyn-staklo {
+ -webkit-backdrop-filter: blur(1.05px) saturate(.78);
+ backdrop-filter: blur(1.05px) saturate(.78);
+}
+
+html[data-skyn-acetate] #lk-balanced-table .lk-skyn-staklo {
+ inset: 5% -1.5% -3% 44%;
+ transform: rotate(-9deg);
+ border-radius: .55px;
+ background: var(--skyn-acetate-color, linear-gradient(134deg, #ff3b22f2, #f32115ed 65%, #e91e12f2));
+ -webkit-backdrop-filter: none;
+ backdrop-filter: none;
+ mix-blend-mode: multiply;
+ box-shadow: inset .55px .35px var(--skyn-acetate-highlight, #ff5b43c0),
+             inset -.5px -.5px var(--skyn-acetate-edge, #8e1e17d0),
+             .55px .8px 1.15px #191e306b;
+}
+
+html[data-skyn-acetate="plavi"] {
+ --skyn-acetate-color: linear-gradient(134deg, #729fbce8, #517fa5ee 65%, #547c9bed);
+ --skyn-acetate-highlight: #bdedffc2;
+ --skyn-acetate-edge: #234762a6;
+}
+
+html[data-skyn-acetate="ljubicasti"] {
+ --skyn-acetate-color: linear-gradient(134deg, #b995c3e8, #a27aafed 65%, #9076a3ed);
+ --skyn-acetate-highlight: #ead9ffc2;
+ --skyn-acetate-edge: #513b71b6;
+}

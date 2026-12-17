@@ -1,0 +1,41 @@
+html { background:#25282b; }
+body { isolation:isolate; background:transparent; }
+.ira-table { position:fixed; inset:0; z-index:-1; pointer-events:none; background:#ccd0d2 url("../table-v006-8000-lossless.webp") 22% center / cover no-repeat; }
+body:has(.case-editorial) .nav { background:#24272bf2; color:#fff; }
+body:has(.case-editorial) .nav-location { color:inherit; }
+.case-route[data-project="ira-rumora"] .project-header {
+ color:white; --ink:white; --muted:#f1f3f5; --line:#ffffff5c;
+ margin-bottom:22px; background:linear-gradient(180deg,#1c1e2140,#1c20238a 85%,transparent); 
+}
+.case-route[data-project="ira-rumora"] .case-facts dt,
+.case-route[data-project="ira-rumora"] .case-contents a,
+.case-route[data-project="ira-rumora"] .subtitle { color:inherit; }
+.case-route[data-project="ira-rumora"] .project-content { max-width:1100px; margin-inline:auto; background:#f6f7f8e8; }
+.case-route[data-project="ira-rumora"] .case-opening-image { background:transparent; }
+.case-route[data-project="ira-rumora"] .case-opening-image img { box-shadow:1px 3px 4px #12181e40; }
+.case-route[data-project="ira-rumora"] .case-opening-image figcaption { display:table; color:#15181a; background:#f1f2f4ee; padding:3px 8px; margin-top:0; }
+body footer { background:#f5f6f7; }
+@media(max-width:600px){
+ .ira-table { background-position:4% center; }
+ .case-route.case-editorial[data-project="ira-rumora"]>.case-opening-image.portrait { width:calc(100% - 44px);margin:0 auto 34px; }
+ .case-route.case-editorial[data-project="ira-rumora"]>.case-opening-image figcaption { margin-inline:0; }
+ .case-route.case-editorial[data-project="ira-rumora"]>.project-content { width:calc(100% - 32px); }
+}
+
+/* Each chapter sits on its own sheet. The gap reveals the same fixed tabletop. */
+.case-route.case-editorial[data-project="ira-rumora"] > .project-content {
+ background:transparent;
+ padding-inline:0;
+}
+.case-route[data-project="ira-rumora"] .project-content > :is(section:not(:empty),.next-project,.back-work) {
+ background:#f6f7f8f2;
+ padding-inline:var(--gutter);
+}
+.case-route[data-project="ira-rumora"] .project-content > section:not(:empty) {
+ padding-block:24px;
+ margin-bottom:clamp(36px,6vw,72px);
+}
+.case-route[data-project="ira-rumora"] .case-chapter-heading {padding-top:0;}
+@media(max-width:600px){
+ .case-route[data-project="ira-rumora"] .project-content > section:not(:empty) {padding-inline:16px;}
+}

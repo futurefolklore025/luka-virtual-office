@@ -1,0 +1,35 @@
+body.editorial-trial {
+  /* Tonovi studija s naslovnice, razvučeni kroz cijeli uvodni kadar. */
+  --studio-light: linear-gradient(180deg,
+    #1d1e20 0%, #23272a 10%, #313539 19%, #4b4f54 28%,
+    #6c7075 35%, #909499 43%, #b1b5b9 52%, #cbced2 62%,
+    #e0e1e4 74%, #eef0f2 87%, #f8f9fa 95%, #fff 100%);
+  background: var(--studio-light) center top / 100% 580px no-repeat #fff;
+}
+body.editorial-trial .nav {
+  background: linear-gradient(#1d1e20, #23272a);
+  color: #fff;
+  border: 0;
+}
+body.editorial-trial .nav a, body.editorial-trial .nav-location {color: #f3f4f5}
+body.editorial-trial .project-header h1, body.editorial-trial .project-header .subtitle {color: #fff}
+body.editorial-trial .project-header :is(.case-facts,.case-contents) {color: #080a0c; border-color: #20252b44}
+body.editorial-trial .project-header :is(dt,dd,.case-contents a) {color: inherit}
+@media(min-width:601px){
+  body.editorial-trial {background-size: 100% 710px}
+}
+
+body.editorial-trial.vogue-issue {
+  --light-depth: clamp(1580px, 210svh, 2300px);
+  background-color: #fff;
+  background-image:
+    radial-gradient(ellipse 135% 65% at -16% 26%,
+      rgb(61 72 83 / 14%), rgb(61 72 83 / 8%) 46%, transparent 88%),
+    linear-gradient(180deg,
+      #1d1e20 0%, #23272a 3%, #393e43 8%, #616970 15%,
+      #9da5ad 24%, #bac2c8 34%, #cfd5da 47%, #e1e5e8 60%,
+      #edf0f2 72%, #f7f8f9 84%, #fdfdfd 94%, #fff 100%);
+  background-position: center top;
+  background-size: 100% var(--light-depth);
+  background-repeat: no-repeat;
+}

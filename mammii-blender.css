@@ -1,0 +1,28 @@
+/* Approved MAMMII box, v006. Original print remains the clickable DOM image.
+   Same 285 mm square canvas. Box RGBA includes its own physical contact shadow. */
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 {
+ display:block;padding:0;background:none;border:0;outline:0;box-shadow:none;
+ overflow:visible;isolation:isolate;
+}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4::after {display:none}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > img[data-media="print4"] {
+ position:absolute;display:block;left:auto;top:6%;right:3%;bottom:auto;
+ width:59%;height:auto;margin:0;padding:0;z-index:1;
+ object-fit:fill;transform:none;background:none;border:0;outline:.35px solid #eeece9;
+ box-shadow:none;filter:none;
+}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > .lk-mammii-cover,
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > .lk-mammii-metal {display:none}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > img.lk-mammii-blender-layer {
+ position:absolute;display:block;left:-9.87394958%;top:-12.26890756%;right:auto;bottom:auto;
+ width:119.74789916%;height:124.53781513%;max-width:none;margin:0;padding:0;
+ transform:rotate(-3deg);transform-origin:50% 50%;object-fit:fill;
+ pointer-events:none;background:none;border:0;outline:0;box-shadow:none;filter:none;
+}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > .lk-mammii-blender-shadow {z-index:0}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > .lk-mammii-blender-sleeve {z-index:2}
+html[data-mammii-blender] #lk-balanced-table .lk-print-4 > img.lk-mammii-blender-box {
+ left:5.12605042%;top:-17.26890756%;z-index:3;filter:none;
+ /* Compensate for the transparent canvas so the visible box keeps its center. */
+ transform:rotate(-3deg) translate(3.55%,-.72%) scale(1.15);
+}

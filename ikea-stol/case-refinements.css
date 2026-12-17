@@ -1,0 +1,122 @@
+/* Caption ink follows the photograph underneath, without any backing or shadow. */
+.work-index{padding:112px var(--gutter) 88px}
+.work-index-heading{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-bottom:64px}
+.work-index-heading h1{font-size:clamp(60px,7vw,112px);font-weight:400;letter-spacing:-.06em;line-height:1.04;margin:0}
+.work-index-heading>p{font-size:18px;line-height:1.4;margin:12px 0 0;color:var(--muted)}
+.work-index-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px}
+.work-index-image{display:block;aspect-ratio:16/10;overflow:hidden}
+.work-index-image img{display:block;width:100%;height:100%;object-fit:cover;border-radius:0}
+.work-index-card h2{font-size:20px;line-height:1.2;font-weight:400;letter-spacing:-.025em;margin:12px 0 5px}
+.work-index-card>p{font-size:14px;line-height:1.4;color:var(--muted);margin:0}
+.all-works-heading h2>a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media(max-width:600px){
+ .work-index{padding:100px 16px 56px}
+ .work-index-heading{display:block;margin-bottom:32px}
+ .work-index-heading h1{font-size:56px}
+ .work-index-heading>p{font-size:16px;margin-top:16px}
+ .work-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+ .work-index-card h2{font-size:17px;margin-top:10px}
+ .work-index-card>p{font-size:13px}
+}
+.editorial-trial.home-scroll :is(.featured-mammii,.featured-skyn) .featured-meta :is(h3,h3 a,p,.case-entry){color:var(--thumbnail-label-ink,#151515)}
+.editorial-trial.home-scroll .thumbnail-ink-letter{color:var(--thumbnail-label-ink,#151515)}
+/* Editorial rhythm only; typography, source frames and approved device UI are inherited. */
+.editorial-trial .case-route.case-editorial .trial-group{margin-bottom:88px}
+.editorial-trial .trial-group-content>.case-chapter{margin-bottom:40px}
+.editorial-trial .trial-group-content>.case-chapter:last-child{margin-bottom:0}
+.editorial-trial .case-route .trial-group .application-chapter{width:100%;max-width:1280px;margin-inline:0}
+.editorial-trial .case-route .trial-group .case-chapter-copy{margin-top:20px}
+.editorial-trial .case-route .trial-group .case-chapter-copy p{max-width:65ch}
+.editorial-trial .case-route[data-project="klisab"] .trial-phone-single{display:block;width:min(280px,100%);max-width:280px;margin-inline:auto}
+.editorial-trial .case-route[data-project="klisab"] .trial-phone-single>figure{margin:0}
+@media(max-width:600px){
+ .editorial-trial .case-route.case-editorial .trial-group{margin-bottom:56px}
+ .editorial-trial .trial-group-content>.case-chapter{margin-bottom:32px}
+ .editorial-trial .case-route[data-project="klisab"] .trial-phone-single{width:min(280px,100%);margin-inline:auto}
+}
+/* All merged development frames retain their complete source proportions. */
+.editorial-trial .case-route[data-project="klisab"] #case-process .case-media-pair img{aspect-ratio:auto;object-fit:contain;height:auto}
+/* Cooking direction copy uses the available width on desktop. */
+.editorial-trial .case-route[data-project="ikea"] #case-cooking .case-chapter-copy p{max-width:none}
+/* A single white screen for the original film, within the selected phone hardware. */
+.editorial-trial .trial-device-composite{position:relative;width:100%;isolation:isolate}
+.editorial-trial .trial-device-composite>img{display:block;width:100%;height:auto}
+.editorial-trial .trial-device-screen{position:absolute;inset:1.865% 4.46571%;border-radius:15.5% / 7.15%;overflow:hidden;background:#fff}
+.editorial-trial .trial-device-video{width:100%;height:100%;object-fit:cover;background:#fff;display:block}
+.editorial-trial .trial-device-composite>.trial-device-hardware{position:absolute;inset:0;pointer-events:none;clip-path:inset(3.2% 34.9% 92.7% 35.4% round 999px)}
+.editorial-trial .trial-device-figure figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.editorial-trial .trial-device-toggle{font:inherit;line-height:1.5;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;background:none;color:inherit;cursor:pointer;flex:none}
+/* Reserve source proportions before lazy images load, so chapter positions stay fixed. */
+.editorial-trial .case-route:is([data-project="klisab"],[data-project="skyn"],[data-project="flabbergast-culture"],[data-project="ira-rumora"],[data-project="vogue-adria"],[data-project="world-world-app"],[data-project="pet-pak"],[data-project="dubrovnik-summer-festival"],[data-project="final-offer"]) :is(.case-opening-image,.case-media-row) img{aspect-ratio:var(--source-aspect)!important}
+.editorial-trial .case-route:is([data-project="skyn"],[data-project="flabbergast-culture"],[data-project="world-world-app"],[data-project="pet-pak"],[data-project="final-offer"]) .case-film video{aspect-ratio:var(--source-aspect)}
+.editorial-trial .case-route[data-project="klisab"] .case-film-pair video{aspect-ratio:9/16}
+@media(max-width:600px){
+ .editorial-trial .case-route[data-project="klisab"] .case-film-pair img{aspect-ratio:var(--source-aspect)!important}
+}
+/* Supporting set documentation and working material stay quieter than the final images. */
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="ira-rumora"] #case-on-set .case-media-single{width:min(560px,100%);max-width:560px;margin-inline:auto}
+ .editorial-trial .case-route[data-project="ira-rumora"] #case-working-comparison .case-media-single{width:min(880px,100%);max-width:880px;margin-inline:auto}
+}
+/* Equal visible heights from each source ratio; the full photographs remain intact. */
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="vogue-adria"] #case-summer .case-media-trio{grid-template-columns:minmax(0,.8fr) minmax(0,.749866667fr) minmax(0,.75fr)}
+}
+/* World: final imagery first, supporting development and application at a quieter scale. */
+.editorial-trial .case-route[data-project="world-world-app"] .world-name{white-space:nowrap;overflow-wrap:normal}
+.editorial-trial .case-route[data-project="world-world-app"] .world-storyboard{width:100%;max-width:1600px;margin-inline:auto}
+.editorial-trial .world-storyboard-track{overflow-x:auto;overscroll-behavior-x:contain}
+.editorial-trial .world-storyboard-track>img{display:block;width:100%;height:auto;max-height:none}
+.editorial-trial .world-storyboard figcaption{display:flex;justify-content:space-between;gap:12px}
+.editorial-trial .world-storyboard-hint{display:none}
+.editorial-trial .case-route[data-project="world-world-app"] #case-orb .case-film figcaption{margin-inline:0}
+.editorial-trial .case-route[data-project="world-world-app"] #case-application{width:100%;max-width:none;margin-inline:0}
+.editorial-trial .case-route[data-project="world-world-app"]>.case-opening-film figcaption{margin-inline:var(--gutter)}
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="world-world-app"] #case-clay .case-media-single{width:min(660px,100%);max-width:660px;margin-inline:auto}
+ .editorial-trial .case-route[data-project="world-world-app"] #case-orb .case-film{width:min(960px,100%);margin-inline:auto}
+ .editorial-trial .case-route[data-project="world-world-app"] #case-application .actual-browser{width:min(880px,100%)}
+}
+@media(max-width:600px){
+ .editorial-trial .case-route[data-project="world-world-app"] .world-storyboard{width:calc(100% + var(--gutter)*2);margin-inline:calc(-1 * var(--gutter))}
+ .editorial-trial .world-storyboard-track>img{width:calc(400% - 64px);max-width:none}
+ .editorial-trial .world-storyboard-hint{display:inline;white-space:nowrap}
+ .editorial-trial .case-route[data-project="world-world-app"] #case-orb .case-film figcaption{margin-inline:16px}
+}
+/* Pet Pak: the opening film follows the same visible desktop edges as the photographs. */
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="pet-pak"]>.case-opening-film{width:calc(100% - var(--gutter)*2);max-width:none;margin-inline:var(--gutter)}
+ .editorial-trial .case-route[data-project="pet-pak"]>.case-opening-film figcaption{margin-inline:0}
+}
+
+/* DLJI: complete poster frames share a visible height at their existing modest scale. */
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="dubrovnik-summer-festival"] #case-application .case-media-pair{grid-template-columns:minmax(0,557fr) minmax(0,558fr)}
+}
+
+.editorial-trial .case-route[data-project="final-offer"]>.case-opening-film figcaption{margin-inline:var(--gutter)}
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="final-offer"] .final-offer-reveal{width:min(600px,100%);max-width:600px;margin-inline:auto}
+}
+
+/* A Poem Unfair: original photographs retain their proportions at equal desktop height. */
+.editorial-trial .case-route[data-project="a-poem-unfair"] :is(.case-opening-image,.case-media-row) img{aspect-ratio:var(--source-aspect)!important}
+.editorial-trial .case-route[data-project="a-poem-unfair"] .case-film video{aspect-ratio:var(--source-aspect)}
+@media(min-width:601px){
+ .editorial-trial .case-route[data-project="a-poem-unfair"] #case-photographs .case-media-pair{grid-template-columns:minmax(0,16fr) minmax(0,9fr)}
+ .editorial-trial .case-route[data-project="a-poem-unfair"] #case-script .case-media-single{width:min(600px,100%);max-width:600px;margin-inline:auto}
+}
+@media(max-width:600px){
+ .editorial-trial .case-route[data-project="final-offer"] .final-offer-reveal{width:calc(100% + var(--gutter)*2);max-width:none;margin-inline:calc(-1 * var(--gutter))}
+}
+
+/* ONE.618 uses the approved portrait-film dimensions and shared case grid. */
+.editorial-trial .case-route[data-project="one618"]>.case-opening-film{width:min(640px,calc(72svh * .8),calc(100% - var(--gutter)*2));margin:0 auto 48px}
+.editorial-trial .case-route[data-project="one618"]>.case-opening-film video{width:100%;height:auto;object-fit:contain;aspect-ratio:4/5}
+.editorial-trial .case-route[data-project="one618"]>.case-opening-film figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:12px 0 0}
+.editorial-trial .case-route[data-project="one618"] .film-sound-toggle{appearance:none;white-space:nowrap;font-family:inherit;font-size:14px;line-height:1.4;min-height:36px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:4px 0;cursor:pointer}
+.editorial-trial .featured-one618 .featured-meta{color:#fff}
+@media(max-width:600px){
+ .editorial-trial .case-route[data-project="one618"]>.case-opening-film{width:100%;max-width:none;margin:0 0 40px}
+ .editorial-trial .case-route[data-project="one618"]>.case-opening-film figcaption{margin:10px 16px 0}
+}

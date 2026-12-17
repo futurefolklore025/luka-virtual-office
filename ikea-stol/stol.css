@@ -1,0 +1,322 @@
+html {background:#d9dad9}
+body {isolation:isolate;background:transparent}
+.table-glass {position:fixed;inset:-22px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(247,245,240,.32),rgba(248,246,242,.22) 63%,rgba(248,247,244,.28)),
+  url('../table-v006-8000-lossless.webp') 19.35% 78% / auto 255% no-repeat;
+  background-color:#d6d7d7;filter:blur(7px) saturate(.48)}
+body:has(.case-editorial) .nav {background:transparent;backdrop-filter:none}
+.nav::before {content:'';position:absolute;inset:0 0 -18px;z-index:-1;pointer-events:none;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  mask-image:linear-gradient(black 55%,transparent)}
+#main, footer, .case-route[data-project="ikea"] :is(.project-header,.project-content,.project-overview,.case-chapter,.case-chapter-heading,.case-facts,.case-contents,.case-chapter-copy,.decisions,.credits,.next-project,figcaption) {background-color:transparent}
+
+/* Contour of the 968 × 1988 FRILLESBO handset export. */
+.case-route[data-project="ikea"] .phone-composite {
+  clip-path: inset(3% 4.65% 5.65% 6% round 11.4% / 5.55%);
+}
+
+.case-route[data-project="ikea"], body:has(.case-route[data-project="ikea"]) footer {
+  --line: rgba(41, 46, 49, .43);
+}
+
+
+
+.case-route.case-editorial[data-project="ikea"] > .case-opening-film {
+ width:min(440px,52svh,calc(100% - var(--gutter)*2));max-width:none;margin:20px auto 0;
+}
+.case-route[data-project="ikea"] > .case-opening-film figcaption {margin:14px 0 0}
+.tonstad-device {
+ position:relative;box-sizing:border-box;width:100%;aspect-ratio:174.1/250.6;
+ border-radius:5.4% / 3.75%;background:linear-gradient(116deg,#252628,#131415 46%,#17181a);
+ box-shadow:inset 0 0 0 1px #a5a8aa,inset 0 0 0 2px #484a4d,0 1.5px 0 1px #606266,0 3px 4px #24272a35,1px 9px 16px -6px #32353740;
+}
+.tonstad-device::before {
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 50% 4.2%,#334052 0 .45%,#121517 .5% .7%,transparent .85%),
+ radial-gradient(circle at 50% 95.75%,#1d1e20 0 2.45%,#626568 2.55%,#353639 2.7%,transparent 2.8%);
+}
+.tonstad-device::after {
+ content:"";position:absolute;bottom:8.55%;left:5.25%;width:89.5%;aspect-ratio:3;
+ background:#18191a url('assets/tonstad-kadrovi.jpg') center/contain no-repeat;pointer-events:none;
+}
+.tonstad-device > :is(img,video) {
+ position:absolute;display:block;top:8.55%;left:5.25%;width:89.5%;height:auto;
+ aspect-ratio:1;object-fit:contain;max-height:none;
+}
+[data-mockup="monitor"] .tonstad-device {
+ aspect-ratio:497/501.5;border-radius:1%;background:linear-gradient(155deg,#393a3b,#212224 75%);
+ box-shadow:inset 0 1px 1px #777,0 2px 0 #141517,1px 6px 6px #282d3038;
+}
+[data-mockup="monitor"] .tonstad-device > :is(img,video) {width:95.7%;top:2%;left:2.15%}
+[data-mockup="monitor"] .tonstad-device::before {
+ inset:auto 4% 1.2% auto;width:12%;height:.45%;background:repeating-linear-gradient(90deg,#777 0 6%,transparent 6% 20%);
+}
+[data-mockup="monitor"] .tonstad-device::after {
+ inset:auto 2.35% 1.22% auto;width:.5%;height:.45%;background:#a2b795;
+}
+[data-mockup="print"] .tonstad-device {
+ aspect-ratio:1;border-radius:0;background:#f8f8f5;transform:rotate(-1.6deg);
+ box-shadow:0 1px 0 #b5b7b4,0 2px 2px #17191c28,2px 7px 8px -4px #34383c45;
+}
+[data-mockup="print"] .tonstad-device > :is(img,video){top:3.3%;left:3.3%;width:93.4%}
+[data-mockup="print"] .tonstad-device::after,[data-mockup="print"] .tonstad-device::before {display:none}
+.tonstad-device video:fullscreen {position:static;width:100%;height:100%;background:#000}
+
+[data-mockup="fold"] .case-route.case-editorial[data-project="ikea"] > .case-opening-film {
+ width:min(820px,calc(100% - var(--gutter)*2));margin-top:24px;
+}
+.tonstad-device.foldable-device {
+ aspect-ratio:2/1.025; border-radius:3% / 5.85%;
+ background:linear-gradient(90deg,#363737,#232426 1.5%,#202123 48.8%,#424446 49.3%,#18191b 49.7%,#838687 50%,#202123 50.35%,#353639 50.8%,#212224 51.4%,#222325 98.5%,#363739);
+ box-shadow:inset 0 0 0 1px #999c9c,inset 0 -2px 1px #585a5c,0 2px 1px #44474a,0 4px 5px #30333638,4px 14px 18px -9px #20242660;
+}
+.tonstad-device.foldable-device::before {
+ z-index:1;inset:1.6% 48.9% 1.6% 48.9%;pointer-events:none;border-radius:20%;
+ background:linear-gradient(180deg,#818384 0%,#202124 5%,transparent 14% 86%,#27282a 95%,#909192 100%);
+}
+.tonstad-device.foldable-device::after{display:none}
+.tonstad-device.foldable-device > video {top:4.15%;left:1.35%;width:47%}
+.tonstad-frames {position:absolute;top:4.15%;right:1.35%;width:47%;aspect-ratio:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:2px;background:#28292b}
+.tonstad-frames button {appearance:none;margin:0;padding:0;border:0;background:transparent;cursor:pointer;min-width:0;min-height:0}
+.tonstad-frames button:focus-visible {outline:2px solid white;outline-offset:-3px;z-index:1}
+.tonstad-frames img {display:block;width:100%;height:100%;object-fit:contain}
+
+@media (max-width: 700px) {
+  .tonstad-device.foldable-device {
+    aspect-ratio: 1;
+    border-radius: 5%;
+    background: linear-gradient(120deg,#38393a,#212224 38%,#2b2c2d);
+    box-shadow: inset 0 0 0 1px #999c9c,0 2px 0 #4e5051,0 3px 0 #18191a,0 4px 0 #888b8c,1px 9px 14px -5px #24272b55;
+  }
+  .tonstad-device.foldable-device::before {
+    inset: 5% auto 5% .6%;
+    width: .9%;
+    border-radius: 2px;
+    background: linear-gradient(90deg,#363839,#888b8b,#444648);
+  }
+  .tonstad-device.foldable-device > video {
+    top: 2.5%;
+    left: 2.5%;
+    width: 95%;
+  }
+  .foldable-device .tonstad-frames {display: none}
+}
+
+.ikea-pip-screen.ikea-pip-nasinge {
+  border-radius: clamp(12px, 1.6vw, 22px);
+}
+
+.ikea-pip-nasinge {container-type:inline-size}
+.ikea-pip-nasinge picture {clip-path:inset(18.5% 90.2% 0 3%)}
+.nasinge-head,.nasinge-details,.nasinge-crumbs {
+  font-family:Arial,Helvetica,sans-serif;color:#131313;letter-spacing:normal;text-align:left;
+}
+.nasinge-head {
+  position:absolute;inset:0 3.3% auto;height:10.8%;display:flex;align-items:center;
+  justify-content:space-between;gap:2%;font-size:1.04cqw;font-weight:600;
+}
+.nasinge-head img.nasinge-brand {display:block;width:7.45%;height:auto;flex:none}
+.nasinge-nav,.nasinge-tools,.nasinge-search {display:flex;align-items:center;white-space:nowrap}
+.nasinge-nav {gap:2.1cqw}
+.nasinge-tools {gap:1.45cqw}
+.pip-icon {display:block;width:1.55cqw;height:1.55cqw;flex:none}
+.nasinge-head .pip-icon-menu {display:none}
+.nasinge-search {padding:1.15cqw 1.5cqw;border-radius:4cqw;background:#f5f5f5;gap:.8cqw;flex:1;font-weight:400}
+.nasinge-crumbs {position:absolute;top:11.2%;left:3.3%;font-size:.92cqw}
+.nasinge-details {
+  position:absolute;left:62.1%;right:2.4%;top:18.75%;
+  display:flex;flex-direction:column;align-items:flex-start;line-height:1.22;font-size:1.12cqw;
+}
+.nasinge-details u {font-size:1.02cqw}
+.nasinge-blue,.nasinge-price {color:#005a91}
+.nasinge-details strong,.nasinge-details small,.nasinge-rating,.nasinge-choice {margin-top:.75cqw}
+.nasinge-details small {font-size:.9cqw}
+.nasinge-details .nasinge-price {font-size:2.18cqw;line-height:1}
+.nasinge-price sup {font-size:.55em;vertical-align:top}
+.nasinge-choice {padding-top:.7cqw}
+.nasinge-swatches {margin:.4cqw 0 .85cqw;width:10cqw;height:5cqw;background:url('assets/ikea-nasinge-pip-desktop.webp') -61.9cqw -38.25cqw /100cqw auto no-repeat}
+.nasinge-order {display:flex;align-self:stretch;gap:.6cqw;margin-top:1cqw;text-align:center;font-size:1.05cqw}
+.nasinge-order span,.nasinge-order b {border-radius:4cqw;padding:1.35cqw}
+.nasinge-order span {border:1px solid #bbb}
+.nasinge-order b {flex:1;background:#0058a3;color:white}
+@media (max-width:600px) {
+  .ikea-pip-nasinge :is(.nasinge-crumbs,.nasinge-details,.nasinge-search,.nasinge-nav,.nasinge-tools span) {display:none}
+  .ikea-pip-nasinge .nasinge-head {position:static;height:auto;padding:16px 18px;gap:12px}
+  .nasinge-head img.nasinge-brand {width:80px}
+  .nasinge-tools {gap:clamp(12px,4cqw,18px)}
+  .nasinge-tools .pip-icon {width:19px;height:19px;display:block}
+}
+
+body:has(.case-route[data-project="final-offer"]) .table-glass {
+  background-position:65% 77%;
+}
+.case-route[data-project="final-offer"] {
+  --line:rgba(48,55,61,.38);
+}
+.case-route[data-project="final-offer"] :is(.project-header,.project-content,.project-overview,.case-chapter,.case-chapter-heading,.case-facts,.case-contents,.case-chapter-copy,.decisions,.credits,figcaption) {background-color:transparent}
+
+/* The board still is 608 × 760. The visible crop begins at y=112;
+   the 512 × 288 display starts at (46,197) in the original. */
+.case-route.case-editorial[data-project="final-offer"] > .case-opening-film {
+  width:min(740px,87svh,calc(100% - 2 * var(--gutter)));
+  margin-inline:auto;
+}
+.final-offer-board-screen {
+  position:relative;
+  aspect-ratio:608/544;
+  background: url('assets/final-offer-board-screen.png') center 51.85185% / 100% auto no-repeat;
+}
+.case-route[data-project="final-offer"] .final-offer-board-screen > video {
+  position:absolute;
+  left:7.56579%;
+  top:15.625%;
+  width:84.21053%;
+  height:52.94118%;
+  object-fit:contain;
+}
+.editorial-trial .case-route[data-project="final-offer"] > .case-opening-film figcaption {margin-inline:0}
+.case-route[data-project="final-offer"] .final-offer-board-screen > video:fullscreen {
+  position:static;width:100%;height:100%;background:#000;
+}
+
+/* Apple 11-inch MacBook Air, October 2010. The photo and the film share
+   one coordinate system, including when the mobile view trims the base. */
+[data-mockup="air"] .case-route[data-project="final-offer"] > .case-opening-film {
+  width:min(770px,92svh,calc(100% - 2 * var(--gutter)));
+}
+.air-stage {position:relative;isolation:isolate;padding:1% 0 2%}
+.air-computer {position:relative;width:100%;aspect-ratio:600/372}
+.air-computer::before {
+  content:"";position:absolute;inset:0;
+  background:url('assets/macbook-air-11-2010.png') 48.485% 44.318% / 122% auto no-repeat;
+  clip-path:polygon(15.3% 1.6%,84.4% 1.6%,85.9% 2.2%,87.1% 3.8%,87.8% 6.1%,87.8% 76.8%,88.7% 77.5%,99.2% 95.1%,99% 96.6%,96.8% 97.9%,3.8% 97.9%,1.4% 97%,.85% 95.9%,1% 95%,11.6% 77%,12.25% 76.8%,12.25% 6.1%,12.7% 4.1%,13.7% 2.4%);
+}
+.air-stage::before {
+  content:"";position:absolute;left:2%;right:2%;bottom:3.3%;height:2.6%;
+  border-radius:50%;background:#24282b55;filter:blur(4px);
+}
+.case-route[data-project="final-offer"] .air-computer > video {
+  position:absolute;left:17%;top:8.55%;width:65.85%;height:60.5%;
+  object-fit:contain;background:#121313;
+}
+.case-route[data-project="final-offer"] .air-computer > video:fullscreen {
+  position:static;width:100%;height:100%;background:#000;
+}
+@media (max-width:600px) {
+  [data-mockup="air"] .case-route[data-project="final-offer"] > .case-opening-film {width:100%;max-width:none}
+  .air-stage {overflow:hidden;aspect-ratio:1.29;padding:0}
+  .air-computer {width:144%;left:-22%}
+  .air-stage::before {display:none}
+  [data-mockup="air"] .case-route[data-project="final-offer"] > .case-opening-film figcaption {margin-inline:var(--gutter)}
+}
+
+/* The landscape film is centered within each half of the open device. */
+.case-route[data-project="final-offer"] .foldable-device {
+  aspect-ratio:2.5;
+}
+.case-route[data-project="final-offer"] .foldable-device > video,
+.case-route[data-project="final-offer"] .foldable-device .tonstad-frames {
+  top:50%;
+  transform:translateY(-50%);
+  aspect-ratio:16/9;
+}
+.case-route[data-project="final-offer"] .foldable-device > video {
+  clip-path:inset(0 round 2px);
+}
+@media (max-width:700px) {
+  .case-route[data-project="final-offer"] .foldable-device {aspect-ratio:1.75}
+  .case-route[data-project="final-offer"] .foldable-device > video {border-radius:3% / 5.3%}
+}
+.case-route[data-project="final-offer"] .foldable-device > video:fullscreen {
+  position:static;transform:none;width:100%;height:100%;clip-path:none;border-radius:0;
+}
+
+/* The orthographic Blender camera gives the live film and chapter strip
+   the same two screen axes as the rendered tablet. */
+@media (min-width:701px) {
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] > .case-opening-film {
+    width:min(1120px,calc(100% - 2 * var(--gutter)));
+  }
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] .foldable-device {
+    aspect-ratio:1440 / 900;
+    border-radius:0;
+    box-shadow:none;
+    background:url("assets/final-offer-keyboard.jpg") center / cover no-repeat;
+  }
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] .foldable-device::before {display:none}
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] .foldable-device > video:not(:fullscreen),
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] .foldable-device .tonstad-frames {
+    width:45.18984%;
+    height:auto;
+    right:auto;
+    clip-path:none;
+    border-radius:0;
+    transform-origin:0 0;
+    transform:matrix(0.9996668,0.0258141,-0.0136277,0.9778906,0,0);
+  }
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] .foldable-device > video:not(:fullscreen) {
+    left:28.40601%;
+    top:8.43714%;
+  }
+  [data-mockup="keyboard"] .case-route[data-project="final-offer"] .foldable-device .tonstad-frames {
+    left:28.05612%;
+    top:48.60793%;
+    aspect-ratio:64 / 9;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:1fr;
+    gap:0;
+    background:#17181b;
+  }
+  [data-mockup="keyboard"] .tonstad-frames button {padding-right:1.2%}
+}
+
+.case-route[data-project="final-offer"] .next-project {
+  grid-template-columns: minmax(0, 1fr) clamp(160px, 30vw, 310px) 44px;
+  gap: clamp(14px, 3vw, 36px);
+  padding-block: 22px;
+  min-height: 110px;
+  color: inherit;
+  text-decoration: none;
+}
+.case-route[data-project="final-offer"] .next-project .label {
+  display: block;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.case-route[data-project="final-offer"] .next-project h2 {
+  margin: 8px 0 0;
+  font-size: clamp(25px, 3vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -.045em;
+}
+.case-route[data-project="final-offer"] .next-project p {
+  margin: 7px 0 0;
+  font-size: clamp(14px, 1.35vw, 18px);
+  line-height: 1.3;
+}
+.case-route[data-project="final-offer"] .next-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.next-project-arrow {
+  justify-self: end;
+  font: 400 28px/1 system-ui, sans-serif;
+  transition: transform 160ms ease;
+}
+.case-route[data-project="final-offer"] .next-project:is(:hover, :focus-visible) .next-project-arrow {
+  transform: translateX(4px);
+}
+@media (max-width: 600px) {
+  .case-route[data-project="final-offer"] .next-project {
+    grid-template-columns: minmax(0, 1fr) clamp(64px, 24vw, 126px) 20px;
+    gap: 10px;
+    padding-block: 16px;
+  }
+  .case-route[data-project="final-offer"] .next-project h2 { font-size: clamp(20px, 5.6vw, 27px); }
+  .next-project-arrow { font-size: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-project-arrow { transition: none; }
+}

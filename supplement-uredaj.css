@@ -1,0 +1,74 @@
+#lk-balanced-table .lk-supplement-device {
+ z-index: 3;
+ pointer-events: none;
+}
+
+#lk-balanced-table .lk-supplement-device::before {
+ display: none;
+}
+
+#lk-balanced-table .lk-supplement-layer {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+}
+
+.lk-supplement-housing { z-index: 2; }
+.lk-supplement-glass { z-index: 3; }
+
+/* Normalized from the projected master screen corners in registration.json. */
+#lk-balanced-table .lk-supplement-screen {
+ position: absolute;
+ left: 36.94341%;
+ top: 30.85130%;
+ width: 44.09455%;
+ height: 28.44571%;
+ transform-origin: top left;
+ transform: rotate(-2deg);
+ overflow: hidden;
+ padding: 0;
+ border: 0;
+ border-radius: 4.29% / 6.96%;
+ background: #070707;
+ box-shadow: 0 0 0 .45px #323332a8;
+ z-index: 1;
+ cursor: pointer;
+ pointer-events: auto;
+}
+
+#lk-balanced-table .lk-supplement-screen :is(img, video, .lk-supplement-color) {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ pointer-events: none;
+}
+
+#lk-balanced-table .lk-supplement-screen .lk-supplement-palette {
+ object-fit: contain;
+}
+
+#lk-balanced-table .lk-supplement-control {
+ position: absolute;
+ width: 8.6%;
+ height: 13%;
+ padding: 0;
+ border: 0;
+ border-radius: 24%;
+ background: transparent;
+ transform: translate(-50%, -50%);
+ z-index: 4;
+ cursor: pointer;
+ pointer-events: auto;
+}
+
+.lk-supplement-color-key { left: 68.82436%; top: 63.48082%; }
+.lk-supplement-mark-key { left: 77.90973%; top: 63.14843%; }
+
+#lk-balanced-table :is(.lk-supplement-screen, .lk-supplement-control):focus-visible {
+ outline: 1.5px solid white;
+ outline-offset: -2px;
+ z-index: 5;
+}
