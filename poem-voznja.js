@@ -4,28 +4,11 @@
  const pan = document.querySelector('.lk-pan');
  const scene = pan.querySelector('.lk-scene');
  const car = scene.querySelector('.lk-print-7');
+ car.setAttribute('aria-label', 'A Poem Unfair — povuci ili koristi strelice za vožnju, klikni za otvaranje');
  { const st = document.createElement('style'); st.textContent = '#lk-balanced-table .lk-print-7:focus,#lk-balanced-table .lk-print-7:focus-visible{outline:none}'; document.head.appendChild(st); }
- // Vidljivi kotači (sprite ih nema): stražnji stoje, prednji se okreću sa zakretom volana.
- const wheelEls = [];
- [['27.5%','24%',false],['72.5%','24%',false],['27.5%','77%',true],['72.5%','77%',true]].forEach(([l,t,front]) => {
-  const w = document.createElement('span');
-  w.setAttribute('aria-hidden','true');
-  w.style.cssText = 'position:absolute;left:'+l+';top:'+t+';width:7.5%;height:15%;margin:-7.5% 0 0 -3.75%;border-radius:28%;background:linear-gradient(90deg,#0b0d10,#2b2f35 50%,#0b0d10);box-shadow:0 0 .6px rgba(255,255,255,.35);pointer-events:none;z-index:2;transform-origin:50% 50%';
-  car.appendChild(w);
-  if (front) wheelEls.push(w);
- });
- let shownSteer = null;
- let pausedVids = [];   // videi se zaustave dok voziš da stranica ne trza
- car.style.willChange = 'transform, left, top';
- function showWheels(a){
-  if (shownSteer !== null && Math.abs(a - shownSteer) < .004) return;
-  shownSteer = a;
-  wheelEls.forEach(w => { w.style.transform = 'rotate(' + a + 'rad)'; });
- }
- car.setAttribute('aria-label', 'A Poem Unfair — povuci za vožnju ili koristi strelice');
-
 
  let drag = null;
+ let frame = 0;
  let ignoreClickUntil = 0;
  let angle = null;
 
@@ -35,8 +18,6 @@
   if(value.trim().endsWith('rad'))return parseFloat(value)||0;
   return (parseFloat(getComputedStyle(car).getPropertyValue('--print-angle'))||0)*Math.PI/180;
  }
- // Kut 0 znači da autić gleda prema dolje (+y), kao i do sada.
- const forward = a => ({x: -Math.sin(a), y: Math.cos(a)});
 
  function limit(x, y, box) {
   const a=heading(),c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a));
@@ -48,123 +29,55 @@
   };
  }
 
- function setAngle(a){
-  angle = a;
-  car.style.setProperty('--poem-angle', angle + 'rad');
- }
-
- function place(x, y){
+ function moveTo(x, y, turnLimit = Math.PI) {
   const box = scene.getBoundingClientRect();
+  const dx = x - car.offsetLeft;
+  const dy = y - car.offsetTop;
+  if (Math.hypot(dx, dy) >= .9) {
+   angle ??= heading();
+   const wanted = Math.atan2(dy, dx) - Math.PI / 2;
+   const difference = Math.atan2(Math.sin(wanted - angle), Math.cos(wanted - angle));
+   angle += Math.max(-turnLimit, Math.min(turnLimit, difference));
+   car.style.setProperty('--poem-angle', angle + 'rad');
+  }
   ({x, y} = limit(x, y, box));
   car.style.setProperty('--poem-x', x / box.width * 100 + '%');
   car.style.setProperty('--poem-y', y / box.height * 100 + '%');
  }
 
- // Pomak po smjeru autića; okretanje je proporcionalno prijeđenom putu.
- function advance(distance, steer){
-  const length = Math.max(car.offsetWidth, car.offsetHeight) || 40;
-  const maxTurn = Math.abs(distance) / (length * .9);
-  const turn = Math.max(-maxTurn, Math.min(maxTurn, steer));
-  setAngle(heading() + (distance < 0 ? -turn : turn));
-  const f = forward(angle);
-  place(car.offsetLeft + f.x * distance, car.offsetTop + f.y * distance);
- }
-
- // Vožnja kao pravi auto: prednji kotači se okreću (najviše oko 40°) prema mjestu na koje
- // vučeš autić za nos, a autić se kreće samo u smjeru kotača. Zato ne klizi bočno:
- // da bi skrenuo, mora voziti u luku, a da bi se okrenuo, mora imati prostora.
- // Ako miš povučeš iza autića, vozi unatrag.
- const CAR = {
-  maxSteer: .95,        // rad, najveći zakret prednjih kotača (~54°)
-  steerRate: .012,      // rad/ms, brzina okretanja volana
-  maxSpeed: 1.1,        // px/ms naprijed
-  maxReverse: .5,       // px/ms unatrag
-  accel: .006,          // px/ms²
-  gain: .03,            // brzina po pikselu udaljenosti nosa od miša
-  friction: .002        // kočenje kad pustiš
- };
- let rx = 0, ry = 0, hx = 0, hy = 1;   // zadnja osovina i smjer
- let steerAngle = 0, speed = 0;
- let rolling = 0, last = 0;
-
- const bodyH = () => car.offsetHeight || 40;
- const wheelbase = () => bodyH() * .6;
- const centerOf = () => ({ x: rx + hx * bodyH() * .3, y: ry + hy * bodyH() * .3 });
- const syncAngle = () => setAngle(Math.atan2(-hx, hy));
- const rotate = (x, y, a) => ({ x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) });
- const angleBetween = (ax, ay, bx, by) => Math.atan2(ax * by - ay * bx, ax * bx + ay * by);
-
- function startDrive(event){
+ function drive(now) {
+  frame = 0;
+  if (!drag?.moving) return;
+  const elapsed = Math.min(32, drag.lastFrame ? now - drag.lastFrame : 0);
+  drag.lastFrame = now;
+  const viewport = pan.getBoundingClientRect();
+  const buffer = 42;
+  const direction = drag.x < viewport.left + buffer ? -1 :
+   drag.x > viewport.right - buffer ? 1 : 0;
+  pan.scrollLeft += direction * elapsed * .36;
   const box = scene.getBoundingClientRect();
-  const f = forward(heading()), H = bodyH();
-  hx = f.x; hy = f.y;
-  rx = car.offsetLeft - hx * H * .3; ry = car.offsetTop - hy * H * .3;
-  steerAngle = 0; speed = 0;
-  const frontX = rx + hx * wheelbase(), frontY = ry + hy * wheelbase();
-  drag.offX = frontX - (event.clientX - box.left);   // prednja osovina se dovuče do miša
-  drag.offY = frontY - (event.clientY - box.top);
+  const target = limit(drag.x - box.left + drag.offsetX, drag.y - box.top + drag.offsetY, box);
+  // Smooth the first movement and turn instead of snapping to the latest pointer event.
+  const follow = 1 - Math.exp(-elapsed / 92);
+  drag.positionX += (target.x - drag.positionX) * follow;
+  drag.positionY += (target.y - drag.positionY) * follow;
+  moveTo(drag.positionX, drag.positionY, elapsed * .0028);
+  frame = requestAnimationFrame(drive);
  }
-
- function step(now){
-  rolling = 0;
-  const dt = Math.min(40, last ? now - last : 16);
-  last = now;
-  const box = scene.getBoundingClientRect();
-  const L = wheelbase();
-  const frontX = rx + hx * L, frontY = ry + hy * L;
-
-  let targetSpeed = 0, targetSteer = drag?.moving ? steerAngle : 0;
-  if (drag?.moving) {
-   const viewport = pan.getBoundingClientRect();
-   const buffer = 42;
-   const dir = drag.x < viewport.left + buffer ? -1 : drag.x > viewport.right - buffer ? 1 : 0;
-   pan.scrollLeft += dir * dt * .36;
-   const k = Math.exp(-dt / 350);
-   drag.offX *= k; drag.offY *= k;
-   const dx = drag.x - box.left + drag.offX - frontX, dy = drag.y - box.top + drag.offY - frontY;
-   const dist = Math.hypot(dx, dy);
-   if (dist > 2) {
-    // cilj ispred ili iza (s obzirom na smjer autića)
-    const sign = (hx * dx + hy * dy) >= 0 ? 1 : -1;
-    const err = angleBetween(hx, hy, dx * sign, dy * sign);
-    targetSteer = Math.max(-CAR.maxSteer, Math.min(CAR.maxSteer, err));
-    const w = rotate(hx, hy, steerAngle);             // smjer kotača
-    const align = Math.max(0, (w.x * dx * sign + w.y * dy * sign) / dist);
-    const cap = sign > 0 ? CAR.maxSpeed : CAR.maxReverse;
-    targetSpeed = sign * Math.min(cap, dist * CAR.gain) * (.25 + .75 * align);
-   }
-  }
-  const ds = CAR.steerRate * dt;
-  steerAngle += Math.max(-ds, Math.min(ds, targetSteer - steerAngle));
-  showWheels(steerAngle);
-  const rate = drag?.moving ? CAR.accel : CAR.friction;
-  const dv = rate * dt;
-  speed += Math.max(-dv, Math.min(dv, targetSpeed - speed));
-  if (!drag?.moving && Math.abs(speed) < .004) speed = 0;
-
-  if (speed !== 0) {
-   // model bicikla: zadnja osovina ide duž trupa, trup se okreće oko nje
-   const dist = speed * dt;
-   const turn = dist * Math.sin(steerAngle) / L;
-   rx += hx * dist * Math.cos(steerAngle); ry += hy * dist * Math.cos(steerAngle);
-   const h = rotate(hx, hy, turn); hx = h.x; hy = h.y;
-   syncAngle();
-   const c = centerOf();
-   const lim = limit(c.x, c.y, box);
-   if (Math.abs(lim.x - c.x) > .5 || Math.abs(lim.y - c.y) > .5) speed = 0;   // udar u rub stola
-   rx += lim.x - c.x; ry += lim.y - c.y;
-   place(lim.x, lim.y);
-  }
-  if (drag?.moving || speed !== 0) rolling = requestAnimationFrame(step);
-  else { last = 0; car.classList.remove('is-driving'); pausedVids.forEach(v => { try { v.play(); } catch(e){} }); pausedVids = []; }
- }
-
- function roll(){ if (!rolling) { last = 0; rolling = requestAnimationFrame(step); } }
 
  car.addEventListener('pointerdown', event => {
   if (event.button !== 0 || drag) return;
   ignoreClickUntil = 0;
-  drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY, moving: false, offX: 0, offY: 0 };
+  const bounds = car.getBoundingClientRect();
+  drag = {
+   id: event.pointerId,
+   startX: event.clientX, startY: event.clientY,
+   x: event.clientX, y: event.clientY,
+   positionX: car.offsetLeft, positionY: car.offsetTop, lastFrame: 0,
+   offsetX: bounds.left + bounds.width / 2 - event.clientX,
+   offsetY: bounds.top + bounds.height / 2 - event.clientY,
+   moving: false
+  };
  });
 
  window.addEventListener('pointermove', event => {
@@ -174,12 +87,9 @@
   if (!drag.moving) {
    if (Math.hypot(drag.x - drag.startX, drag.y - drag.startY) < 5) return;
    drag.moving = true;
-   startDrive(event);
-   try { car.setPointerCapture(event.pointerId); } catch (e) {}
+   car.setPointerCapture(event.pointerId);
    car.classList.add('is-driving');
-   if (!pausedVids.length) pausedVids = [...document.querySelectorAll('video')].filter(v => !v.paused);
-   pausedVids.forEach(v => v.pause());
-   roll();
+   frame = requestAnimationFrame(drive);
   }
  });
 
@@ -187,7 +97,9 @@
   if (event.pointerId !== drag?.id) return;
   if (drag.moving) ignoreClickUntil = performance.now() + 400;
   drag = null;
-  roll();   // otkotrlja se do zaustavljanja
+  cancelAnimationFrame(frame);
+  frame = 0;
+  car.classList.remove('is-driving');
  }
 
  window.addEventListener('pointerup', release);
@@ -199,17 +111,14 @@
   event.stopImmediatePropagation();
  }, true);
 
- // Strelice: gore gas, dolje rikverc, lijevo/desno volan (skreće dok se kreće).
+ const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
  car.addEventListener('keydown', event => {
-  // [put u px, volan]: volan je lijevo/desno iz pogleda vozača.
-  const keys = { ArrowUp: [10, 0], ArrowDown: [-7, 0], ArrowLeft: [6, -Math.PI], ArrowRight: [6, Math.PI] };
-  const step = keys[event.key];
+  const step = arrows[event.key];
   if (!step) return;
   event.preventDefault();
-  advance(step[0], step[1]);
+  moveTo(car.offsetLeft + step[0] * 10, car.offsetTop + step[1] * 10);
   const position = car.getBoundingClientRect();
   const viewport = pan.getBoundingClientRect();
-  if (position.left < viewport.left) pan.scrollLeft -= 10;
-  else if (position.right > viewport.right) pan.scrollLeft += 10;
+  if (position.left < viewport.left || position.right > viewport.right) pan.scrollLeft += step[0] * 10;
  });
 })();
