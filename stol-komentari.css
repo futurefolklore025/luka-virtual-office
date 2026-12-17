@@ -4,3 +4,6 @@ html[data-mammii-final-tray] #lk-balanced-table .lk-print-4 > .lk-v007-tray{clip
 html[data-mammii-final-tray] #lk-balanced-table .lk-print-4 > .lk-v007-polaroids{translate:-28% -9%}
 
 #lk-balanced-table .lk-kamen{position:absolute;display:block;height:auto;z-index:6;transform:translate(-50%,-50%) rotate(8deg);pointer-events:none;filter:drop-shadow(.7px 1.4px .7px #14182266) drop-shadow(2px 3px 2px #14182230)}
+
+/* mobitel: stol malo više gore */
+@media(max-width:700px){#lk-balanced-table .lk-home{margin-top:-120px!important}}
