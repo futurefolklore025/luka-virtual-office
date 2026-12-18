@@ -850,7 +850,7 @@ if(focus&&window.LK_SLUG&&LK_SLUG[key]){
  const done=()=>{L.style.opacity='0';setTimeout(()=>{L.remove();document.documentElement.style.overflow=prevOv;lastButton?.focus({preventScroll:true});},350);};
  const prevOv=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
  x.addEventListener('click',done);
- fr.addEventListener('load',()=>{try{fr.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^\.\.\/index\.html/.test(a.getAttribute('href'))){e.preventDefault();done();}},true);}catch(_){}});
+ fr.addEventListener('load',()=>{try{const st=fr.contentDocument.createElement('style');st.textContent='@media(min-width:701px){.case-route .project-header,.project-header{padding-top:78px !important}}';fr.contentDocument.head.append(st);fr.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^\.\.\/index\.html/.test(a.getAttribute('href'))){e.preventDefault();done();}},true);}catch(_){}});
  L.append(fr,x);document.body.append(L);requestAnimationFrame(()=>{L.style.opacity='1';});
  return;
 }
