@@ -467,6 +467,8 @@ falloff.addColorStop(0,'rgba(49,58,74,0)');
 falloff.addColorStop(.45,'rgba(49,58,74,.07)');
 falloff.addColorStop(1,'rgba(49,58,74,.20)');
 c.fillStyle=falloff;c.fillRect(0,floorStart,width,height-floorStart);
+// Overscroll (iOS rubber-band) shows the container background: match it to the table's own edge colours.
+try{const pan=root.querySelector('.lk-pan');const H=canvas.height,W=canvas.width,n=16;const col=x=>{const s=[];for(let i=0;i<=n;i++){const y=Math.min(H-1,Math.round(i*(H-1)/n));const d=c.getImageData(x,y,1,1).data;s.push('rgb('+d[0]+','+d[1]+','+d[2]+') '+(i*100/n)+'%');}return 'linear-gradient(180deg,'+s.join(',')+')';};pan.style.background=col(2)+' left/50% 100% no-repeat,'+col(W-3)+' right/50% 100% no-repeat,#11151a';}catch(_){}
 
 
 }
