@@ -39,7 +39,7 @@ function setup(){const M=MODE[mode];$('dev').innerHTML=M.devs.map(d=>'<option va
  $('h').textContent='Početni kadar: '+(mode==='d'?'desktop':'mobitel');$('tD').classList.toggle('on',mode==='d');$('tM').classList.toggle('on',mode==='m');
  $('frame').classList.toggle('phone',mode==='m');dim();load();}
 function dim(){const [w,h]=$('dev').value.split('x').map(Number);const pad=mode==='m'?24:0,avail=Math.max(300,innerWidth-420-60),s=Math.min(1,avail/(w+pad),(innerHeight-90)/(h+pad));
- f.width=w;f.height=h;$('box').style.transform='scale('+s+')';$('box').style.width=w+'px';$('box').style.height=h+'px';$('frame').style.width=(w*s)+'px';$('frame').style.height=(h*s)+'px';}
+ f.width=w;f.height=h;$('box').style.transform='scale('+s+')';$('box').style.width=w+'px';$('box').style.height=h+'px';$('frame').style.width=(w*s+pad)+'px';$('frame').style.height=(h*s+pad)+'px';}
 function url(){const k=mode==='d'?['zd','dy','dx']:['mz','my','mx'];return './?stol=aktualni&poem=figurica&'+k[0]+'='+$('z').value+'&'+k[1]+'='+$('y').value+'&'+k[2]+'='+$('x').value;}
 function show(){$('zo').textContent=$('z').value;$('yo').textContent=$('y').value;$('xo').textContent=$('x').value;
  $('out').value=(mode==='d'?'Desktop ':'Mobitel ')+$('dev').value+', zoom '+$('z').value+', gore/dolje '+$('y').value+', lijevo/desno '+$('x').value;}
