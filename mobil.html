@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mobilni pregled stola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e9ec;font:14px/1.35 system-ui,Arial,sans-serif;color:#111;display:flex;gap:32px;padding:24px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.phone{background:#0b0b0d;border-radius:54px;padding:14px;box-shadow:0 20px 60px #0004,inset 0 0 0 2px #333;position:relative}
+.screen{position:relative;overflow:hidden;border-radius:42px;background:#000}
+iframe{border:0;display:block;background:#11151a}
+.island{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:110px;height:30px;background:#000;border-radius:20px;z-index:3;pointer-events:none}
+.bar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:130px;height:5px;background:#fffc;border-radius:4px;z-index:3;pointer-events:none}
+.panel{width:340px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 20px #0002;position:sticky;top:24px}
+h1{font-size:16px;margin:0 0 12px}label{display:block;margin:14px 0 4px;font-weight:600}
+.row{display:flex;gap:8px;align-items:center}input[type=range]{flex:1}output{min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+select,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}button.g{background:#ff5a1f;color:#fff;border:0}
+textarea{width:100%;height:92px;margin-top:10px;font:12px monospace;border-radius:8px;border:1px solid #ccc;padding:6px}
+small{color:#666;display:block;margin-top:10px}
+</style></head><body>
+<div class="phone"><div class="screen" id="screen"><div class="island"></div><iframe id="f" title="Pregled na mobitelu"></iframe><div class="bar"></div></div></div>
+<div class="panel">
+<h1>Mobilni pregled stola</h1>
+<label>Uređaj</label>
+<select id="dev"><option value="393x852">iPhone 15 / 16 (393 × 852)</option><option value="430x932">iPhone Pro Max (430 × 932)</option><option value="375x667">iPhone SE (375 × 667)</option><option value="360x800">Android (360 × 800)</option></select>
+<label>Veličina stola (zoom)</label><div class="row"><input id="mz" type="range" min="0.3" max="1.6" step="0.01" value="0.65"><output id="mzo"></output></div>
+<label>Gore / dolje</label><div class="row"><input id="my" type="range" min="-500" max="150" step="1" value="-120"><output id="myo"></output></div>
+<label>Početna točka lijevo / desno</label><div class="row"><input id="mx" type="range" min="0" max="3000" step="1" value="0"><output id="mxo"></output></div>
+<div class="row" style="margin-top:14px"><button id="reset">Zadano</button><button id="copy" class="g">Kopiraj postavke</button></div>
+<textarea id="out" readonly></textarea>
+<small>Pomakni klizače dok pogled ne bude kakav želiš, pa mi zalijepi tekst iz polja ili napiši brojeve. Unutar telefona možeš i prstom/mišem pomicati stol.</small>
+</div>
+<script>
+const $=id=>document.getElementById(id),f=$('f'),DEF={mz:.65,my:-120,mx:0};let t;
+function dim(){const [w,h]=$('dev').value.split('x').map(Number);f.width=w;f.height=h-48;f.style.marginTop='48px';$('screen').style.width=w+'px';$('screen').style.height=h+'px';}
+function url(){return './?stol=aktualni&poem=figurica&mz='+$('mz').value+'&my='+$('my').value+'&mx='+$('mx').value;}
+function show(){for(const k of ['mz','my','mx'])$(k+'o').textContent=$(k).value;$('out').value='Uređaj '+$('dev').value+', zoom '+$('mz').value+', gore/dolje '+$('my').value+', lijevo/desno '+$('mx').value;}
+function load(){show();clearTimeout(t);t=setTimeout(()=>{f.src=url();},250);}
+for(const k of ['mz','my','mx'])$(k).addEventListener('input',load);
+$('dev').addEventListener('change',()=>{dim();load();});
+$('reset').onclick=()=>{for(const k in DEF)$(k).value=DEF[k];load();};
+$('copy').onclick=()=>{const b=$('copy');$('out').select();try{navigator.clipboard.writeText($('out').value).then(()=>{b.textContent='Kopirano'},()=>{});}catch(e){}};
+dim();load();
+</script></body></html>

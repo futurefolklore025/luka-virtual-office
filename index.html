@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="monitor-na-stolu.css?v=render-v017">
 <script src="stol-raspored.js?v=20261217-kugla-zakljucano"></script>
 <script src="table-obstacles.js?v=komentari-1"></script>
-<script src="stol-komentari.js?v=3"></script><script src="stol-final.js?v=1"></script>
+<script src="stol-komentari.js?v=4"></script><script src="stol-final.js?v=1"></script>
 <script src="monitor-na-stolu.js?v=top-down" defer></script>
 <link rel="stylesheet" href="mammii-blender.css?v=006box-2">
 <link rel="stylesheet" href="mammii-v007.css?v=tray-cleanup-20261217">
@@ -473,7 +473,9 @@ c.fillStyle=falloff;c.fillRect(0,floorStart,width,height-floorStart);
 function layout(){
  const viewport=root.clientWidth||pan.clientWidth;if(!viewport)return;
  const previousMax=Math.max(0,home.offsetWidth-viewport),fraction=previousMax?pan.scrollLeft/previousMax:0;
- mobile=false;scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):.65;
+ mobile=false;{const Q=new URLSearchParams(location.search),mz=parseFloat(Q.get('mz'))||1,my=Q.get('my');
+ scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):(viewport>700?Math.max(.38,Math.min(1.5,.65*Math.min(viewport/1440,(window.innerHeight||820)/820))):.65*mz);
+ if(viewport<=700&&my!==null&&my!=='')home.style.setProperty('margin-top',my+'px','important');}
  const length=mobile?1600:4000,worldLength=mobile?2000:4400.000095367432;
  const width=worldLength*scale,height=1399.7500303387642*scale;
  home.style.width=width+'px';home.style.height=(2063.8905*scale)+'px';
@@ -641,7 +643,7 @@ function layout(){
  if(lastMode!==null&&lastMode!==mobile)pan.scrollLeft=fraction*Math.max(0,width-viewport);
  lastMode=mobile;root.dataset.layout=mobile?'mobile':'desktop';table();
 }
-source.addEventListener('load',table);layout();new ResizeObserver(layout).observe(root);
+source.addEventListener('load',table);layout();new ResizeObserver(layout).observe(root);window.addEventListener('resize',layout);
 })();
 </script>
 <script>

@@ -65,3 +65,11 @@ document.addEventListener('DOMContentLoaded', () => {
  pane.addEventListener('pointercancel', end);
  pane.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
 });
+
+// Mobilni pregled (mobil.html): početni pomak stola ulijevo/udesno iz ?mx=
+window.addEventListener('load', function () {
+ const m = new URLSearchParams(location.search).get('mx');
+ if (m === null || m === '' || innerWidth > 700) return;
+ const set = () => { const p = document.querySelector('#lk-balanced-table .lk-pan'); if (p) p.scrollLeft = parseFloat(m) || 0; };
+ set(); setTimeout(set, 400); setTimeout(set, 1200);
+});
