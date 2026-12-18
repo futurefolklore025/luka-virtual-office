@@ -859,7 +859,7 @@ if(focus&&window.LK_SLUG&&LK_SLUG[key]){
   const lb=D.createElement('span');lb.textContent='Back to table';lb.style.cssText='font-size:14px;color:#666;border-bottom:1px solid #999;padding-bottom:2px';
   b.append(im,lb);b.addEventListener('click',done);nx.after(b);}catch(_){}};
  addBack();const bi=setInterval(()=>{if(!document.getElementById('lk-ikea-layer')){clearInterval(bi);return;}addBack();},500);fr.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^\.\.\/index\.html/.test(a.getAttribute('href'))){e.preventDefault();done();}},true);}catch(_){}});
- L.append(fr,x);document.body.append(L);setTimeout(()=>{L.style.opacity='1';},2500);
+ const fd=document.createElement('div');fd.style.cssText='position:absolute;left:0;right:0;bottom:0;height:38px;pointer-events:none;z-index:1;background:linear-gradient(to top,#f3f4f4 18%,rgba(243,244,244,0))';L.append(fr,fd,x);document.body.append(L);setTimeout(()=>{L.style.opacity='1';},2500);
  return;
 }
 const fromPhoto=key==='ira'&&focus?root.querySelector('.lk-photo img').getBoundingClientRect():null;
