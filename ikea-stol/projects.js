@@ -319,6 +319,8 @@ Object.assign(iraConcise,{
  contents:[['Campaign','campaign'],['On set','on-set'],['Image development','process'],['Final images','finals']],
  sections:[
   {id:'campaign',title:'Give each look a character',text:'Full-length poses, direct portraits and material details give the collection different registers, from the sculptural silver silhouette to the gestures of the gloved figure.',copyBelow:true,images:[
+   photo('ira-alt-1-hq','Model in boxing gloves with long pale nails, one red and one blue eye'),
+   photo('ira-alt-2-hq','Metallic grey shorts with blue fur sides and fingerless gloves'),
    photo('ira-blue-portrait-hq','Finished campaign portrait with a sculptural black hat, red eyes and blue backdrop'),
    photo('ira-silver-pose-hq','Full-length campaign photograph of the silver-clad figure in a kneeling pose'),
    photo('ira-glove-portrait-hq','Campaign portrait of a model holding a black gloved hand beside her face'),
@@ -355,7 +357,6 @@ iraConcise.contents=[['Campaign','campaign'],['On set','on-set'],['Process','pro
 const iraTri=iraConcise.heroPair;iraConcise.heroPair=[photo('ira-alt2-1-hq','Silver-clad figure in a pointed hat kneeling in black and white'),photo('ira-alt2-2-hq','Close portrait of a face under a silver pointed hat with a white pompom')];
 const iraVariant=new URLSearchParams(window.LK_SEARCH||location.search).get('ira');
 if(iraVariant==='tri'){iraConcise.heroPair=iraTri;}
-if(iraVariant==='dva'){iraConcise.heroPair=[photo('ira-alt-1-hq','Model in boxing gloves with long pale nails, one red and one blue eye'),photo('ira-alt-2-hq','Metallic grey shorts with blue fur sides and fingerless gloves')];}
 const iraProcessEdit=iraConcise.sections.find(s=>s.id==='process');
 iraProcessEdit.images=iraProcessEdit.images.filter(m=>m.key==='ira-edit-review-hq');
 iraProcessEdit.text='The working comparison explores different treatments of the same portrait, from altered facial features to blur.';
