@@ -136,7 +136,7 @@
 </script>
 <script src="final-offer-transition.js" defer></script>
 <link rel="stylesheet" href="clay-stone-table.css?v=014">
-</head><body><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+</head><body><script>window.LK_VIEW={zd:1.26,dy:-152,dx:0};</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
 <div id="lk-balanced-table" aria-label="Luka Kedžo — predmeti i radovi">
 <header class="lk-signature" lang="en">
  <span class="lk-sign-name">Luka Kedžo</span>
@@ -478,7 +478,7 @@ function layout(){
  const H=window.__lkH||804;
  scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):(viewport>700?Math.max(.38,Math.min(1.8,.65*(parseFloat(Q.get('zd'))||(window.LK_VIEW&&window.LK_VIEW.zd)||1.15)*Math.min(viewport/1440,(window.innerHeight||820)/820))):.8*mz*(H/804));
  if(viewport<=700)home.style.setProperty('margin-top',(.1144*H-299.875*scale+my)+'px','important');
- if(viewport>700){const dy=parseFloat(Q.get('dy'));home.style.setProperty('margin-top',((isNaN(dy)?(window.LK_VIEW&&window.LK_VIEW.dy)||0:dy)-36)+'px','important');}}
+ if(viewport>700){const dy=parseFloat(Q.get('dy'));home.style.setProperty('margin-top',((isNaN(dy)?((window.LK_VIEW&&window.LK_VIEW.dy)||0)*scale/.929:dy)-36)+'px','important');}}
  const length=mobile?1600:4000,worldLength=mobile?2000:4400.000095367432;
  const width=worldLength*scale,height=1399.7500303387642*scale;
  home.style.width=width+'px';home.style.height=(2063.8905*scale)+'px';

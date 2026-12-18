@@ -77,7 +77,7 @@ function lkMobileStart() {
 window.addEventListener('load', function () { lkMobileStart(); setTimeout(lkMobileStart, 400); setTimeout(lkMobileStart, 1200); });
 
 // Početni kadar: konstante koje se mogu mijenjati URL-om (?zd= zoom, ?dy= gore/dolje, ?dx= početni pomak desktopa, ?mx= mobilni pomak).
-window.LK_VIEW = window.LK_VIEW || { zd: 1.15, dy: 0, dx: 0 };
+window.LK_VIEW = window.LK_VIEW || { zd: 1.26, dy: -152, dx: 0 };
 function lkDesktopStart() {
  if (innerWidth <= 700) return;
  const p = document.querySelector('#lk-balanced-table .lk-pan');
