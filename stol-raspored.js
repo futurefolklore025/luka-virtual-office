@@ -25,4 +25,4 @@ window.LK_DEFAULT_PLAN=[
 ];
 
 // Privremeno: casevi se ne otvaraju sa stola (true = zaključano).
-window.LK_CASES_LOCKED=!/[?&]otkljucaj=1/.test(location.search);
+window.LK_CASES_LOCKED=false;
