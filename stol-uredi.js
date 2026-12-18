@@ -90,8 +90,12 @@
   }
   const txt = 'RASPORED STOLA (pomak od zadanog)\n' + (rows.join('\n') || '(nema promjena)') + '\n\nJSON: ' + JSON.stringify(saved);
   const done = () => { const o = btn.textContent; btn.textContent = 'Kopirano'; setTimeout(() => btn.textContent = o, 1500); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => prompt('Kopiraj ručno:', txt));
-  else prompt('Kopiraj ručno:', txt);
+  const manual = () => {
+   let ta = document.getElementById('lk-uredi-ta');
+   if (!ta) { ta = document.createElement('textarea'); ta.id = 'lk-uredi-ta'; ta.readOnly = true; ta.style.cssText = 'position:fixed;left:8px;right:8px;top:70px;height:40vh;z-index:100000;font:12px monospace;padding:8px;border-radius:8px'; document.body.appendChild(ta); ta.addEventListener('dblclick', () => ta.remove()); }
+   ta.value = txt; ta.focus(); ta.select(); btn.textContent = 'Označeno: kopiraj ručno (dvoklik zatvara)';
+  };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, manual); else manual(); } catch (e) { manual(); }
  }
 
  function rotBy(d) {
