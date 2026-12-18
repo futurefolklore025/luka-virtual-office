@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="hr"><head><meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<script>/* Bez parametara otvori aktualni stol. */(()=>{const q=new URLSearchParams(location.search);if(!q.has('stol')&&!q.has('layout')){q.set('stol','aktualni');q.set('poem','figurica');history.replaceState(history.state,'',location.pathname+'?'+q+location.hash);}})();</script>
+<script>/* Bez parametara otvori aktualni stol. */(()=>{const q=new URLSearchParams(location.search);if(q.get('layout')==='plan'){q.delete('layout');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);}if(!q.has('stol')&&!q.has('layout')){q.set('stol','aktualni');q.set('poem','figurica');history.replaceState(history.state,'',location.pathname+'?'+q+location.hash);}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Luka Kedžo — portfolio</title><style>body{margin:0;background:#11151a}
 #lk-balanced-table .lk-pan{touch-action:pan-x pan-y pinch-zoom}
 #lk-balanced-table[data-layout="mobile"] .lk-marble::before{width:max(100%,64px);height:max(100%,64px)}
