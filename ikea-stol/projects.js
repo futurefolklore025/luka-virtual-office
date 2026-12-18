@@ -352,8 +352,10 @@ iraConcise.kind='Fashion campaign · Image-making';
 iraConcise.contents=[['Campaign','campaign'],['On set','on-set'],['Process','process'],['Finals','finals']];
 
 // V31: remove repeated blur and close with the warm image-making pair.
-if(new URLSearchParams(window.LK_SEARCH||location.search).get('ira')==='dva'){iraConcise.heroPair=[photo('ira-alt-1-hq','Model in boxing gloves with long pale nails, one red and one blue eye'),photo('ira-alt-2-hq','Metallic grey shorts with blue fur sides and fingerless gloves')];}
-if(new URLSearchParams(window.LK_SEARCH||location.search).get('ira')==='srebro'){iraConcise.heroPair=[photo('ira-alt2-1-hq','Silver-clad figure in a pointed hat kneeling in black and white'),photo('ira-alt2-2-hq','Close portrait of a face under a silver pointed hat with a white pompom')];}
+const iraTri=iraConcise.heroPair;iraConcise.heroPair=[photo('ira-alt2-1-hq','Silver-clad figure in a pointed hat kneeling in black and white'),photo('ira-alt2-2-hq','Close portrait of a face under a silver pointed hat with a white pompom')];
+const iraVariant=new URLSearchParams(window.LK_SEARCH||location.search).get('ira');
+if(iraVariant==='tri'){iraConcise.heroPair=iraTri;}
+if(iraVariant==='dva'){iraConcise.heroPair=[photo('ira-alt-1-hq','Model in boxing gloves with long pale nails, one red and one blue eye'),photo('ira-alt-2-hq','Metallic grey shorts with blue fur sides and fingerless gloves')];}
 const iraProcessEdit=iraConcise.sections.find(s=>s.id==='process');
 iraProcessEdit.images=iraProcessEdit.images.filter(m=>m.key==='ira-edit-review-hq');
 iraProcessEdit.text='The working comparison explores different treatments of the same portrait, from altered facial features to blur.';
