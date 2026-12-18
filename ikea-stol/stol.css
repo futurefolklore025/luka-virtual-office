@@ -320,3 +320,6 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 @media (prefers-reduced-motion: reduce) {
   .next-project-arrow { transition: none; }
 }
+
+.case-route .case-chapter.application-chapter{margin-left:auto;margin-right:auto}
+.editorial-trial .case-route .trial-group .application-chapter{margin-inline:auto !important}
