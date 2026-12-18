@@ -312,7 +312,7 @@ ikeaDiningKitchen.images=ikeaDiningKitchen.images.map(m=>m.key==='ikea-dining-da
 // V30: Ira Rumora — campaign first, supported by real set and post-production material.
 Object.assign(iraConcise,{
  subtitle:'Survival Tactics',kind:'Fashion campaign · Art direction · Photography',
- hero:'ira-kneeling-hq',landscape:true,heroAlt:'Model in a sheer white dress leaning on a mirror, wearing a sculptural black hat against a deep blue backdrop',
+ hero:'ira-open-1-hq',heroAlt:'Silver-clad figure in a wide stance against a wall of repeated faces',heroPair:[photo('ira-open-1-hq','Silver-clad figure in a wide stance against a wall of repeated faces'),photo('ira-open-2-hq','Close-up of an eye held open by two long pale nails'),photo('ira-open-3-hq','Portrait of a model in a black bat-winged hat with red eyes')],
  intro:'Ira Rumora’s Survival Tactics turns protective gestures into clothing. Through Future Folklore, we translated the collection into a cast of characters.',
  role:'Within Future Folklore’s joint image-making, I contributed to art direction on set and photography, and personally worked on image processing and post-production experiments.',
  status:'Fall/Winter collection · 2024',
