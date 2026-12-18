@@ -45,25 +45,26 @@ document.addEventListener('DOMContentLoaded', () => {
  const pane = document.querySelector('#lk-balanced-table .lk-skyn-staklo');
  if (!pane) return;
  const MAX = 45;
- let drag = null, ox = 0, oy = 0;
- Object.assign(pane.style, { pointerEvents: 'auto', cursor: 'grab', touchAction: 'none' });
+ let drag = null, ox = 0, oy = 0, moved = false;
+ Object.assign(pane.style, { pointerEvents: 'auto', cursor: 'pointer', touchAction: 'none' });
  pane.addEventListener('pointerdown', e => {
   if (e.button !== 0) return;
   e.stopPropagation();
-  drag = { id: e.pointerId, x: e.clientX - ox, y: e.clientY - oy };
+  drag = { id: e.pointerId, x: e.clientX - ox, y: e.clientY - oy, sx: e.clientX, sy: e.clientY }; moved = false;
   try { pane.setPointerCapture(e.pointerId); } catch (_) {}
   pane.style.cursor = 'grabbing';
  });
  pane.addEventListener('pointermove', e => {
   if (!drag || e.pointerId !== drag.id) return;
+  if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) moved = true;
   ox = Math.max(-MAX, Math.min(MAX, e.clientX - drag.x));
   oy = Math.max(-MAX, Math.min(MAX, e.clientY - drag.y));
   pane.style.translate = ox + 'px ' + oy + 'px';
  });
- const end = e => { if (drag && e.pointerId === drag.id) { drag = null; pane.style.cursor = 'grab'; } };
+ const end = e => { if (drag && e.pointerId === drag.id) { drag = null; pane.style.cursor = 'pointer'; } };
  pane.addEventListener('pointerup', end);
  pane.addEventListener('pointercancel', end);
- pane.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+ pane.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); if (!moved) { const b = pane.closest('[data-project]'); if (b) b.click(); } moved = false; });
 });
 
 // Mobilni pogled: početni pomak stola (okvir stakla ~36 px od lijevog ruba); ?mx= je dodatni pomak.

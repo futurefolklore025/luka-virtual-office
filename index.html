@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="monitor-na-stolu.css?v=render-v017">
 <script src="stol-raspored.js?v=20261217-kugla-zakljucano"></script>
 <script src="table-obstacles.js?v=komentari-1"></script>
-<script src="stol-komentari.js?v=7"></script><script src="stol-final.js?v=1"></script>
+<script src="stol-komentari.js?v=8"></script><script src="stol-final.js?v=1"></script>
 <script src="monitor-na-stolu.js?v=top-down" defer></script>
 <link rel="stylesheet" href="mammii-blender.css?v=006box-2">
 <link rel="stylesheet" href="mammii-v007.css?v=tray-cleanup-20261217">
@@ -1406,6 +1406,8 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
  const contour=o=>{const W=o.offsetWidth,H=o.offsetHeight,cw=Math.ceil((W+2*P)*SC),ch=Math.ceil((H+2*P)*SC);
   const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});
   o.querySelectorAll('img').forEach(i=>{if(!i.offsetWidth||!i.naturalWidth||getComputedStyle(i).display==='none')return;try{x.drawImage(i,(i.offsetLeft+P)*SC,(i.offsetTop+P)*SC,i.offsetWidth*SC,i.offsetHeight*SC);}catch(_){}});
+  o.querySelectorAll(':scope>span,:scope>div').forEach(e=>{if(!e.offsetWidth||e.classList.contains('lk-spark'))return;const c=getComputedStyle(e);if(c.display==='none'||(c.backgroundImage==='none'&&/rgba?\(\d+, \d+, \d+, 0\)|transparent/.test(c.backgroundColor)))return;
+   x.fillStyle='#000';x.beginPath();const r=Math.min(parseFloat(c.borderTopLeftRadius)||0,e.offsetWidth/2,e.offsetHeight/2)*SC;const X=(e.offsetLeft+P)*SC,Y=(e.offsetTop+P)*SC,W2=e.offsetWidth*SC,H2=e.offsetHeight*SC;if(x.roundRect)x.roundRect(X,Y,W2,H2,r);else x.rect(X,Y,W2,H2);x.fill();});
   let d;try{d=x.getImageData(0,0,cw,ch).data}catch(_){return null}
   const f=(a,b)=>a>=0&&b>=0&&a<cw&&b<ch&&d[(b*cw+a)*4+3]>110;
   let sx=-1,sy=-1;outer:for(let b=0;b<ch;b++)for(let a=0;a<cw;a++)if(f(a,b)){sx=a;sy=b;break outer;}
@@ -1434,7 +1436,7 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
    root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur){cur=null;o.classList.remove('up');nm.style.opacity='0';}});
   }else
   root.addEventListener('mouseover',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&ok(o)){cur=o;const s=mk(o);s.classList.add('on');}});
-  root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur){cur=null;const s=o.querySelector(':scope>.lk-spark');if(s)s.classList.remove('on');}});
+  root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur&&!(e.relatedTarget&&o.contains(e.relatedTarget))){cur=null;const s=o.querySelector(':scope>.lk-spark');if(s)s.classList.remove('on');}});
    }else{
   let seen=false;try{seen=sessionStorage.getItem('lkHint')==='1'}catch(_){}
   if(!seen){
