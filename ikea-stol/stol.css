@@ -342,7 +342,7 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 @media(max-width:700px){.case-route[data-project="ira-rumora"] .project-hero-pair:has(figure:nth-child(2):last-child){max-width:none}}
 
 /* Image experiments: generic compact camera whose screen cycles through the images */
-.exp-wall{margin:0;position:relative;background:radial-gradient(120% 90% at 50% 30%,#f3f4f5 0%,#e4e6e8 60%,#d8dbde 100%);padding:clamp(40px,6vw,72px) 0 clamp(120px,14vw,170px);display:flex;flex-direction:column;align-items:center}
+.exp-wall{margin:0;position:relative;background:none;padding:clamp(40px,6vw,72px) 0 clamp(120px,14vw,170px);display:flex;flex-direction:column;align-items:center}
 .exp-wall figcaption{margin:clamp(70px,9vw,110px) 0 0;position:absolute;left:0;bottom:22px;width:100%;text-align:center;font-size:14px;color:var(--muted)}
 .exp-camera{position:relative;width:clamp(250px,30vw,390px);aspect-ratio:1/1.43;cursor:pointer;outline-offset:8px;-webkit-tap-highlight-color:transparent;filter:drop-shadow(0 22px 22px rgba(0,0,0,.2)) drop-shadow(0 3px 3px rgba(0,0,0,.22))}
 .exp-body{position:absolute;inset:0;border-radius:3.6% / 2.6%;background:linear-gradient(150deg,#e6e8ea 0%,#c4c7cb 38%,#b4b7bc 55%,#d9dbde 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -2px 4px rgba(0,0,0,.18)}
