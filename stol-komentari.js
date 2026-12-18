@@ -66,10 +66,12 @@ document.addEventListener('DOMContentLoaded', () => {
  pane.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
 });
 
-// Mobilni pregled (mobil.html): početni pomak stola ulijevo/udesno iz ?mx=
-window.addEventListener('load', function () {
- const m = new URLSearchParams(location.search).get('mx');
- if (m === null || m === '' || innerWidth > 700) return;
- const set = () => { const p = document.querySelector('#lk-balanced-table .lk-pan'); if (p) p.scrollLeft = parseFloat(m) || 0; };
- set(); setTimeout(set, 400); setTimeout(set, 1200);
-});
+// Mobilni pogled: početni pomak stola (okvir stakla ~36 px od lijevog ruba); ?mx= je dodatni pomak.
+function lkMobileStart() {
+ if (innerWidth > 700) return;
+ const sc = document.querySelector('#lk-balanced-table .lk-scene'), p = document.querySelector('#lk-balanced-table .lk-pan');
+ if (!sc || !p) return;
+ const s = sc.offsetWidth / 4000, dx = parseFloat(new URLSearchParams(location.search).get('mx')) || 0;
+ p.scrollLeft = Math.max(0, 200 * s - 36 + dx);
+}
+window.addEventListener('load', function () { lkMobileStart(); setTimeout(lkMobileStart, 400); setTimeout(lkMobileStart, 1200); });

@@ -20,15 +20,15 @@ small{color:#666;display:block;margin-top:10px}
 <h1>Mobilni pregled stola</h1>
 <label>Uređaj</label>
 <select id="dev"><option value="393x852">iPhone 15 / 16 (393 × 852)</option><option value="430x932">iPhone Pro Max (430 × 932)</option><option value="375x667">iPhone SE (375 × 667)</option><option value="360x800">Android (360 × 800)</option></select>
-<label>Veličina stola (zoom)</label><div class="row"><input id="mz" type="range" min="0.3" max="1.6" step="0.01" value="0.65"><output id="mzo"></output></div>
-<label>Gore / dolje</label><div class="row"><input id="my" type="range" min="-500" max="150" step="1" value="-120"><output id="myo"></output></div>
-<label>Početna točka lijevo / desno</label><div class="row"><input id="mx" type="range" min="0" max="3000" step="1" value="0"><output id="mxo"></output></div>
+<label>Veličina stola (zoom)</label><div class="row"><input id="mz" type="range" min="0.5" max="1.8" step="0.01" value="1"><output id="mzo"></output></div>
+<label>Gore / dolje</label><div class="row"><input id="my" type="range" min="-200" max="200" step="1" value="0"><output id="myo"></output></div>
+<label>Početna točka lijevo / desno</label><div class="row"><input id="mx" type="range" min="-200" max="1500" step="1" value="0"><output id="mxo"></output></div>
 <div class="row" style="margin-top:14px"><button id="reset">Zadano</button><button id="copy" class="g">Kopiraj postavke</button></div>
 <textarea id="out" readonly></textarea>
 <small>Pomakni klizače dok pogled ne bude kakav želiš, pa mi zalijepi tekst iz polja ili napiši brojeve. Unutar telefona možeš i prstom/mišem pomicati stol.</small>
 </div>
 <script>
-const $=id=>document.getElementById(id),f=$('f'),DEF={mz:.65,my:-120,mx:0};let t;
+const $=id=>document.getElementById(id),f=$('f'),DEF={mz:1,my:0,mx:0};let t;
 function dim(){const [w,h]=$('dev').value.split('x').map(Number);f.width=w;f.height=h-48;f.style.marginTop='48px';$('screen').style.width=w+'px';$('screen').style.height=h+'px';}
 function url(){return './?stol=aktualni&poem=figurica&mz='+$('mz').value+'&my='+$('my').value+'&mx='+$('mx').value;}
 function show(){for(const k of ['mz','my','mx'])$(k+'o').textContent=$(k).value;$('out').value='Uređaj '+$('dev').value+', zoom '+$('mz').value+', gore/dolje '+$('my').value+', lijevo/desno '+$('mx').value;}
