@@ -839,7 +839,21 @@ async function enterProject(key){
 function show(key,focus=false){
 if(window.LK_CASES_LOCKED&&key)return;
 if(key==='print_final'&&focus){window.location.assign('ikea-stol/index.html?mockup=fold#/work/final-offer');return;}
-if(key==='print_ikea'&&focus){window.location.assign('ikea-stol/index.html?mockup=fold#/work/ikea');return;}
+if(key==='print_ikea'&&focus){
+ if(document.getElementById('lk-ikea-layer'))return;
+ const L=document.createElement('div');L.id='lk-ikea-layer';
+ L.style.cssText='position:fixed;inset:0;z-index:99999;background:#e9eaea;opacity:0;transition:opacity .35s ease';
+ const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold#/work/ikea';fr.title='IKEA';
+ fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#e9eaea';
+ const x=document.createElement('button');x.type='button';x.textContent='Zatvori';
+ x.style.cssText='position:absolute;right:14px;bottom:14px;z-index:2;font:500 14px system-ui,sans-serif;padding:10px 16px;border:0;border-radius:999px;background:#111;color:#fff;cursor:pointer';
+ const done=()=>{L.style.opacity='0';setTimeout(()=>{L.remove();document.documentElement.style.overflow=prevOv;lastButton?.focus({preventScroll:true});},350);};
+ const prevOv=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+ x.addEventListener('click',done);
+ fr.addEventListener('load',()=>{try{fr.contentDocument.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&/^\.\.\/index\.html/.test(a.getAttribute('href'))){e.preventDefault();done();}},true);}catch(_){}});
+ L.append(fr,x);document.body.append(L);requestAnimationFrame(()=>{L.style.opacity='1';});
+ return;
+}
 if(key==='print_vogue'&&focus){window.location.assign('mobile-vogue/zaledena-ljepota.html');return;}
 const fromPhoto=key==='ira'&&focus?root.querySelector('.lk-photo img').getBoundingClientRect():null;
 page.dataset.case=key||'';
