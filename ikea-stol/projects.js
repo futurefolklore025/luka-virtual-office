@@ -322,7 +322,7 @@ Object.assign(iraConcise,{
    photo('ira-alt-1-hq','Model in boxing gloves with long pale nails, one red and one blue eye'),
    photo('ira-alt-2-hq','Metallic grey shorts with blue fur sides and fingerless gloves'),
    photo('ira-kneeling-wide-hq','Model in a sheer white dress leaning on a mirror, wearing a sculptural black hat against a deep blue backdrop'),
-   photo('ira-glove-portrait-hq','Campaign portrait of a model holding a black gloved hand beside her face'),
+   photo('ira-taillight-hq','Model in a sheer top and black bat-winged hat holding a red car tail light against her chest'),
    photo('ira-garment-detail-hq','Campaign detail of black shorts with blue sides, gloves and boots'),
    photo('ira-3','Silver-clad figure seated in a green room beside a framed portrait')
   ]},

@@ -77,6 +77,7 @@
  const iraCaptions={
   'ira-silver-pose-hq':'Silver look.',
   'ira-glove-portrait-hq':'Gloved portrait.',
+  'ira-taillight-hq':'Tail light.',
   'ira-3':'Seated portrait.'
  };
  ira.sections=[
