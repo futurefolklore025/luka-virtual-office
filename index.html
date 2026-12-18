@@ -1189,6 +1189,7 @@ rig.style.transform=`rotate(${a.toFixed(6)}rad)`;
 moth.style.left=`${x.toFixed(3)}px`;moth.style.top=`${y.toFixed(3)}px`;
 }
 function update(dt){
+if(flight){stepFlight(dt);return;}
 if(!goal)chooseGoal();age+=dt;
 const dx=goal.x-x,dy=goal.y-y,d=Math.hypot(dx,dy);
 if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=.55+random()*1.25;chooseGoal();}
@@ -1224,6 +1225,48 @@ const dt=Math.min(.035,last?(t-last)/1000:0);last=t;
 if(!reduced.matches&&!home.hidden&&!document.hidden)update(dt);
 requestAnimationFrame(frame);
 }
+let flight=null,lastTap=0;
+function pickLanding(){
+const vw=innerWidth,margin=mw*.6;let best=null;
+for(let i=0;i<120;i++){
+const dx=(random()<.5?-1:1)*(mw*2.5+random()*Math.max(vw*.45,mw*4));
+const p={x:clamp(x+dx,margin,W-margin),y:margin+random()*(H-2*margin)};
+if(Math.hypot(p.x-x,p.y-y)<mw*2.2)continue;
+if(clearance(p.x,p.y)>mw*.12){best=p;break;}
+}
+return best;
+}
+function startFlight(){
+if(flight)return;
+const to=pickLanding();if(!to)return;
+if(reduced.matches){x=to.x;y=to.y;goal=null;waypoints=[];speed=0;pause=1;drawLegs(false);return;}
+const d=Math.hypot(to.x-x,to.y-y),mid={x:(x+to.x)/2,y:(y+to.y)/2},nx=-(to.y-y)/d,ny=(to.x-x)/d,bend=(random()<.5?-1:1)*d*.28;
+flight={t:0,dur:clamp(d/(mw*3.2),1.1,2.6),from:{x,y},to,c:{x:mid.x+nx*bend,y:mid.y+ny*bend},clock:0};
+goal=null;waypoints=[];speed=0;
+legs.forEach(l=>{l.style.opacity='0';});
+}
+function stepFlight(dt){
+const F=flight;F.t+=dt/F.dur;F.clock+=dt;
+const u=clamp(F.t,0,1),e=smooth(u),m=1-e;
+x=m*m*F.from.x+2*m*e*F.c.x+e*e*F.to.x;y=m*m*F.from.y+2*m*e*F.c.y+e*e*F.to.y;
+const tx=2*m*(F.c.x-F.from.x)+2*e*(F.to.x-F.c.x),ty=2*m*(F.c.y-F.from.y)+2*e*(F.to.y-F.c.y);
+if(Math.hypot(tx,ty)>.001)heading+=clamp(wrap(Math.atan2(ty,tx)-heading),-6*dt,6*dt);
+const lift=Math.sin(Math.PI*u),flap=1+.07*Math.sin(F.clock*70)*Math.min(1,lift*3);
+moth.style.left=x.toFixed(3)+'px';moth.style.top=y.toFixed(3)+'px';
+rig.style.transform=`rotate(${angle().toFixed(6)}rad) scale(${((1+.4*lift)*flap).toFixed(4)})`;
+moth.style.filter=`drop-shadow(${(.6+7*lift).toFixed(2)}px ${(1+11*lift).toFixed(2)}px ${(.6+7*lift).toFixed(2)}px rgba(0,0,0,${(.5-.25*lift).toFixed(2)}))`;
+if(F.t>=1){
+flight=null;moth.style.filter='';legs.forEach(l=>{l.style.opacity='';});
+contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
+pause=1.2+random();speed=0;goal=null;waypoints=[];drawLegs(false);
+}
+}
+root.addEventListener('click',e=>{
+if(!e.target.closest('.lk-moth'))return;
+const now=performance.now();
+if(now-lastTap<450){lastTap=0;return;}
+lastTap=now;e.stopPropagation();e.preventDefault();startFlight();
+},true);
 moth.addEventListener('pointerenter',()=>{hover=true;});moth.addEventListener('pointerleave',()=>{hover=false;});
 moth.addEventListener('focus',()=>{focus=true;});moth.addEventListener('blur',()=>{focus=false;});
 document.addEventListener('visibilitychange',()=>{last=0;});
