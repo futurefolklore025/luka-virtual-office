@@ -323,8 +323,7 @@ Object.assign(iraConcise,{
    photo('ira-alt-2-hq','Metallic grey shorts with blue fur sides and fingerless gloves'),
    photo('ira-kneeling-wide-hq','Model in a sheer white dress leaning on a mirror, wearing a sculptural black hat against a deep blue backdrop'),
    photo('ira-taillight-hq','Model in a sheer top and black bat-winged hat holding a red car tail light against her chest'),
-   photo('ira-garment-detail-hq','Campaign detail of black shorts with blue sides, gloves and boots'),
-   photo('ira-3','Silver-clad figure seated in a green room beside a framed portrait')
+   photo('ira-garment-detail-hq','Campaign detail of black shorts with blue sides, gloves and boots')
   ]},
   {id:'on-set',title:'Build the character on set',text:'The photographs begin with physical decisions: the silhouette, makeup, pose and light. These on-set images show the team preparing the silver look before it becomes a finished portrait.',copyBelow:true,images:[
    photo('ira-bts-styling-hq','Styling team adjusting the reflective costume and tall hat on set','On-set styling.'),
