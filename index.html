@@ -582,7 +582,12 @@ function layout(){
  const chairWidth=809.49375*scale;
  chair.style.width=chairWidth+'px';chair.style.height=732.03750*scale+'px';
  chair.style.left=((mobile?887:1287)*scale-chairWidth/2)+'px';
- chair.style.top=(1111.853+33-120)*scale+'px';chair.style.clipPath='inset('+(74*scale)+'px 0 0 0)';
+ chair.style.top=(1111.853+33-140)*scale+'px';chair.style.clipPath='inset('+(94*scale)+'px 0 0 0)';
+ let under=root.querySelector('.lk-spaghetti-under');
+ if(!under){under=chair.cloneNode(false);under.className='lk-spaghetti-under';under.removeAttribute('alt');under.setAttribute('aria-hidden','true');chair.after(under);}
+ under.style.cssText=chair.style.cssText;under.style.position='absolute';under.style.display='block';under.style.objectFit='fill';under.style.maxWidth='none';under.style.zIndex='3';
+ under.style.clipPath='inset(0 0 '+(732.0375*scale-94*scale)+'px 0)';
+ under.style.opacity='.5';under.style.mixBlendMode='multiply';under.style.filter='saturate(.6) brightness(1.25) blur(.6px)';under.style.pointerEvents='none';
  const lamp=root.querySelector('.lk-spring'),lampSize=(mobile?320:530)*scale;
  lamp.style.width=lamp.style.height=lampSize+'px';
  lamp.style.left=(mobile?142:212)*scale+'px';
