@@ -1380,13 +1380,15 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 
 
 <style id="lk-hint-css">
-@property --lka{syntax:"<angle>";inherits:false;initial-value:0deg}
-.lk-spark{position:absolute;inset:-3px;pointer-events:none;border-radius:var(--lkr,6px);padding:1.6px;opacity:0;transition:opacity .1s ease;z-index:5;
- background:conic-gradient(from var(--lka),rgba(255,255,255,.2) 0deg,rgba(255,255,255,.2) 150deg,rgba(255,255,255,.5) 280deg,rgba(255,255,255,.95) 350deg,#fff 360deg);
- -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
- filter:drop-shadow(0 0 3px rgba(255,255,255,.85));animation:lkSpin 2.6s linear infinite}
-.lk-spark.on{opacity:.9}
-@keyframes lkSpin{to{--lka:360deg}}
+.lk-spark{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity .1s ease;z-index:5}
+.lk-spark.on{opacity:1}
+.lk-spark path{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round}
+.lk-spark .b{stroke-width:1;opacity:.28}
+.lk-spark .t{stroke-width:1.5;opacity:.4;stroke-dasharray:30 70;animation:lkRun 3s linear infinite}
+.lk-spark .h{stroke-width:2;filter:drop-shadow(0 0 2.5px #fff);stroke-dasharray:7 93;animation:lkRunH 3s linear infinite}
+@keyframes lkRun{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+@keyframes lkRunH{from{stroke-dashoffset:-23}to{stroke-dashoffset:-123}}
+@media(prefers-reduced-motion:reduce){.lk-spark .t,.lk-spark .h{animation:none}}
 #lk-hint-label{position:fixed;z-index:9998;pointer-events:none;left:0;top:0;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);color:#111;display:flex;align-items:center;justify-content:center;font:500 13px/1 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.16);opacity:0;transition:opacity .15s ease}
 @media(prefers-reduced-motion:reduce){.lk-spark{animation:none}}
 </style>
@@ -1394,9 +1396,23 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 (function(){
  if(window.LK_CASES_LOCKED)return;
  const root=document.getElementById('lk-balanced-table');if(!root)return;
- const mk=o=>{let s=o.querySelector(':scope>.lk-spark');if(s)return s;s=document.createElement('span');s.className='lk-spark';
-  const cs=getComputedStyle(o);let r=cs.borderTopLeftRadius;if(o.classList.contains('lk-marble'))r='50%';else if(!parseFloat(r))r='6px';
-  s.style.setProperty('--lkr',r);o.append(s);return s;};
+ const P=40,SC=.5;
+ const contour=o=>{const W=o.offsetWidth,H=o.offsetHeight,cw=Math.ceil((W+2*P)*SC),ch=Math.ceil((H+2*P)*SC);
+  const c=document.createElement('canvas');c.width=cw;c.height=ch;const x=c.getContext('2d',{willReadFrequently:true});
+  o.querySelectorAll('img').forEach(i=>{if(!i.offsetWidth||!i.naturalWidth||getComputedStyle(i).display==='none')return;try{x.drawImage(i,(i.offsetLeft+P)*SC,(i.offsetTop+P)*SC,i.offsetWidth*SC,i.offsetHeight*SC);}catch(_){}});
+  let d;try{d=x.getImageData(0,0,cw,ch).data}catch(_){return null}
+  const f=(a,b)=>a>=0&&b>=0&&a<cw&&b<ch&&d[(b*cw+a)*4+3]>110;
+  let sx=-1,sy=-1;outer:for(let b=0;b<ch;b++)for(let a=0;a<cw;a++)if(f(a,b)){sx=a;sy=b;break outer;}
+  if(sx<0)return null;
+  const dx=[1,1,0,-1,-1,-1,0,1],dy=[0,1,1,1,0,-1,-1,-1];let cx=sx,cy=sy,dir=6,pts=[],n=0;
+  do{pts.push([cx,cy]);let k=0;for(;k<8;k++){const dd=(dir+6+k)%8,nx=cx+dx[dd],ny=cy+dy[dd];if(f(nx,ny)){cx=nx;cy=ny;dir=dd;break;}}if(k===8)break;}while((cx!==sx||cy!==sy||pts.length<3)&&++n<20000);
+  const st=Math.max(1,Math.round(pts.length/160));let s=[];for(let i=0;i<pts.length;i+=st)s.push(pts[i]);
+  return 'M'+s.map(p=>((p[0]+.5)/SC-P).toFixed(1)+' '+((p[1]+.5)/SC-P).toFixed(1)).join('L')+'Z';};
+ const mk=o=>{let s=o.querySelector(':scope>.lk-spark');if(s)return s;const dd=contour(o);if(!dd)return {classList:{add(){},remove(){}}};
+  const NS='http://www.w3.org/2000/svg';s=document.createElementNS(NS,'svg');s.setAttribute('class','lk-spark');
+  s.setAttribute('viewBox',(-P)+' '+(-P)+' '+(o.offsetWidth+2*P)+' '+(o.offsetHeight+2*P));s.style.left=-P+'px';s.style.top=-P+'px';s.style.width=(o.offsetWidth+2*P)+'px';s.style.height=(o.offsetHeight+2*P)+'px';
+  ['b','t','h'].forEach(c=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',dd);p.setAttribute('class',c);p.setAttribute('pathLength','100');s.append(p);});
+  o.append(s);return s;};
  const ok=o=>o.classList.contains('lk-object')&&!o.classList.contains('lk-moth')&&o.dataset.project;
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     let cur=null;
