@@ -1230,14 +1230,15 @@ let flight=null,lastTap=0;
 const bodyImg=rig.querySelector('.lk-body');let wings=null;
 function makeWings(){
 if(wings)return wings;
-const poly=['polygon(0 0,.2195% 0,64.7% 100%,0 100%)','polygon(21.35% 0,100% 0,100% 100%,64.5% 100%)'];
-wings=poly.map((p,i)=>{const w=bodyImg.cloneNode(false);w.removeAttribute('data-media');w.setAttribute('aria-hidden','true');w.style.clipPath=p.replace('.2195%','21.55%');w.style.transformOrigin='37% 36%';w.style.visibility='hidden';bodyImg.after(w);return w;});
+const poly=['polygon(0 0,21.55% 0,64.7% 100%,0 100%)','polygon(21.35% 0,100% 0,100% 100%,64.5% 100%)'];
+wings=[];
+for(let side=0;side<2;side++)for(let k=0;k<3;k++){const w=bodyImg.cloneNode(false);w.removeAttribute('data-media');w.setAttribute('aria-hidden','true');w.style.clipPath=poly[side];w.style.transformOrigin='37% 36%';w.style.visibility='hidden';w.style.opacity=['1','.55','.42'][k];if(k)w.style.filter='blur('+(k*.7)+'px)';bodyImg.after(w);wings.push(w);}
 return wings;
 }
 function pickLanding(){
 const vw=innerWidth,margin=mw*.6;let best=null;
 for(let i=0;i<120;i++){
-const dx=(random()<.5?-1:1)*(mw*2.5+random()*Math.max(vw*.45,mw*4));
+const dx=(random()<.5?-1:1)*(mw*2.2+random()*Math.max(vw*.3,mw*3));
 const p={x:clamp(x+dx,margin,W-margin),y:margin+random()*(H-2*margin)};
 if(Math.hypot(p.x-x,p.y-y)<mw*2.2)continue;
 if(clearance(p.x,p.y)>mw*.12){best=p;break;}
@@ -1248,25 +1249,43 @@ function startFlight(){
 if(flight)return;
 const to=pickLanding();if(!to)return;
 if(reduced.matches){x=to.x;y=to.y;goal=null;waypoints=[];speed=0;pause=1;drawLegs(false);return;}
-const d=Math.hypot(to.x-x,to.y-y),mid={x:(x+to.x)/2,y:(y+to.y)/2},nx=-(to.y-y)/d,ny=(to.x-x)/d,bend=(random()<.5?-1:1)*d*.28;
-flight={t:0,dur:clamp(d/(mw*3.2),1.1,2.6),from:{x,y},to,c:{x:mid.x+nx*bend,y:mid.y+ny*bend},clock:0};
+const d=Math.hypot(to.x-x,to.y-y),mid={x:(x+to.x)/2,y:(y+to.y)/2},nx=-(to.y-y)/d,ny=(to.x-x)/d,bend=(random()<.5?-1:1)*d*(.12+random()*.14);
+flight={clock:0,prep:.38,dur:clamp(d/(mw*2.1),1.3,3.2),settle:.22,from:{x,y},to,c:{x:mid.x+nx*bend,y:mid.y+ny*bend},phase:0,dir:Math.atan2(to.y-y,to.x-x),seed:random()*10};
 goal=null;waypoints=[];speed=0;
 legs.forEach(l=>{l.style.opacity='0';});
 makeWings().forEach(w=>{w.style.visibility='visible';});bodyImg.style.visibility='hidden';
 }
 function stepFlight(dt){
-const F=flight;F.t+=dt/F.dur;F.clock+=dt;
-const u=clamp(F.t,0,1),e=smooth(u),m=1-e;
-x=m*m*F.from.x+2*m*e*F.c.x+e*e*F.to.x;y=m*m*F.from.y+2*m*e*F.c.y+e*e*F.to.y;
-const tx=2*m*(F.c.x-F.from.x)+2*e*(F.to.x-F.c.x),ty=2*m*(F.c.y-F.from.y)+2*e*(F.to.y-F.c.y);
-if(Math.hypot(tx,ty)>.001)heading+=clamp(wrap(Math.atan2(ty,tx)-heading),-6*dt,6*dt);
-const lift=Math.sin(Math.PI*u),open=Math.min(1,Math.min(F.t*8,(1-F.t)*5)),ang=(30*Math.PI/180)*open*(.5+.5*Math.sin(F.clock*72-1.57)),flap=1;
-wings[0].style.transform=`rotate(${ang.toFixed(4)}rad)`;wings[1].style.transform=`rotate(${(-ang).toFixed(4)}rad)`;
+const F=flight;F.clock+=dt;
+const tp=F.prep,tf=F.prep+F.dur,te=tf+F.settle;
+let u=clamp((F.clock-tp)/F.dur,0,1);
+const e0=1-Math.pow(1-u,2.2),e=clamp(e0+.045*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u),0,1),m=1-e;
+let px=F.from.x,py=F.from.y,tx=F.to.x-F.from.x,ty=F.to.y-F.from.y,open,freq,wob=0;
+if(F.clock>=tp){
+px=m*m*F.from.x+2*m*e*F.c.x+e*e*F.to.x;py=m*m*F.from.y+2*m*e*F.c.y+e*e*F.to.y;
+tx=2*m*(F.c.x-F.from.x)+2*e*(F.to.x-F.c.x);ty=2*m*(F.c.y-F.from.y)+2*e*(F.to.y-F.c.y);
+}
+const len=Math.hypot(tx,ty)||1,nxv=-ty/len,nyv=tx/len;
+const env=Math.sin(Math.PI*u);
+if(F.clock>=tp&&F.clock<tf){wob=(Math.sin(F.clock*8.7+F.seed)+.6*Math.sin(F.clock*4.3+F.seed*2))*mw*.075*env;
+const surge=Math.sin(F.phase)*mw*.02*env;px+=nxv*wob+tx/len*surge;py+=nyv*wob+ty/len*surge;}
+let target=Math.atan2(ty,tx);
+if(F.clock>=tp&&F.clock<tf)target+=Math.sin(F.clock*6.1+F.seed)*.22*env+wob/mw*1.6;
+heading+=clamp(wrap(target-heading),-9*dt,9*dt);
+if(F.clock<tp){open=.28+.12*(F.clock/tp);freq=11;}
+else if(F.clock<tf){open=1-.25*Math.max(0,(u-.75)/.25);freq=u<.12?9:(u>.8?8:7);}
+else{open=Math.max(0,1-(F.clock-tf)/F.settle)*.7;freq=9;}
+F.phase+=dt*Math.PI*2*freq;
+const wave=.5+.5*Math.sin(F.phase),dwave=Math.cos(F.phase),ang=(38*Math.PI/180)*open*wave,skew=dwave*.14*open;
+const fr=[1,.68,.38];
+for(let side=0;side<2;side++)for(let k=0;k<3;k++){const s=side?-1:1;wings[side*3+k].style.transform=`rotate(${(s*ang*fr[k]).toFixed(4)}rad) skewX(${(-s*skew*(k+1)/2).toFixed(4)}rad)`;}
+const lift=F.clock<tp?F.clock/tp*.25:(F.clock<tf?.25+.75*env:Math.max(0,.25*(1-(F.clock-tf)/F.settle)));
+x=px;y=py;
 moth.style.left=x.toFixed(3)+'px';moth.style.top=y.toFixed(3)+'px';
-rig.style.transform=`rotate(${angle().toFixed(6)}rad) scale(${((1+.4*lift)*flap).toFixed(4)})`;
-moth.style.filter=`drop-shadow(${(.6+7*lift).toFixed(2)}px ${(1+11*lift).toFixed(2)}px ${(.6+7*lift).toFixed(2)}px rgba(0,0,0,${(.5-.25*lift).toFixed(2)}))`;
-if(F.t>=1){
-flight=null;moth.style.filter='';legs.forEach(l=>{l.style.opacity='';});wings.forEach(w=>{w.style.visibility='hidden';w.style.transform='';});bodyImg.style.visibility='';
+rig.style.transform=`rotate(${angle().toFixed(6)}rad) scale(${(1+.16*lift).toFixed(4)})`;
+moth.style.filter=`drop-shadow(${(.6+4.5*lift).toFixed(2)}px ${(1+8*lift).toFixed(2)}px ${(.6+5*lift).toFixed(2)}px rgba(0,0,0,${(.5-.22*lift).toFixed(2)}))`;
+if(F.clock>=te){
+x=F.to.x;y=F.to.y;flight=null;moth.style.filter='';legs.forEach(l=>{l.style.opacity='';});wings.forEach(w=>{w.style.visibility='hidden';w.style.transform='';});bodyImg.style.visibility='';
 contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 pause=1.2+random();speed=0;goal=null;waypoints=[];drawLegs(false);
 }
