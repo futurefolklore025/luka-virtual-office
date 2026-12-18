@@ -312,13 +312,14 @@ ikeaDiningKitchen.images=ikeaDiningKitchen.images.map(m=>m.key==='ikea-dining-da
 // V30: Ira Rumora — campaign first, supported by real set and post-production material.
 Object.assign(iraConcise,{
  subtitle:'Survival Tactics',kind:'Fashion campaign · Art direction · Photography',
- hero:'ira-blue-portrait-hq',heroAlt:'Finished campaign portrait with a sculptural black hat, red eyes and blue backdrop',
+ hero:'ira-kneeling-hq',landscape:true,heroAlt:'Model in a sheer white dress leaning on a mirror, wearing a sculptural black hat against a deep blue backdrop',
  intro:'Ira Rumora’s Survival Tactics turns protective gestures into clothing. Through Future Folklore, we translated the collection into a cast of characters.',
  role:'Within Future Folklore’s joint image-making, I contributed to art direction on set and photography, and personally worked on image processing and post-production experiments.',
  status:'Fall/Winter collection · 2024',
  contents:[['Campaign','campaign'],['On set','on-set'],['Image development','process'],['Final images','finals']],
  sections:[
   {id:'campaign',title:'Give each look a character',text:'Full-length poses, direct portraits and material details give the collection different registers, from the sculptural silver silhouette to the gestures of the gloved figure.',copyBelow:true,images:[
+   photo('ira-blue-portrait-hq','Finished campaign portrait with a sculptural black hat, red eyes and blue backdrop'),
    photo('ira-silver-pose-hq','Full-length campaign photograph of the silver-clad figure in a kneeling pose'),
    photo('ira-glove-portrait-hq','Campaign portrait of a model holding a black gloved hand beside her face'),
    photo('ira-garment-detail-hq','Campaign detail of black shorts with blue sides, gloves and boots'),

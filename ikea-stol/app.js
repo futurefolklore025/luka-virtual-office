@@ -13,7 +13,7 @@ imageSizes["klisab-led-set-wide"]=[970, 728];
 imageSizes["klisab-social-space"]=[613, 765];imageSizes["klisab-social-portrait"]=[313, 418];imageSizes["klisab-social-cloth"]=[349, 465];
 imageSizes["klisab-social-portrait-hq"]=[1256,1675];imageSizes["klisab-social-cloth-hq"]=[1256,1675];
 imageSizes["ikea-dining-kitchen-hq"]=[1800,1800];
-imageSizes["ira-silver-pose-hq"]=[1500, 2000];imageSizes["ira-blue-portrait-hq"]=[1500, 2000];imageSizes["ira-glove-portrait-hq"]=[1500, 2000];imageSizes["ira-garment-detail-hq"]=[1500, 2000];imageSizes["ira-nose-portrait-hq"]=[1500, 2000];imageSizes["ira-bts-styling-hq"]=[1500, 2000];imageSizes["ira-bts-preparation-hq"]=[1500, 2000];imageSizes["ira-edit-review-hq"]=[2000, 1322];
+imageSizes["ira-kneeling-hq"]=[1511, 2017];imageSizes["ira-silver-pose-hq"]=[1500, 2000];imageSizes["ira-blue-portrait-hq"]=[1500, 2000];imageSizes["ira-glove-portrait-hq"]=[1500, 2000];imageSizes["ira-garment-detail-hq"]=[1500, 2000];imageSizes["ira-nose-portrait-hq"]=[1500, 2000];imageSizes["ira-bts-styling-hq"]=[1500, 2000];imageSizes["ira-bts-preparation-hq"]=[1500, 2000];imageSizes["ira-edit-review-hq"]=[2000, 1322];
 imageSizes['culture-red-portrait-hq']=[1760,2200];
 imageSizes['culture-blue-book-hq']=[1760,2200];
 imageSizes['culture-sofa-gradient']=[484,646];imageSizes['culture-group-outline']=[734,978];
