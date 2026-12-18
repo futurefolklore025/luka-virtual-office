@@ -21,12 +21,12 @@
   return (l.split(' — ')[0] || keyOf(el)).trim() + ' [' + keyOf(el) + ']';
  }
  function curScale() { return (scene.offsetWidth / 4000) || scale; }
- function apply(el, x, y) { el.style.translate = (x * curScale()) + 'px ' + (y * curScale()) + 'px'; }
- function get(el) { return saved[keyOf(el)] || { x: 0, y: 0 }; }
- function put(el, x, y) { saved[keyOf(el)] = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 }; apply(el, x, y); store(); updateInfo(); }
+ function apply(el, x, y, r) { el.style.translate = (x * curScale()) + 'px ' + (y * curScale()) + 'px'; el.style.rotate = (r || 0) + 'deg'; }
+ function get(el) { const s = saved[keyOf(el)] || {}; return { x: s.x || 0, y: s.y || 0, r: s.r || 0 }; }
+ function put(el, x, y, r) { if (r === undefined) r = get(el).r; saved[keyOf(el)] = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, r: Math.round(r * 10) / 10 }; apply(el, x, y, r); store(); updateInfo(); }
  function store() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
 
- function applyAll() { for (const el of items()) { const s = saved[keyOf(el)]; if (s) apply(el, s.x, s.y); } }
+ function applyAll() { for (const el of items()) { const s = saved[keyOf(el)]; if (s) apply(el, s.x || 0, s.y || 0, s.r || 0); } placeHandle(); }
 
  function hit(x, y) {
   const list = items(), els = document.elementsFromPoint(x, y);
@@ -53,7 +53,7 @@
   if (!info) return;
   if (!sel) { info.textContent = 'Dodirni ili povuci predmet.'; return; }
   const s = get(sel);
-  info.textContent = nameOf(sel) + '  pomak ' + s.x + ', ' + s.y;
+  info.textContent = nameOf(sel) + '  pomak ' + s.x + ', ' + s.y + '  rotacija ' + s.r + '°'; placeHandle();
  }
  function buildPanel() {
   const st = document.createElement('style');
@@ -65,17 +65,19 @@
   document.head.appendChild(st);
   panel = document.createElement('div'); panel.id = 'lk-uredi';
   panel.innerHTML = '<div class="r"><b>UREĐIVANJE STOLA</b><span data-i></span></div>'
-   + '<div class="r"><button data-a="undo">Poništi korak</button><button data-a="reset1">Vrati ovaj predmet</button><button data-a="resetall">Vrati sve</button>'
+   + '<div class="r"><button data-a="undo">Poništi korak</button><button data-a="rl">⟲ -1°</button><button data-a="rr">⟳ +1°</button><button data-a="reset1">Vrati ovaj predmet</button><button data-a="resetall">Vrati sve</button>'
    + '<button data-a="copy" class="g">Kopiraj raspored</button><button data-a="exit">Izlaz</button></div>'
-   + '<div class="r" style="opacity:.7;font-size:12px">Povuci predmet. Strelice = 1 px, Shift+strelice = 10 px. Raspored se sam sprema.</div>';
+   + '<div class="r" style="opacity:.7;font-size:12px">Povuci predmet. Strelice = 1 px, Shift+strelice = 10 px. Rotacija: okrugla ručka iznad predmeta, ili tipke Q / E (Shift = 5°). Raspored se sam sprema.</div>';
   document.body.appendChild(panel);
   info = panel.querySelector('[data-i]'); updateInfo();
   panel.addEventListener('pointerdown', e => e.stopPropagation());
   panel.addEventListener('click', e => {
    const a = e.target.dataset && e.target.dataset.a; if (!a) return;
-   if (a === 'undo') { const h = history.pop(); if (h) { put(h.el, h.x, h.y); } }
-   else if (a === 'reset1' && sel) { put(sel, 0, 0); }
-   else if (a === 'resetall') { if (confirm('Vratiti sve predmete na zadano?')) { saved = {}; store(); for (const el of items()) el.style.translate = ''; updateInfo(); } }
+   if (a === 'undo') { const h = history.pop(); if (h) { put(h.el, h.x, h.y, h.r); } }
+   else if (a === 'reset1' && sel) { put(sel, 0, 0, 0); }
+   else if (a === 'rl' && sel) rotBy(e.shiftKey ? -5 : -1);
+   else if (a === 'rr' && sel) rotBy(e.shiftKey ? 5 : 1);
+   else if (a === 'resetall') { if (confirm('Vratiti sve predmete na zadano?')) { saved = {}; store(); for (const el of items()) { el.style.translate = ''; el.style.rotate = ''; } updateInfo(); } }
    else if (a === 'copy') copyOut(e.target);
    else if (a === 'exit') location.href = location.href.replace(/([?&])uredi=1&?/, '$1').replace(/[?&]$/, '');
   });
@@ -83,8 +85,8 @@
  function copyOut(btn) {
   const sc = curScale(), rows = [];
   for (const el of items()) {
-   const s = saved[keyOf(el)]; if (!s || (!s.x && !s.y)) continue;
-   rows.push(nameOf(el) + ': pomak x ' + s.x + ', y ' + s.y + ' (jedinice plana 4000x800; px na ekranu = x*' + sc.toFixed(3) + ')');
+   const s = saved[keyOf(el)]; if (!s || (!s.x && !s.y && !s.r)) continue;
+   rows.push(nameOf(el) + ': pomak x ' + s.x + ', y ' + s.y + ', rotacija ' + (s.r || 0) + '° (jedinice plana 4000x800; px na ekranu = x*' + sc.toFixed(3) + ')');
   }
   const txt = 'RASPORED STOLA (pomak od zadanog)\n' + (rows.join('\n') || '(nema promjena)') + '\n\nJSON: ' + JSON.stringify(saved);
   const done = () => { const o = btn.textContent; btn.textContent = 'Kopirano'; setTimeout(() => btn.textContent = o, 1500); };
@@ -92,20 +94,55 @@
   else prompt('Kopiraj ručno:', txt);
  }
 
+ function rotBy(d) {
+  if (!sel) return; const s = get(sel);
+  history.push({ el: sel, x: s.x, y: s.y, r: s.r });
+  put(sel, s.x, s.y, s.r + d);
+ }
+ let handle, rot = null;
+ function placeHandle() {
+  if (!handle) return;
+  if (!sel) { handle.style.display = 'none'; return; }
+  const r = sel.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const rad = Math.max(r.width, r.height) / 2 + 30, a = (get(sel).r - 90) * Math.PI / 180;
+  handle.style.display = 'block';
+  handle.style.left = (cx + Math.cos(a) * rad - 14) + 'px'; handle.style.top = (cy + Math.sin(a) * rad - 14) + 'px';
+ }
+ function buildHandle() {
+  handle = document.createElement('div'); handle.id = 'lk-rot'; handle.title = 'Povuci za rotaciju';
+  handle.style.cssText = 'position:fixed;z-index:99998;width:28px;height:28px;border-radius:50%;background:#ff5a1f;border:2px solid #fff;box-shadow:0 2px 8px #0006;display:none;cursor:grab;touch-action:none;color:#fff;font:16px/24px system-ui;text-align:center;user-select:none';
+  handle.textContent = '⟳';
+  document.body.appendChild(handle);
+  handle.addEventListener('pointerdown', e => {
+   if (!sel) return; e.preventDefault(); e.stopPropagation();
+   const r = sel.getBoundingClientRect(), s = get(sel);
+   rot = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, a0: Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)), r0: s.r, x: s.x, y: s.y, moved: false, id: e.pointerId };
+   handle.setPointerCapture(e.pointerId);
+  });
+  handle.addEventListener('pointermove', e => {
+   if (!rot) return; e.preventDefault();
+   let d = (Math.atan2(e.clientY - rot.cy, e.clientX - rot.cx) - rot.a0) * 180 / Math.PI;
+   if (e.shiftKey) d = Math.round(d / 5) * 5;
+   if (!rot.moved) { history.push({ el: sel, x: rot.x, y: rot.y, r: rot.r0 }); rot.moved = true; }
+   put(sel, rot.x, rot.y, rot.r0 + d);
+  });
+  const end = () => { rot = null; };
+  handle.addEventListener('pointerup', end); handle.addEventListener('pointercancel', end);
+ }
  function autoScroll(x) {
   const w = innerWidth, m = 70;
   if (x > w - m) pan.scrollLeft += 18; else if (x < m) pan.scrollLeft -= 18;
  }
 
  function onDown(e) {
-  if (e.target.closest && e.target.closest('#lk-uredi')) return;
+  if (e.target.closest && (e.target.closest('#lk-uredi') || e.target.id === 'lk-rot')) return;
   if (e.button !== undefined && e.button > 0) return;
   const el = hit(e.clientX, e.clientY);
   if (!el) return;
   e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
   select(el);
   const s = get(el);
-  drag = { el, sx: e.clientX, sy: e.clientY, ox: s.x, oy: s.y, sl: pan.scrollLeft, id: e.pointerId, moved: false };
+  drag = { el, sx: e.clientX, sy: e.clientY, ox: s.x, oy: s.y, or: s.r, sl: pan.scrollLeft, id: e.pointerId, moved: false };
   try { el.setPointerCapture && el.setPointerCapture(e.pointerId); } catch (_) {}
  }
  function onMove(e) {
@@ -114,14 +151,14 @@
   const sc = curScale();
   const dx = (e.clientX - drag.sx + (pan.scrollLeft - drag.sl)) / sc, dy = (e.clientY - drag.sy) / sc;
   if (!drag.moved && Math.hypot(dx, dy) * sc < 3) return;
-  if (!drag.moved) { history.push({ el: drag.el, x: drag.ox, y: drag.oy }); drag.moved = true; }
-  apply(drag.el, drag.ox + dx, drag.oy + dy);
+  if (!drag.moved) { history.push({ el: drag.el, x: drag.ox, y: drag.oy, r: drag.or }); drag.moved = true; }
+  apply(drag.el, drag.ox + dx, drag.oy + dy, drag.or); placeHandle();
   drag.cur = { x: drag.ox + dx, y: drag.oy + dy };
   autoScroll(e.clientX);
  }
  function onUp(e) {
   if (!drag) return;
-  if (drag.moved && drag.cur) put(drag.el, drag.cur.x, drag.cur.y);
+  if (drag.moved && drag.cur) put(drag.el, drag.cur.x, drag.cur.y, drag.or);
   drag = null;
  }
  function blockClick(e) {
@@ -129,11 +166,12 @@
   if (hit(e.clientX, e.clientY)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); }
  }
  function onKey(e) {
+  if (sel && /^[qQeE]$/.test(e.key)) { rotBy((/[qQ]/.test(e.key) ? -1 : 1) * (e.shiftKey ? 5 : 1)); e.preventDefault(); return; }
   if (!sel || !/^Arrow/.test(e.key)) return;
   const st = e.shiftKey ? 10 : 1, s = get(sel), k = e.key;
-  history.push({ el: sel, x: s.x, y: s.y });
+  history.push({ el: sel, x: s.x, y: s.y, r: s.r });
   const d = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[k];
-  put(sel, s.x + d[0] / curScale() * 1, s.y + d[1] / curScale() * 1);
+  put(sel, s.x + d[0] / curScale(), s.y + d[1] / curScale(), s.r);
   e.preventDefault(); e.stopPropagation();
  }
 
@@ -142,7 +180,7 @@
   scene = root.querySelector('.lk-scene'); pan = root.querySelector('.lk-pan');
   if (!scene || !pan) return;
   window.LK_EDIT_MODE = true;
-  buildPanel(); applyAll();
+  buildPanel(); buildHandle(); applyAll(); pan.addEventListener('scroll', placeHandle, { passive: true });
   for (const t of ['pointerdown', 'mousedown', 'touchstart']) window.addEventListener(t, t === 'pointerdown' ? onDown : e => {
    if (e.target.closest && e.target.closest('#lk-uredi')) return;
    const p = e.touches ? e.touches[0] : e; if (hit(p.clientX, p.clientY)) { e.stopPropagation(); e.stopImmediatePropagation(); }
