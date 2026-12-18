@@ -327,3 +327,7 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 .case-route .application-phones figcaption{text-align:center}
 .case-route:not([data-project="final-offer"]) .next-project img{height:auto;max-height:230px;width:auto;max-width:min(100%,340px);justify-self:end;margin-right:10%;border-radius:14px;transform:rotate(-1.5deg);box-shadow:0 10px 30px rgba(0,0,0,.14)}
 .case-route .case-chapter:has(figure.case-film:not(.case-opening-film)) .case-chapter-copy{max-width:900px;margin-inline:auto}
+
+/* KLISAB phone: white corners of the device photo disappear on the page */
+.editorial-trial .trial-device-composite{isolation:auto !important}
+.editorial-trial .trial-device-composite>img:not(.trial-device-hardware){mix-blend-mode:multiply}
