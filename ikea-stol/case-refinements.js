@@ -34,10 +34,10 @@
  skyn.status='Website redesign in progress.';
  skyn.contents=[['Image-making','images'],['Digital','digital']];
  skyn.sections=[
-  {...s.images,title:'Image-making',text:''},
+  {...s.images,title:'Image-making',text:'',images:s.images.images.map(im=>im.key==='skyn-product'?{...im,caption:'Original pack on yellow fabric, lit by long diagonal shadows.'}:im.key==='skyn-red'?{...im,caption:'CGI study: the same softness and controlled light, without the product.'}:im)},
   {id:'digital',title:'Digital',group:[
-   {...s.digital,id:'desktop',title:'',text:'',video:{...s.digital.video,srcPath:'trial-media/skyn-desktop-portfolio.mp4',label:'Desktop website motion'}},
-   {...s.mobile,title:'',text:'',video:{...s.mobile.video,label:'Mobile website motion'}}
+   {...s.digital,id:'desktop',title:'',text:'',video:{...s.digital.video,srcPath:'trial-media/skyn-desktop-portfolio.mp4',label:'Desktop website motion · Redesign in progress'}},
+   {...s.mobile,title:'',text:'',video:{...s.mobile.video,label:'Mobile website motion · Redesign in progress'}}
   ]}
  ];
  skyn.credits=[
