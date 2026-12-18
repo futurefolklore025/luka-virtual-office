@@ -1381,7 +1381,7 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 
 <style id="lk-hint-css">
 @property --lka{syntax:"<angle>";inherits:false;initial-value:0deg}
-.lk-spark{position:absolute;inset:-3px;pointer-events:none;border-radius:var(--lkr,6px);padding:1.6px;opacity:0;transition:opacity .35s ease;z-index:5;
+.lk-spark{position:absolute;inset:-3px;pointer-events:none;border-radius:var(--lkr,6px);padding:1.6px;opacity:0;transition:opacity .1s ease;z-index:5;
  background:conic-gradient(from var(--lka),rgba(255,255,255,.2) 0deg,rgba(255,255,255,.2) 150deg,rgba(255,255,255,.5) 280deg,rgba(255,255,255,.95) 350deg,#fff 360deg);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
  filter:drop-shadow(0 0 3px rgba(255,255,255,.85));animation:lkSpin 2.6s linear infinite}
@@ -1399,12 +1399,10 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
   s.style.setProperty('--lkr',r);o.append(s);return s;};
  const ok=o=>o.classList.contains('lk-object')&&!o.classList.contains('lk-moth')&&o.dataset.project;
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const lab=document.createElement('div');lab.id='lk-hint-label';lab.textContent='\u2197';document.body.append(lab);
-  let cur=null;
-  root.addEventListener('mouseover',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&ok(o)){cur=o;const s=mk(o);requestAnimationFrame(()=>s.classList.add('on'));lab.style.opacity='1';}});
-  root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur){cur=null;const s=o.querySelector(':scope>.lk-spark');if(s)s.classList.remove('on');lab.style.opacity='0';}});
-  root.addEventListener('mousemove',e=>{lab.style.transform='translate('+(e.clientX+14)+'px,'+(e.clientY+14)+'px)';});
- }else{
+    let cur=null;
+  root.addEventListener('mouseover',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&ok(o)){cur=o;const s=mk(o);s.classList.add('on');}});
+  root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur){cur=null;const s=o.querySelector(':scope>.lk-spark');if(s)s.classList.remove('on');}});
+   }else{
   let seen=false;try{seen=sessionStorage.getItem('lkHint')==='1'}catch(_){}
   if(!seen){
    setTimeout(()=>{
