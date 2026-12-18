@@ -13,6 +13,7 @@
  klisab.sections=[
   {...k.applications,title:'On screen',text:'',mediaClass:'case-device-views trial-phone-single',images:[{
    ...k.applications.images[0],
+   key:'klisab-mobile-device',
    alt:'KLISAB campaign collage motion within the mobile presentation',
    caption:'Campaign collage · Motion.',
    deviceVideo:{src:'trial-media/klisab-collage-original.mp4',poster:'trial-media/klisab-collage-poster.webp'}

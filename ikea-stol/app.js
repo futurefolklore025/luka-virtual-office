@@ -34,7 +34,7 @@ imageSizes["thumb-skyn-800"]=[800, 500];
 imageSizes['pet-pak-01']=[2048,2560];imageSizes['pet-pak-03']=[2048,2560];imageSizes['pet-pak-04']=[2048,2560];imageSizes['pet-pak-05']=[2048,2560];imageSizes['thumb-pet-pak']=[1600,1000];imageSizes['thumb-pet-pak-800']=[800,500];
 Object.assign(imageSizes,{"mammii-gold": [2000, 2500], "mammii-red": [2000, 2500], "mammii-pink": [1440, 1700], "supplement-posters": [1405, 580], "supplement-keychain": [699, 873], "supplement-stickers": [699, 873], "thumb-mammii": [1600, 1000], "thumb-supplement": [1600, 1000]});
 Object.assign(imageSizes,{'supplement-poster-blue':[463,580],'supplement-poster-pink':[463,580],'supplement-poster-names':[463,580],'supplement-type-rule':[660,500]});
-Object.assign(imageSizes,{"mammii-silver-scene": [2048, 2560], "mammii-red-total": [2048, 2560], "supplement-matches": [916, 880], "supplement-figure": [779, 880], "supplement-pattern": [1053, 554], "klisab-mobile-collage": [627, 1287], "klisab-mobile-panels": [627, 1287]});
+Object.assign(imageSizes,{"mammii-silver-scene": [2048, 2560], "mammii-red-total": [2048, 2560], "supplement-matches": [916, 880], "supplement-figure": [779, 880], "supplement-pattern": [1053, 554], "klisab-mobile-collage": [627, 1287], "klisab-mobile-device": [627, 1287], "klisab-mobile-panels": [627, 1287]});
 Object.assign(imageSizes,{"mammii-colour-1":[3277,4096],"mammii-colour-2":[3277,4096],"mammii-colour-3":[3277,4096]});
 Object.assign(imageSizes,Object.fromEntries([1,2,3,4,5].map(i=>[`mammii-opening-${i}`,[1800,2250]])));
 imageSizes["mammii-treatment-mobile-adapted"]=[1125,2751];

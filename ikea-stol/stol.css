@@ -330,4 +330,3 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 
 /* KLISAB phone: white corners of the device photo disappear on the page */
 .editorial-trial .trial-device-composite{isolation:auto !important}
-.editorial-trial .trial-device-composite>img:not(.trial-device-hardware){mix-blend-mode:multiply}
