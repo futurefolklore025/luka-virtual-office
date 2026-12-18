@@ -1226,6 +1226,13 @@ if(!reduced.matches&&!home.hidden&&!document.hidden)update(dt);
 requestAnimationFrame(frame);
 }
 let flight=null,lastTap=0;
+const bodyImg=rig.querySelector('.lk-body');let wings=null;
+function makeWings(){
+if(wings)return wings;
+const poly=['polygon(0 0,.2195% 0,64.7% 100%,0 100%)','polygon(21.35% 0,100% 0,100% 100%,64.5% 100%)'];
+wings=poly.map((p,i)=>{const w=bodyImg.cloneNode(false);w.removeAttribute('data-media');w.setAttribute('aria-hidden','true');w.style.clipPath=p.replace('.2195%','21.55%');w.style.transformOrigin='37% 36%';w.style.visibility='hidden';bodyImg.after(w);return w;});
+return wings;
+}
 function pickLanding(){
 const vw=innerWidth,margin=mw*.6;let best=null;
 for(let i=0;i<120;i++){
@@ -1244,6 +1251,7 @@ const d=Math.hypot(to.x-x,to.y-y),mid={x:(x+to.x)/2,y:(y+to.y)/2},nx=-(to.y-y)/d
 flight={t:0,dur:clamp(d/(mw*3.2),1.1,2.6),from:{x,y},to,c:{x:mid.x+nx*bend,y:mid.y+ny*bend},clock:0};
 goal=null;waypoints=[];speed=0;
 legs.forEach(l=>{l.style.opacity='0';});
+makeWings().forEach(w=>{w.style.visibility='visible';});bodyImg.style.visibility='hidden';
 }
 function stepFlight(dt){
 const F=flight;F.t+=dt/F.dur;F.clock+=dt;
@@ -1251,12 +1259,13 @@ const u=clamp(F.t,0,1),e=smooth(u),m=1-e;
 x=m*m*F.from.x+2*m*e*F.c.x+e*e*F.to.x;y=m*m*F.from.y+2*m*e*F.c.y+e*e*F.to.y;
 const tx=2*m*(F.c.x-F.from.x)+2*e*(F.to.x-F.c.x),ty=2*m*(F.c.y-F.from.y)+2*e*(F.to.y-F.c.y);
 if(Math.hypot(tx,ty)>.001)heading+=clamp(wrap(Math.atan2(ty,tx)-heading),-6*dt,6*dt);
-const lift=Math.sin(Math.PI*u),flap=1+.07*Math.sin(F.clock*70)*Math.min(1,lift*3);
+const lift=Math.sin(Math.PI*u),open=Math.min(1,Math.min(F.t*8,(1-F.t)*5)),ang=(30*Math.PI/180)*open*(.5+.5*Math.sin(F.clock*72-1.57)),flap=1;
+wings[0].style.transform=`rotate(${ang.toFixed(4)}rad)`;wings[1].style.transform=`rotate(${(-ang).toFixed(4)}rad)`;
 moth.style.left=x.toFixed(3)+'px';moth.style.top=y.toFixed(3)+'px';
 rig.style.transform=`rotate(${angle().toFixed(6)}rad) scale(${((1+.4*lift)*flap).toFixed(4)})`;
 moth.style.filter=`drop-shadow(${(.6+7*lift).toFixed(2)}px ${(1+11*lift).toFixed(2)}px ${(.6+7*lift).toFixed(2)}px rgba(0,0,0,${(.5-.25*lift).toFixed(2)}))`;
 if(F.t>=1){
-flight=null;moth.style.filter='';legs.forEach(l=>{l.style.opacity='';});
+flight=null;moth.style.filter='';legs.forEach(l=>{l.style.opacity='';});wings.forEach(w=>{w.style.visibility='hidden';w.style.transform='';});bodyImg.style.visibility='';
 contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 pause=1.2+random();speed=0;goal=null;waypoints=[];drawLegs(false);
 }
