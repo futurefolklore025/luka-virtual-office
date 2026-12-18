@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hr">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raspored stola — Luka Kedžo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ef;color:#242321;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:1180px;margin:auto;padding:20px}.head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:12px}.head h1{font-size:20px;font-weight:550;margin:0}.head p{margin:4px 0 0;color:#686762}.pill{font-size:12px;color:#565650}.board{overflow:auto;border:1px solid #c9c7c1;border-radius:12px;background:#fff;box-shadow:0 6px 24px #1919190c;overscroll-behavior:contain}.board svg{display:block;width:100%;min-width:880px;height:auto;touch-action:none}.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar button,.toolbar a{appearance:none;border:1px solid #cac8c1;background:#fff;color:#272723;border-radius:8px;padding:8px 11px;font:inherit;text-decoration:none;cursor:pointer}.toolbar button:hover,.toolbar a:hover{background:#eeede8}.selected-name{font-weight:600;min-width:124px}.readout{color:#696861;font-variant-numeric:tabular-nums}.hint{color:#66645d;font-size:12px;margin:6px 0 10px}.out{display:none;width:100%;height:90px;border:1px solid #c9c7c1;border-radius:8px;padding:8px;font:11px/1.4 ui-monospace,monospace}.out.show{display:block}.table{fill:#fbfaf7;stroke:#62635f;stroke-width:6}.edge{fill:none;stroke:#969791;stroke-width:4}.grid{stroke:#d9d8d1;stroke-width:2}.rail{stroke:#83867f;stroke-width:8}.obj{cursor:grab;touch-action:none}.obj:active{cursor:grabbing}.obj rect,.obj ellipse,.obj circle,.obj path{vector-effect:non-scaling-stroke}.obj .shape{fill:#e9e7e0;stroke:#292a28;stroke-width:3}.obj.photo .shape{fill:#fff;stroke:#292a28;stroke-width:3}.obj .label{font:600 24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#272824;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.obj .sub{font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#66665e;text-anchor:middle;pointer-events:none}.obj .detail{fill:none;stroke:#777970;stroke-width:2;pointer-events:none}.obj.selected .shape{stroke:#087f8c;stroke-width:7;fill:#e5f3f2}.obj.selected .label{fill:#075d66}.obj .pin{fill:#087f8c;stroke:#fff;stroke-width:3}.legend{display:flex;gap:12px;flex-wrap:wrap;color:#57564f;font-size:12px}.legend b{font-weight:600}
+@media(max-width:600px){.wrap{padding:12px}.head{display:block}.pill{display:block;margin-top:8px}.head h1{font-size:18px}.toolbar{gap:6px}.toolbar button{padding:8px}.board svg{min-width:900px}}
+</style>
+<div class="wrap">
+ <header class="head"><div><h1>Tlocrt stola</h1><p>Odaberi objekt, povuci ga na novo mjesto i rotiraj.</p></div><span class="pill">Nacrt je shematski • raspored se sprema u ovom pregledniku</span></header>
+<div class="board" aria-label="Interaktivni tlocrt, pomiči sadržaj vodoravno na manjem ekranu"><svg id="plan" viewBox="0 0 4240 1000" role="application" aria-label="Tlocrt radnog stola">
+<rect class="table" x="120" y="100" width="4000" height="800" rx="25"/>
+<rect class="edge" x="136" y="116" width="3968" height="768" rx="18"/>
+<path class="grid" d="M136 460H4104M136 800H4104"/><path class="rail" d="M840 116V884M1560 116V884M2280 116V884M3000 116V884M3720 116V884"/>
+<text x="160" y="154" fill="#777970" font-size="20" letter-spacing="3">STOL • TOP DOWN</text>
+  <g id="objects"></g>
+ </svg></div>
+ <div class="toolbar">
+  <span class="selected-name" id="name">Odaberi objekt</span><span class="readout" id="readout">x — · y — · kut —</span>
+  <button type="button" data-move="-20,0" aria-label="Pomakni lijevo">←</button><button type="button" data-move="0,-20" aria-label="Pomakni gore">↑</button><button type="button" data-move="0,20" aria-label="Pomakni dolje">↓</button><button type="button" data-move="20,0" aria-label="Pomakni desno">→</button>
+  <button type="button" data-rotate="-5">↶ −5°</button><button type="button" data-rotate="5">↷ +5°</button>
+  <button type="button" id="reset">Vrati početni raspored</button><button type="button" id="export">Kopiraj raspored</button>
+ </div>
+ <p class="hint">Na mobitelu povuci plan lijevo/desno da dođeš do cijelog stola. Povlačenje objekta ga pomiče; gumbi rade precizni pomak i rotaciju. Potvrđeni raspored poslije ću prenijeti na stol.</p>
+ <div class="legend"><span><b>Fotografije i radovi</b> • pravokutnici</span><span><b>Predmeti</b> • kružni i zaobljeni obrisi</span><span>Za odabir dodirni objekt</span></div>
+ <textarea class="out" id="out" readonly aria-label="Koordinate rasporeda"></textarea>
+</div>
+<script src="stol-raspored.js?v=20261217-kugla-zakljucano"></script>
+<script>
+const initial=structuredClone(window.LK_DEFAULT_PLAN);
+const key='lk-table-plan-v2';let items;try{items=JSON.parse(localStorage.getItem(key))||structuredClone(initial)}catch{items=structuredClone(initial)}if(!items.some(o=>o.id==='business-card')){items.push({...initial.find(o=>o.id==='business-card')});localStorage.setItem(key,JSON.stringify(items))}let selected=null,drag=null;
+const actualSizes={sphere:[318,106],cube:[550,550],magnifier:[184,184],candy:[86,72],stone:[200,200]};
+let sizingCorrected=false;for(const o of items)if(actualSizes[o.id]){const [w,h]=actualSizes[o.id];sizingCorrected ||= o.w!==w||o.h!==h;o.w=w;o.h=h;}
+const svg=document.querySelector('#plan'),layer=document.querySelector('#objects'),nameEl=document.querySelector('#name'),read=document.querySelector('#readout');
+ function render(){layer.replaceChildren();for(const o of items){clampItem(o);const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.classList.add('obj',o.k);g.dataset.id=o.id;g.setAttribute('transform',`translate(${o.x+120} ${o.y+100}) rotate(${o.r})`);if(o.id===selected)g.classList.add('selected');
+ const rect=document.createElementNS(svg.namespaceURI,'rect');rect.classList.add('shape');rect.setAttribute('x',-o.w/2);rect.setAttribute('y',-o.h/2);rect.setAttribute('width',o.w);rect.setAttribute('height',o.h);rect.setAttribute('rx',o.k==='photo'?5:Math.min(o.w,o.h)*.22);g.append(rect);
+ if(o.k==='photo'){const inner=document.createElementNS(svg.namespaceURI,'rect');inner.classList.add('detail');inner.setAttribute('x',-o.w/2+13);inner.setAttribute('y',-o.h/2+13);inner.setAttribute('width',o.w-26);inner.setAttribute('height',o.h-26);inner.setAttribute('rx',2);g.append(inner)}else{const c=document.createElementNS(svg.namespaceURI,'circle');c.classList.add('detail');c.setAttribute('r',Math.min(o.w,o.h)*.31);g.append(c)}
+ const label=document.createElementNS(svg.namespaceURI,'text');label.classList.add('label');label.textContent=o.n;label.setAttribute('y',o.h>180?0:4);label.setAttribute('font-size',Math.max(18,Math.min(30,o.w/11)));g.append(label);
+ if(o.id===selected){const p=document.createElementNS(svg.namespaceURI,'circle');p.classList.add('pin');p.setAttribute('r',15);p.setAttribute('cx',o.w/2);p.setAttribute('cy',-o.h/2);g.append(p)}
+ g.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();selected=o.id;drag={id:o.id,start:point(e),x:o.x,y:o.y};for(const node of layer.querySelectorAll('.obj'))node.classList.toggle('selected',node.dataset.id===selected);g.setPointerCapture(e.pointerId);update()});g.addEventListener('pointermove',e=>{if(!drag||drag.id!==o.id)return;const p=point(e);o.x=drag.x+p.x-drag.start.x;o.y=drag.y+p.y-drag.start.y;clampItem(o);g.setAttribute('transform',`translate(${o.x+120} ${o.y+100}) rotate(${o.r})`);update()});g.addEventListener('pointerup',()=>{if(drag){drag=null;save();render()}});g.addEventListener('pointercancel',()=>{drag=null;save();render()});layer.append(g)}update()}
+function point(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}function clampItem(o){const size=o.id==='mammii'?1.5:1,a=o.r*Math.PI/180,c=Math.abs(Math.cos(a)),s=Math.abs(Math.sin(a)),halfW=(c*o.w+s*o.h)*size/2,halfH=(s*o.w+c*o.h)*size/2,edge=18,oldX=o.x,oldY=o.y;o.x=clamp(o.x,halfW+edge,4000-halfW-edge);o.y=clamp(o.y,halfH+edge,800-halfH-edge);return o.x!==oldX||o.y!==oldY}function get(){return items.find(o=>o.id===selected)}function update(){const o=get();if(!o){nameEl.textContent='Odaberi objekt';read.textContent='x — · y — · kut —';return}nameEl.textContent=o.n;read.textContent=`x ${Math.round(o.x)} · y ${Math.round(o.y)} · kut ${Math.round(o.r)}°`}
+function save(){localStorage.setItem(key,JSON.stringify(items));update()}
+let layoutCorrected=sizingCorrected;for(const o of items)layoutCorrected=clampItem(o)||layoutCorrected;if(layoutCorrected)save();
+document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{const o=get();if(!o)return;const [x,y]=b.dataset.move.split(',').map(Number);o.x+=x;o.y+=y;clampItem(o);save();render()});document.querySelectorAll('[data-rotate]').forEach(b=>b.onclick=()=>{const o=get();if(!o)return;o.r=((o.r+Number(b.dataset.rotate)+180)%360+360)%360-180;clampItem(o);save();render()});
+document.querySelector('#reset').onclick=()=>{if(!confirm('Vrati objekte na početne položaje?'))return;items=structuredClone(initial);selected=null;save();render()};document.querySelector('#export').onclick=async()=>{const data=JSON.stringify(items.map(({id,n,x,y,r})=>({id,n,x:Math.round(x),y:Math.round(y),rotation:Math.round(r)})),null,2);const out=document.querySelector('#out');out.value=data;out.classList.add('show');try{await navigator.clipboard.writeText(data);document.querySelector('#export').textContent='Raspored kopiran'}catch{out.focus();out.select()}};
+render();
+</script>
+</html>

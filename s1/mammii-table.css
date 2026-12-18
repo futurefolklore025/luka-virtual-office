@@ -1,0 +1,64 @@
+.lk-mammii-cover,
+.lk-mammii-metal {
+  display: none;
+}
+
+[data-mammii-proof] #lk-balanced-table .lk-print-4 {
+  display: block;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  container-type: inline-size;
+}
+
+[data-mammii-proof] #lk-balanced-table .lk-print-4 img {
+  position: absolute;
+  top: 6%;
+  right: 3%;
+  width: 59%;
+  margin: 0;
+  background: #e8e7e2;
+  outline: 1px solid #eeece9;
+  box-shadow: 0 1px 2px #1a1c244a, 2px 3px 4px #1a1c242c;
+}
+
+[data-mammii-proof] .lk-mammii-cover {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 3%;
+  bottom: 12%;
+  left: 28%;
+  width: 37%;
+  background: linear-gradient(138deg, #f8f6f0ad, #edeeec9c 62%, #e8e9e7b5);
+  backdrop-filter: blur(.7px);
+  border: 1px solid #fafaf848;
+  box-shadow: .5px 1.3px 1px #22283126, inset 0 0 0 .45px #fafaf82a;
+  pointer-events: none;
+}
+
+[data-mammii-proof] .lk-mammii-metal {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: 2%;
+  top: 24%;
+  width: 40%;
+  height: 67%;
+  transform: rotate(-10deg);
+  background:
+    url('photos/mammii-loop-relief.webp') right bottom / 95% auto no-repeat,
+    repeating-linear-gradient(3deg, #fffffd16 0 .2px, #2d334009 .34px, transparent .58px .92px),
+    linear-gradient(144deg, #c0c3c4, #eff0ef 24%, #d2d4d4 43%, #8f949b 72%, #b4b8be 87%, #858b92);
+  box-shadow: inset 0 0 0 .6px #f4f4f4ae, .5px 1px .8px #2b303666, 2px 3px 3px #282d3752;
+  pointer-events: none;
+}
+
+.lk-mammii-name {
+  position: absolute;
+  top: 8%;
+  left: 11%;
+  color: #3b4146;
+  font: 500 4cqw/1 'Instrument Sans', sans-serif;
+  letter-spacing: .035em;
+}

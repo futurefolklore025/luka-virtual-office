@@ -1,0 +1,51 @@
+html[data-poem-script] #lk-balanced-table .lk-print-7 {
+ isolation: isolate;
+}
+
+.lk-poem-script {
+ display: none;
+}
+
+html[data-poem-miniature] #lk-balanced-table .lk-print-7 {
+ padding: 0;
+ background: transparent;
+ box-shadow: none;
+}
+
+html[data-poem-miniature] #lk-balanced-table .lk-print-7::after {
+ display: none;
+}
+
+html[data-poem-miniature] #lk-balanced-table .lk-print-7 > img {
+ filter: drop-shadow(.75px 1.6px 1.05px #10182278);
+}
+
+html[data-poem-script] #lk-balanced-table .lk-poem-script {
+ display: block;
+ position: absolute;
+ right: -9%;
+ top: 37%;
+ width: 35%;
+ aspect-ratio: 3 / 4;
+ border: 1.5px solid #f0eeea;
+ background: url("photos/poem-script.webp") center / cover no-repeat;
+ box-shadow: .6px .9px 1.2px #151c2355;
+ transform: rotate(12deg);
+ pointer-events: none;
+ z-index: 0;
+}
+
+html[data-poem-miniature] #lk-balanced-table .lk-es {
+ display: none;
+}
+
+html[data-poem-miniature] #lk-balanced-table .lk-print-7 {
+ z-index: 8;
+ cursor: grab;
+ touch-action: none;
+ transform: translate(-50%, -50%) rotate(var(--poem-angle, var(--print-angle)));
+}
+
+html[data-poem-miniature] #lk-balanced-table .lk-print-7.is-driving {
+ cursor: grabbing;
+}

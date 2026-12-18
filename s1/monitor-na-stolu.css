@@ -1,0 +1,157 @@
+#lk-balanced-table .lk-table-monitor {
+  position: absolute;
+  left: 48.6%;
+  top: 27.2%;
+  width: 11.175%;
+  aspect-ratio: 2.54;
+  z-index: 8;
+  container-type: inline-size;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+}
+
+.lk-monitor-screen {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 35%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: zoom-in;
+}
+
+.lk-monitor-screen::after {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 100%;
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+#lk-balanced-table[data-layout="mobile"] .lk-table-monitor {
+  left: 55.6%;
+  width: 27.9375%;
+}
+
+.lk-monitor-viewer-controls { display: flex; align-items: center; gap: 4px }
+.lk-monitor-viewer-controls button { min-width: 40px; min-height: 36px }
+
+.lk-monitor-viewer {
+  width: min(calc(100vw - 24px), 600px, calc(100dvh - 86px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 10px;
+  border: 1px solid #d6d6d6;
+  background: #f3f3f3;
+  color: #1d1d1f;
+  font: 14px Arial, sans-serif;
+}
+
+.lk-monitor-viewer::backdrop { background: #101112bc }
+.lk-monitor-viewer header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 2px 8px }
+.lk-monitor-viewer button { background: none; color: inherit; border: 0; padding: 8px; cursor: pointer }
+/* Coordinates from the renderer. The same crop is applied to each pair of plates. */
+.lk-table-monitor > .lk-monitor-render {
+  position: absolute;
+  left: -65.12305%;
+  top: -13.54710%;
+  width: 229.35124%;
+  height: 122.82349%;
+  max-width: none;
+  pointer-events: none;
+}
+.lk-table-monitor > .top-housing {
+  filter: contrast(.8) brightness(1.18);
+}
+.lk-monitor-front {
+  position: relative;
+  aspect-ratio: 1762 / 1558;
+  isolation: isolate;
+}
+.lk-monitor-front > .lk-monitor-render {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.lk-monitor-media {
+  position: absolute;
+  z-index: 1;
+  left: 18.56344%;
+  top: 12.55622%;
+  width: 65.02975%;
+  height: 58.83566%;
+  overflow: hidden;
+  background: #080a0b;
+}
+.lk-monitor-render.front-housing {z-index: 2;}
+.lk-monitor-media img, .lk-monitor-media video { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.lk-monitor-room {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #08090a;
+  color: #fff;
+}
+.lk-monitor-room::backdrop { background: #08090a }
+.lk-monitor-room-controls { position: absolute; z-index: 1; inset: auto 16px max(16px, env(safe-area-inset-bottom)); display: flex; justify-content: space-between; gap: 8px; }
+.lk-monitor-room-controls [role="group"] { display: flex; gap: 4px; }
+.lk-monitor-room button { min-height: 44px; padding: 0 14px; color: inherit; background: #161819ed; border: 1px solid #fff4; border-radius: 6px; cursor: pointer; }
+.lk-monitor-room button[aria-pressed="true"] { background: #f6f7f8; color: #141618; }
+.lk-monitor-room-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 720px;
+  height: 744px;
+  transform: translate(-50%, -50%) scale(var(--room-scale, .2));
+}
+.lk-monitor-room-stage > img { display: block; width: 100%; height: 100%; }
+.lk-monitor-room-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #08090a;
+}
+.lk-monitor-room.is-moving .lk-monitor-room-screen-layer,
+.lk-monitor-room.is-moving .lk-monitor-room-controls [role="group"] {
+  visibility: hidden;
+}
+.lk-monitor-room-screen-layer {
+  position: absolute;
+  inset: 0;
+  mask: url("photos/studio-m7649-portfolio-maska.png") luminance center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.lk-monitor-room-screen-layer > :is(iframe, .lk-monitor-open-case) {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 320px;
+  height: 256px;
+  border: 0;
+  background: #f6f7f8;
+  pointer-events: auto;
+  transform-origin: 0 0;
+  /* The last frame registers a rectangular 324.557 × 259.646 px screen. */
+  transform: translate(197.7213px, 160.337px) scale(1.014242);
+}
+.lk-monitor-room-screen-layer > .lk-monitor-open-case {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.lk-monitor-open-case img { display: block; width: 100%; height: 100%; object-fit: cover; }
