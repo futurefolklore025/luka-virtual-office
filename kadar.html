@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Početni kadar stola</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9e9ec;font:14px/1.35 system-ui,Arial,sans-serif;color:#111;padding:20px}
+.top{display:flex;gap:8px;margin-bottom:14px}.tab{padding:9px 16px;border-radius:999px;border:1px solid #ccc;background:#fff;cursor:pointer;font:inherit}.tab.on{background:#111;color:#fff;border-color:#111}
+.wrap{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.stage{flex:1;min-width:300px;display:flex;justify-content:center}
+.frame{background:#000;box-shadow:0 20px 60px #0004;overflow:hidden;position:relative}.frame.phone{border-radius:42px;border:12px solid #0b0b0d}
+.box{transform-origin:0 0}iframe{border:0;display:block;background:#11151a}
+.panel{width:330px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 20px #0002;position:sticky;top:20px}
+h1{font-size:16px;margin:0 0 6px}label{display:block;margin:14px 0 4px;font-weight:600}
+.row{display:flex;gap:8px;align-items:center}input[type=range]{flex:1}output{min-width:56px;text-align:right;font-variant-numeric:tabular-nums}
+select,button.b{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer}button.g{background:#ff5a1f;color:#fff;border:0}
+textarea{width:100%;height:96px;margin-top:10px;font:12px monospace;border-radius:8px;border:1px solid #ccc;padding:6px}
+small{color:#666;display:block;margin-top:10px}
+</style></head><body>
+<div class="top"><button class="tab on" id="tD">Desktop</button><button class="tab" id="tM">Mobitel</button></div>
+<div class="wrap">
+<div class="stage"><div class="frame" id="frame"><div class="box" id="box"><iframe id="f" title="Pregled"></iframe></div></div></div>
+<div class="panel">
+<h1 id="h">Početni kadar: desktop</h1>
+<label>Veličina prozora</label><select id="dev"></select>
+<label>Veličina stola (zoom)</label><div class="row"><input id="z" type="range" step="0.01"><output id="zo"></output></div>
+<label>Gore / dolje</label><div class="row"><input id="y" type="range" min="-300" max="300" step="1"><output id="yo"></output></div>
+<label>Početna točka lijevo / desno</label><div class="row"><input id="x" type="range" step="1"><output id="xo"></output></div>
+<div class="row" style="margin-top:14px"><button class="b" id="grab">Uzmi trenutni položaj</button><button class="b" id="reset">Zadano</button></div>
+<div class="row" style="margin-top:8px"><button class="b g" id="copy">Kopiraj postavke</button></div>
+<textarea id="out" readonly></textarea>
+<small>Pomakni klizače, a stol u prozoru možeš i vući mišem/prstom. Kad ti položaj odgovara, klikni "Uzmi trenutni položaj", pa "Kopiraj postavke" i zalijepi mi tekst.</small>
+</div></div>
+<script>
+const $=id=>document.getElementById(id),f=$('f');
+const MODE={d:{devs:[['1920x930','Veliki ekran (1920 × 930)'],['1536x730','Laptop (1536 × 730)'],['1440x820','Laptop (1440 × 820)'],['1280x720','Mali laptop (1280 × 720)'],['2560x1300','2560 × 1300']],z:[.6,2,1.15],y:0,x:[0,3000,0]},
+ m:{devs:[['393x852','iPhone 15 / 16 (393 × 852)'],['430x932','iPhone Pro Max (430 × 932)'],['375x667','iPhone SE (375 × 667)'],['360x800','Android (360 × 800)']],z:[.5,1.8,1],y:0,x:[-200,1500,0]}};
+let mode='d',t;
+function setup(){const M=MODE[mode];$('dev').innerHTML=M.devs.map(d=>'<option value="'+d[0]+'">'+d[1]+'</option>').join('');
+ $('z').min=M.z[0];$('z').max=M.z[1];$('z').value=M.z[2];$('y').value=M.y;$('x').min=M.x[0];$('x').max=M.x[1];$('x').value=M.x[2];
+ $('h').textContent='Početni kadar: '+(mode==='d'?'desktop':'mobitel');$('tD').classList.toggle('on',mode==='d');$('tM').classList.toggle('on',mode==='m');
+ $('frame').classList.toggle('phone',mode==='m');dim();load();}
+function dim(){const [w,h]=$('dev').value.split('x').map(Number);const pad=mode==='m'?24:0,avail=Math.max(300,innerWidth-420-60),s=Math.min(1,avail/(w+pad),(innerHeight-90)/(h+pad));
+ f.width=w;f.height=h;$('box').style.transform='scale('+s+')';$('box').style.width=w+'px';$('box').style.height=h+'px';$('frame').style.width=(w*s)+'px';$('frame').style.height=(h*s)+'px';}
+function url(){const k=mode==='d'?['zd','dy','dx']:['mz','my','mx'];return './?stol=aktualni&poem=figurica&'+k[0]+'='+$('z').value+'&'+k[1]+'='+$('y').value+'&'+k[2]+'='+$('x').value;}
+function show(){$('zo').textContent=$('z').value;$('yo').textContent=$('y').value;$('xo').textContent=$('x').value;
+ $('out').value=(mode==='d'?'Desktop ':'Mobitel ')+$('dev').value+', zoom '+$('z').value+', gore/dolje '+$('y').value+', lijevo/desno '+$('x').value;}
+function load(){show();clearTimeout(t);t=setTimeout(()=>{f.src=url();},250);}
+for(const k of ['z','y','x'])$(k).addEventListener('input',load);
+$('dev').addEventListener('change',()=>{dim();load();});
+$('tD').onclick=()=>{mode='d';setup();};$('tM').onclick=()=>{mode='m';setup();};
+$('reset').onclick=setup;addEventListener('resize',dim);
+$('grab').onclick=()=>{try{const d=f.contentDocument,p=d.querySelector('#lk-balanced-table .lk-pan'),sc=d.querySelector('#lk-balanced-table .lk-scene');let v=Math.round(p.scrollLeft);
+ if(mode==='m'){const s=sc.offsetWidth/4000;v=Math.round(p.scrollLeft-(200*s-36));}
+ $('x').value=v;show();}catch(e){$('out').value='Ne mogu pročitati položaj: '+e.message;}};
+$('copy').onclick=()=>{const b=$('copy');$('out').select();try{navigator.clipboard.writeText($('out').value).then(()=>{b.textContent='Kopirano'},()=>{});}catch(e){}};
+setup();
+</script></body></html>

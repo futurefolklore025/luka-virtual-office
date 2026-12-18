@@ -75,3 +75,15 @@ function lkMobileStart() {
  p.scrollLeft = Math.max(0, 200 * s - 36 + dx);
 }
 window.addEventListener('load', function () { lkMobileStart(); setTimeout(lkMobileStart, 400); setTimeout(lkMobileStart, 1200); });
+
+// Početni kadar: konstante koje se mogu mijenjati URL-om (?zd= zoom, ?dy= gore/dolje, ?dx= početni pomak desktopa, ?mx= mobilni pomak).
+window.LK_VIEW = window.LK_VIEW || { zd: 1.15, dy: 0, dx: 0 };
+function lkDesktopStart() {
+ if (innerWidth <= 700) return;
+ const p = document.querySelector('#lk-balanced-table .lk-pan');
+ if (!p) return;
+ const q = new URLSearchParams(location.search), v = parseFloat(q.get('dx'));
+ const dx = isNaN(v) ? (window.LK_VIEW.dx || 0) : v;
+ if (dx) p.scrollLeft = dx;
+}
+window.addEventListener('load', function () { lkDesktopStart(); setTimeout(lkDesktopStart, 400); setTimeout(lkDesktopStart, 1200); });

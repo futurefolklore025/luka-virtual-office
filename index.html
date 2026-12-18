@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="monitor-na-stolu.css?v=render-v017">
 <script src="stol-raspored.js?v=20261217-kugla-zakljucano"></script>
 <script src="table-obstacles.js?v=komentari-1"></script>
-<script src="stol-komentari.js?v=5"></script><script src="stol-final.js?v=1"></script>
+<script src="stol-komentari.js?v=7"></script><script src="stol-final.js?v=1"></script>
 <script src="monitor-na-stolu.js?v=top-down" defer></script>
 <link rel="stylesheet" href="mammii-blender.css?v=006box-2">
 <link rel="stylesheet" href="mammii-v007.css?v=tray-cleanup-20261217">
@@ -476,8 +476,9 @@ function layout(){
  mobile=false;{const Q=new URLSearchParams(location.search),mz=parseFloat(Q.get('mz'))||1,my=parseFloat(Q.get('my'))||0;
  if(!window.__lkW||Math.abs(window.__lkW-viewport)>2)window.__lkH=window.innerHeight||804;window.__lkW=viewport;
  const H=window.__lkH||804;
- scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):(viewport>700?Math.max(.38,Math.min(1.8,.65*(parseFloat(Q.get('zd'))||1.15)*Math.min(viewport/1440,(window.innerHeight||820)/820))):.8*mz*(H/804));
- if(viewport<=700)home.style.setProperty('margin-top',(.1144*H-299.875*scale+my)+'px','important');}
+ scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):(viewport>700?Math.max(.38,Math.min(1.8,.65*(parseFloat(Q.get('zd'))||(window.LK_VIEW&&window.LK_VIEW.zd)||1.15)*Math.min(viewport/1440,(window.innerHeight||820)/820))):.8*mz*(H/804));
+ if(viewport<=700)home.style.setProperty('margin-top',(.1144*H-299.875*scale+my)+'px','important');
+ if(viewport>700){const dy=parseFloat(Q.get('dy'));home.style.setProperty('margin-top',((isNaN(dy)?(window.LK_VIEW&&window.LK_VIEW.dy)||0:dy)-36)+'px','important');}}
  const length=mobile?1600:4000,worldLength=mobile?2000:4400.000095367432;
  const width=worldLength*scale,height=1399.7500303387642*scale;
  home.style.width=width+'px';home.style.height=(2063.8905*scale)+'px';
