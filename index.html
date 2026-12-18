@@ -476,7 +476,7 @@ function layout(){
  mobile=false;{const Q=new URLSearchParams(location.search),mz=parseFloat(Q.get('mz'))||1,my=parseFloat(Q.get('my'))||0;
  if(!window.__lkW||Math.abs(window.__lkW-viewport)>2)window.__lkH=window.innerHeight||804;window.__lkW=viewport;
  const H=window.__lkH||804;
- scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):(viewport>700?Math.max(.38,Math.min(1.5,.65*Math.min(viewport/1440,(window.innerHeight||820)/820))):.8*mz*(H/804));
+ scale=planPreview&&viewport>640?Math.min(.65,viewport/4400):(viewport>700?Math.max(.38,Math.min(1.8,.65*(parseFloat(Q.get('zd'))||1.15)*Math.min(viewport/1440,(window.innerHeight||820)/820))):.8*mz*(H/804));
  if(viewport<=700)home.style.setProperty('margin-top',(.1144*H-299.875*scale+my)+'px','important');}
  const length=mobile?1600:4000,worldLength=mobile?2000:4400.000095367432;
  const width=worldLength*scale,height=1399.7500303387642*scale;
