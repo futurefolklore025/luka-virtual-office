@@ -9,20 +9,19 @@
  klisab.role='At Future Folklore, I co-developed the concept and visual approach, working across art direction, photography and filming.';
  klisab.status='PATCHPATCH2 × Lexus ES · 2026';
  klisab.credits=['Concept, art direction, photography & filming — Future Folklore.'];
- klisab.contents=[['Application','applications'],['Development','process'],['On set','on-set'],['Campaign','series']];
+ klisab.contents=[['Application','applications'],['Campaign','series'],['Development','process']];
  klisab.sections=[
-  {...k.applications,title:'On screen',text:'',mediaClass:'case-device-views trial-phone-single',images:[{
+  {...k.applications,title:'On screen',text:'The campaign collage as it moves in a mobile feed: the same material, made for the phone.',mediaClass:'case-device-views trial-phone-single',images:[{
    ...k.applications.images[0],
    key:'klisab-mobile-device',
    alt:'KLISAB campaign collage motion within the mobile presentation',
    caption:'Campaign collage · Motion.',
    deviceVideo:{src:'trial-media/klisab-collage-original.mp4',poster:'trial-media/klisab-collage-poster.webp'}
   }]},
+  {...k.series,title:'Campaign',text:'',layout:'trio',images:k.series.images.filter(x=>x.key!=='klisab-selection-20')},
   {id:'process',title:'From capture to backdrop',process:true,copyBelow:true,
    text:'We reworked captures into spatial images, garment details and fragmented portraits, then returned them to the LED backdrop during the shoot. The background could transform; the clothes had to stay clear.',
-   images:[...k.process.images,...k.rework.images]},
-  {...k['on-set'],title:'Back on set',text:''},
-  {...k.series,title:'Campaign',text:'',layout:'trio',images:k.series.images.filter(x=>x.key!=='klisab-selection-20')}
+   images:[k.process.images[0],...k.rework.images.filter(x=>/cloth|portrait/.test(x.key)),...k['on-set'].images]}
  ];
  klisab.decisions=[];
 
