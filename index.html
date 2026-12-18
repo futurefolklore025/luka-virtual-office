@@ -582,7 +582,7 @@ function layout(){
  const chairWidth=809.49375*scale;
  chair.style.width=chairWidth+'px';chair.style.height=732.03750*scale+'px';
  chair.style.left=((mobile?887:1287)*scale-chairWidth/2)+'px';
- chair.style.top=(1111.853+33-120)*scale+'px';
+ chair.style.top=(1111.853+33-120)*scale+'px';chair.style.clipPath='inset('+(74*scale)+'px 0 0 0)';
  const lamp=root.querySelector('.lk-spring'),lampSize=(mobile?320:530)*scale;
  lamp.style.width=lamp.style.height=lampSize+'px';
  lamp.style.left=(mobile?142:212)*scale+'px';
