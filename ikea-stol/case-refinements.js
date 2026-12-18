@@ -85,7 +85,7 @@
    ?{key:'ira-nose-portrait-hq',alt:'Campaign portrait with a silver pointed hat and a physical nose prosthetic against a green backdrop',caption:'Prosthetic portrait.'}
    :{...image,caption:iraCaptions[image.key]||image.caption})},
   {...r['on-set'],title:'On set',text:'',layout:'trio',images:[{key:'ira-onset-left-hq',alt:'Two members of the team seen from behind, adjusting the silver pointed hat of the model',caption:''},{key:'ira-onset-center-hq',alt:'Close view of the model in a silver pointed hat while two team members work on the lace and costume',caption:''},{key:'ira-onset-right-hq',alt:'The model between two team members during styling against a green wall',caption:''}]},
-  {id:'process',title:'Image experiments',group:[
+  {id:'process',title:'Image experiments',camera:true,images:[{key:'ira-1',alt:'Finished yellow-hat portrait with repeated facial features',caption:'Repeated facial features.'},{key:'ira-7',alt:'Finished full-length figure transformed through yellow-green colour and light',caption:'Colour study.'},{key:'ira-edit-review-hq',alt:'Original working comparison of a yellow-hat portrait and a blurred image treatment',caption:'Working comparison.'}],groupOld:[
    {...r.process,id:'working-comparison',title:'',text:'',images:r.process.images.map(image=>({...image,caption:'Working comparison.'}))},
    {...r.finals,title:'',text:'',images:r.finals.images.map((image,index)=>({...image,caption:index===0?'Repeated facial features.':'Colour study.'}))}
   ]}

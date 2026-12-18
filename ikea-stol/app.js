@@ -197,7 +197,12 @@ function applicationSequence(section){
  const cards=section.images.map(x=>phones?`<figure>${phoneMockup(x)}${x.caption?`<figcaption>${x.caption}</figcaption>`:''}</figure>`:`<figure class="application-laptop"><div class="laptop-display"><div class="laptop-screen"><img src="assets/${x.key}.webp?v=44" alt="${x.alt}" loading="lazy" decoding="async"></div></div><div class="laptop-base" aria-hidden="true"></div><figcaption>${x.caption||''}</figcaption></figure>`).join('');
  return `<section id="case-${section.id}" class="case-chapter application-chapter">${section.title?`<div class="case-chapter-heading"><h2>${section.title}</h2></div>`:''}<div class="${phones?'application-phones':'application-laptops'}">${cards}</div>${section.text?`<div class="case-chapter-copy"><p>${section.text}</p></div>`:''}</section>`;
 }
+function cameraSection(section){
+ const frames=section.images.map((x,i)=>`<img class="exp-frame${i?'':' on'}" src="${imagePath(x.key)}?v=44" alt="${x.alt}" data-caption="${x.caption||''}" ${i?'loading="lazy"':'fetchpriority="low"'} decoding="async">`).join('');
+ return `<section id="case-${section.id}" class="case-chapter exp-camera-chapter">${section.title?`<div class="case-chapter-heading"><h2>${section.title}</h2></div>`:''}<figure class="exp-wall"><div class="exp-camera" role="button" tabindex="0" aria-label="Camera screen showing image experiments. Activate to see the next image."><div class="exp-body"><div class="exp-bezel"><div class="exp-screen">${frames}<div class="exp-glare"></div><div class="exp-flash"></div><span class="exp-count">01/${String(section.images.length).padStart(2,'0')}</span></div></div><i class="exp-side a"></i><i class="exp-side b"></i><i class="exp-dial"></i><i class="exp-btn a"></i><i class="exp-btn b"></i><i class="exp-pad"></i><i class="exp-slide"></i></div><i class="exp-cord"></i></div><figcaption>${section.images[0].caption||''}</figcaption></figure></section>`;
+}
 function mediaSequence(section){
+ if(section.camera)return cameraSection(section);
  if(section.group)return `<section id="case-${section.id}" class="case-chapter trial-group">${section.title?`<div class="case-chapter-heading"><h2>${section.title}</h2></div>`:''}<div class="trial-group-content">${section.group.map(mediaSequence).join('')}</div></section>`;
  if(section.application)return applicationSequence(section);
  const items=section.images||[],rows=[];
