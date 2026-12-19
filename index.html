@@ -857,7 +857,7 @@ if(focus&&window.LK_SLUG&&LK_SLUG[key]){
  align();setTimeout(align,600);setTimeout(align,1500);window.addEventListener('resize',align);
 
  const srcImg=lastButton&&lastButton.querySelector('img');
- const addBack=()=>{try{const D=fr.contentDocument;if(!D||D.querySelector('.lk-back-obj')||!srcImg)return;const nx=D.querySelector('.next-project');if(!nx)return;
+ const addBack=()=>{try{const D=fr.contentDocument;if(!D||D.querySelector('.lk-back-obj')||!srcImg)return;const nx=D.querySelector('.next-project')||D.querySelector('.back-work');if(!nx)return;
   D.querySelectorAll('a').forEach(a=>{if(/back to all work/i.test(a.textContent))a.style.display='none';});
   const b=D.createElement('button');b.type='button';b.className='lk-back-obj';b.style.cssText='display:flex;flex-direction:column;align-items:center;gap:16px;margin:48px auto 72px;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit';
   const im=D.createElement('img');im.src=srcImg.src;im.alt='';im.style.cssText='display:block;max-height:200px;max-width:260px;width:auto;height:auto;object-fit:contain;border-radius:14px;transform:rotate(2deg);box-shadow:0 10px 30px rgba(0,0,0,.14)';
