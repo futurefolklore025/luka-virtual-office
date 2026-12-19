@@ -109,18 +109,18 @@
  world.role='At Future Folklore, I\u00a0co-developed the concept and art direction with Nikola, guiding an external CGI artist across shots, materials and motion.';
  world.status='';
  world.credits=world.credits.map(credit=>credit.startsWith('CGI execution')?'CGI execution — Mirta Filipović':credit);
- world.contents=[['Development','development'],['World / Orb','orb'],['Application','application']];
+ world.contents=[['World / Orb','orb'],['Application','application'],['Development','development']];
  world.sections=[
   {id:'glass',layout:'pair',images:[
    {key:'rise-world-glass-1',alt:'Detail of parallel refractive glass fins with luminous blue edges',caption:'Refractive glass · Detail.'},
    {key:'rise-world-glass-2',alt:'Curved refractive glass revealing and obscuring the dark sphere',caption:'Glass and sphere · Detail.'}
   ]},
+  {...w[1],id:'orb',text:'',video:{...w[1].video,label:'World / Orb · Motion study'}},
+  {...w[2],title:'On screen',text:'',images:w[2].images.map(image=>({...image,caption:'Archived website · Design & development by Flabbergast.'}))},
   {id:'development',title:'Developing the sequence',process:true,group:[
    {id:'storyboard',layout:'storyboard',images:[{key:'process-world-storyboard',alt:'Four original storyboard panels showing the sphere, upward-moving glass layers and the transition back into a loop',caption:'Storyboard · Movement notes.'}]},
    {id:'clay',process:true,images:[{key:'world-clay',alt:'Clay preview of the sphere and layered screen forms',caption:'Clay preview.'}]}
-  ]},
-  {...w[1],id:'orb',text:'',video:{...w[1].video,label:'World / Orb · Motion study'}},
-  {...w[2],title:'On screen',text:'',images:w[2].images.map(image=>({...image,caption:'Archived website · Design & development by Flabbergast.'}))}
+  ]}
  ];
  world.decisions=[];
 
