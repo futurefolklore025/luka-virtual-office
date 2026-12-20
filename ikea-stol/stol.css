@@ -368,3 +368,11 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 .exp-cord::after{content:"";position:absolute;left:50%;bottom:-18px;width:14px;height:26px;transform:translateX(-50%);border-radius:7px;background:linear-gradient(90deg,#b9bcc0,#8f9297 55%,#b0b3b7)}
 @media(max-width:700px){.exp-camera{width:min(68vw,300px)}.exp-wall{padding-top:36px}}
 @media(prefers-reduced-motion:reduce){.exp-frame{transition:none}.exp-flash.go{animation:none}}
+
+.mammii-tray-opening{overflow:hidden;padding:0 0 8px}
+.mammii-tray-stage{position:relative;width:min(104vw,980px);aspect-ratio:1;margin:-6% auto -4%}
+.mammii-tray-stage img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;pointer-events:none}
+.mammii-tray-stage .mt-tray{transform:rotate(-3deg);-webkit-mask-image:linear-gradient(to right,#000 59%,transparent 61%);mask-image:linear-gradient(to right,#000 59%,transparent 61%)}
+.mammii-tray-stage .mt-box{transform:rotate(-3deg) translate(-1.6%,-1.2%) rotate(2.5deg)}
+.mammii-tray-stage .mt-pol{transform:rotate(-3deg) translate(21%,25%) scale(1.10) translate(-21%,-25%)}
+.case-route[data-project="mammii"] .mammii-opening-strip{margin-top:24px}
