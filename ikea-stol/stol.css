@@ -384,3 +384,6 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 .world-device-stage .wd-body{z-index:2}.world-device-stage .wd-glare{z-index:3;mix-blend-mode:normal}
 .world-device figcaption{padding:0 24px}
 @media(max-width:700px){.world-device{overflow:hidden}.world-device-stage{width:138%;margin-left:-19%}}
+
+.world-device-stage .wd-contact{position:absolute;left:19%;width:62%;top:92.6%;height:4.6%;z-index:0;background:radial-gradient(ellipse at 50% 35%,rgba(20,24,28,.85),rgba(20,24,28,.4) 55%,transparent 78%);filter:blur(9px);pointer-events:none}
+.world-device-stage .wd-contact::after{content:"";position:absolute;left:3%;right:3%;top:10%;height:30%;background:rgba(10,12,14,.55);filter:blur(4px);border-radius:50%}
