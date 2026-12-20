@@ -98,10 +98,12 @@
  vogue.intro='Two beauty editorials exploring paper, ice and light.';
  vogue.role='For Beauty held in ice, I\u00a0shared art direction and photography at Future Folklore, coordinating the ice with ARCTIC Luxury Ice and reviewing retouching with Studio Gessner.';
  vogue.sections=[
-  {...v[0],layout:'trio',images:[...v[0].images,...v[1].images],text:'Paper, layered photographs and hard light.',copyBelow:true},
-  {...v[2],layout:'trio',text:''},
+  {...v[0],layout:'trio',images:[...v[0].images,...v[1].images],text:'Paper, layered photographs and hard light.'},
+  {...v[2],layout:'trio',text:'Light, ice and the physical presence of beauty products.'},
   v[3]
  ];
+ vogue.contents=[['Summer of Music','summer'],['Beauty held in ice','ice']];
+ for(const sec of vogue.sections)for(const im of sec.images||[])if(im.caption)im.caption=im.caption.replace(/^(Summer of Music|Beauty held in ice)\s*·\s*/,'');
 
  const world=projects.find(p=>p.slug==='world-world-app');
  const w=structuredClone(world.sections);
