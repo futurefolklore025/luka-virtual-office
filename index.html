@@ -1385,6 +1385,8 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 .lk-spark path,.lk-spark rect{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round}
 .lk-spark .b{stroke-width:1.2;opacity:.7;filter:drop-shadow(0 0 2px rgba(255,255,255,.8))}
 .lk-spark .t{stroke-width:1.5;opacity:.4;stroke-dasharray:30 70;animation:lkRun 3s linear infinite}
+.lk-spark.cue .b{stroke-width:2.2;opacity:1;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 1px rgba(0,0,0,.35))}
+.lk-spark.cue .t{opacity:.9;stroke-width:2}
 .lk-spark .h{stroke-width:2;filter:drop-shadow(0 0 2.5px #fff);stroke-dasharray:7 93;animation:lkRunH 3s linear infinite}
 @keyframes lkRun{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
 @keyframes lkRunH{from{stroke-dashoffset:-23}to{stroke-dashoffset:-123}}
@@ -1440,16 +1442,13 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
   }else
   root.addEventListener('mouseover',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&ok(o)){cur=o;const s=mk(o);s.classList.add('on');}});
   root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur&&!(e.relatedTarget&&o.contains(e.relatedTarget))){cur=null;if(o.__sp)o.__sp.classList.remove('on');}});
-   }else{
-  let seen=false;try{seen=sessionStorage.getItem('lkHint')==='1'}catch(_){}
-  if(!seen){
-   setTimeout(()=>{
-    const vw=innerWidth,vh=innerHeight;
-    [...root.querySelectorAll('[data-project]')].filter(ok).forEach((o,i)=>{const b=o.getBoundingClientRect();if(b.width<8||b.right<0||b.left>vw||b.bottom<0||b.top>vh)return;setTimeout(()=>{const s=mk(o);s.classList.add('on');setTimeout(()=>{s.classList.remove('on')},2700);},i*120);});
-    try{sessionStorage.setItem('lkHint','1')}catch(_){}
-   },2200);
-  }
- }
+   }
+  const cue=()=>{const vw=innerWidth,vh=innerHeight;[...root.querySelectorAll('[data-project]')].filter(ok).forEach((o,i)=>{const b=o.getBoundingClientRect();if(b.width<8||b.right<0||b.left>vw||b.bottom<0||b.top>vh)return;setTimeout(()=>{const s=mk(o);s.classList.add('on');s.classList.add('cue');setTimeout(()=>{s.classList.remove('on');s.classList.remove('cue')},2700);},i*120);});};
+  let rounds=0,opened=false,idle;
+  const arm=ms=>{clearTimeout(idle);if(rounds>=3||opened)return;idle=setTimeout(()=>{if(document.getElementById('lk-ikea-layer')){arm(9000);return;}rounds++;cue();arm(9000);},ms);};
+  ['pointerdown','pointermove','scroll','touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>arm(ev==='pointermove'?9000:7000),{passive:true}));
+  root.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-project]'))opened=true;},true);
+  arm(2200);
 })();
 </script>
 <style id="lk-boris-css">

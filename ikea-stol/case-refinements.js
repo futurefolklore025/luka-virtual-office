@@ -96,7 +96,7 @@
  const v=structuredClone(vogue.sections);
  vogue.subtitle='Paper, light and ice';
  vogue.intro='Two beauty editorials exploring paper, ice and light.';
- vogue.role='For Beauty held in ice, I\u00a0shared art direction and photography at Future Folklore, coordinating the ice with ARCTIC Luxury Ice and reviewing retouching with Studio Gessner.';
+ vogue.role='For both editorials, I\u00a0shared art direction and photography at Future Folklore. For Beauty held in ice, we coordinated the ice with ARCTIC Luxury Ice and reviewed retouching with Studio Gessner.';
  vogue.sections=[
   {...v[0],layout:'trio',images:[...v[0].images,...v[1].images],text:'Paper, layered photographs and hard light.'},
   {...v[2],layout:'trio',text:'Light, ice and the physical presence of beauty products.'},
