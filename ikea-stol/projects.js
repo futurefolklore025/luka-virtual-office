@@ -736,10 +736,11 @@ projects.splice(1,0,...[
         "video": {
           "mockup": "tablet",
           "src": "mammii-selected-light-v5.mp4",
+          "mobileSrc": "mammii-selected-light-v5-mobile.mp4",
           "poster": "mammii-selected-light-v5-poster",
           "width": 1080,
           "height": 1352,
-          "label": "Mammii · Portfolio presentation · 00:13"
+          "label": "Mammii · Portfolio presentation · 00:12"
         }
       },
       {
