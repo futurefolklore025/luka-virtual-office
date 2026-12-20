@@ -707,7 +707,7 @@ media.supplementMotion='photos/supplement-stop-motion.mp4';
 projects.print_supplement.video='supplementMotion';
 media.roundModel='photos/ff-labs-maketa-preview.png';
 projects.architecture={title:'FF LABS',role:'Arhitektonska maketa',credits:'',images:[['roundModel','Kružna maketa odozgo']]};
-projects.businessCard={title:'Luka Kedžo / Future Folklore',role:'Vizitka',credits:'Izvorni dizajn s Drivea',images:[['businessCardFront','Future Folklore — prednja strana vizitke'],['businessCardBack','Luka Kedžo — kontaktna strana vizitke']]};
+projects.businessCard={title:'Luka Kedžo / Future Folklore',role:'',credits:'',images:[['businessCardFront','Future Folklore — prednja strana vizitke'],['businessCardBack','Luka Kedžo — kontaktna strana vizitke']]};
 media.klisabDoor='photos/klisab-final-03.webp';
 media.vogueIce='photos/vogue-1.webp';
 projects.print_klisab.images.push(['klisabDoor','KLISAB — pogled kroz vrata automobila']);
@@ -871,7 +871,7 @@ const fromPhoto=key==='ira'&&focus?root.querySelector('.lk-photo img').getBoundi
 page.dataset.case=key||'';
 const project=projects[key];
 if(!project){gallery.querySelectorAll('video').forEach(v=>v.pause());home.hidden=false;page.hidden=true;active=null;return;}
-close.textContent=key==='ira'?'Natrag na naslovnu':'Zatvori';
+close.textContent=key==='ira'?'Natrag na naslovnu':key==='businessCard'?'Close':'Zatvori';
 active=key;root.querySelector('h1').textContent=project.title;root.querySelector('.lk-role').textContent=project.role;root.querySelector('.lk-credits').textContent=project.credits;
 gallery.replaceChildren(...project.images.map(([name,alt])=>{const f=document.createElement('figure'),im=document.createElement('img');im.src=media[name];im.alt=alt;im.decoding='async';f.append(im);if(key==='ira'){const caption=document.createElement('figcaption');caption.textContent=name==='ira'?'Kampanjska fotografija':'Postprodukcijski eksperiment';f.append(caption);}return f;}));
  if(project.sections){
@@ -1155,6 +1155,7 @@ if(clearance(x,y)<0){let best=null,d=Infinity;for(let i=1;i<16;i++)for(let j=1;j
 goal=null;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 }
 function chooseGoal(){
+if(!(mw>1)||!(W>1)){goal={x:x,y:y};age=0;return;}
 if(waypoints.length){goal=waypoints.shift();age=0;return;}
 const margin=mw*.52,buffer=mw*.28;
 const visible=(a,b)=>{const count=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/(mw*.08));for(let i=0;i<=count;i++){const t=count?i/count:0;if(clearance(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t)<0)return false;}return true;};
@@ -1383,7 +1384,7 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 .lk-spark{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity .45s ease;z-index:5;filter:blur(7px)}
 .lk-spark.on{opacity:.8}
 .lk-spark path,.lk-spark rect{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round}
-.lk-spark .b{stroke-width:11;opacity:.55}
+.lk-spark .b{stroke-width:15;opacity:.7}
 .lk-spark .t,.lk-spark .h{display:none}
 .lk-spark.cue.on{animation:lkHalo 2.7s ease-in-out}
 @keyframes lkHalo{0%{opacity:0}35%{opacity:.85}100%{opacity:0}}
@@ -1421,9 +1422,10 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
   o.querySelectorAll(':scope>span,:scope>div').forEach(e=>{if(!e.offsetWidth||e.classList.contains('lk-spark'))return;const c=getComputedStyle(e);if(c.display==='none'||(c.backgroundImage==='none'&&/rgba?\(\d+, \d+, \d+, 0\)|transparent/.test(c.backgroundColor)))return;
    const w=e.offsetWidth,h=e.offsetHeight,r=(parseFloat(c.borderTopLeftRadius)||0)+3;const s=document.createElementNS(NS,'svg');s.setAttribute('class','lk-spark');s.setAttribute('viewBox','0 0 '+w+' '+h);s.style.width=w+'px';s.style.height=h+'px';s.__src=e;
    const q=document.createElementNS(NS,'rect');q.setAttribute('x',-3);q.setAttribute('y',-3);q.setAttribute('width',w+6);q.setAttribute('height',h+6);q.setAttribute('rx',r);q.setAttribute('class','b');s.append(q);o.append(s);list.push(s);});
+  if(!list.length&&o.offsetWidth){const w=o.offsetWidth,h=o.offsetHeight,c=getComputedStyle(o),r=parseFloat(c.borderTopLeftRadius)||(Math.abs(w-h)<w*.2?Math.min(w,h)/2:Math.min(h/2,46));const s=document.createElementNS(NS,'svg');s.setAttribute('class','lk-spark');s.setAttribute('viewBox',(-P)+' '+(-P)+' '+(w+2*P)+' '+(h+2*P));s.style.left=-P+'px';s.style.top=-P+'px';s.style.width=(w+2*P)+'px';s.style.height=(h+2*P)+'px';const q=document.createElementNS(NS,'rect');q.setAttribute('x',0);q.setAttribute('y',0);q.setAttribute('width',w);q.setAttribute('height',h);q.setAttribute('rx',r);q.setAttribute('class','b');s.append(q);o.append(s);list.push(s);}
   const sync=()=>list.forEach(s=>{const e=s.__src;if(!e)return;const c=getComputedStyle(e);s.style.left=e.offsetLeft+'px';s.style.top=e.offsetTop+'px';s.style.transformOrigin=c.transformOrigin;s.style.transform=c.transform==='none'?'':c.transform;s.style.translate=c.translate==='none'?'':c.translate;});
   o.__sp={classList:{add:c=>{sync();list.forEach(x=>x.classList.add(c));},remove:c=>list.forEach(x=>x.classList.remove(c))}};return o.__sp;};
- const ok=o=>o.classList.contains('lk-object')&&!o.classList.contains('lk-moth')&&o.dataset.project;
+ const ok=o=>o.dataset.project&&!o.classList.contains('lk-moth')&&o.offsetWidth>8;
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     let cur=null;
   const LIFT=new URLSearchParams(window.LK_SEARCH).get('hint')==='lift';
