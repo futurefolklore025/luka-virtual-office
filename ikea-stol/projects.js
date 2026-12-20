@@ -943,10 +943,10 @@ supplementSelectedCase.heroVideo.label='Wordmark and character · 00:08';
 supplementSelectedCase.sections=supplementSelectedCase.sections.filter(s=>!['type','image-world','play','motion'].includes(s.id));
 
 supplementSelectedCase.sections.push(
- {id:'lollipop',title:'',images:[{key:'supplement-final-lollipop',alt:'Pink SW monogram lollipop on a pale background',caption:'SW lollipop.'}]},
+ {id:'lollipop',title:'The brand in use',images:[{key:'supplement-final-lollipop',alt:'Pink SW monogram lollipop on a pale background',caption:'SW lollipop.'}]},
  {id:'everyday-objects',title:'',layout:'pair',images:[{key:'supplement-final-matchbox',alt:'Supplement matchbox on a pink surface',caption:'Matchbox.'},{key:'supplement-final-lift',alt:'Supplement figures and wordmarks as stickers on lift doors',caption:'Stickers in use.'}]}
 );
 
 // Palette uses final-source keyframes; stop-motion is the original user-linked sequence.
-supplementSelectedCase.sections.unshift({id:'palette',title:'',images:[{key:'supplement-palette-final',svg:true,alt:'Animated Supplement colour palette'}]});
+supplementSelectedCase.sections.unshift({id:'palette',title:'',images:[{key:'supplement-palette-final',supDevice:true,alt:'Supplement colour palette'}]});
 supplementSelectedCase.sections.splice(supplementSelectedCase.sections.findIndex(s=>s.id==='lollipop'),0,{id:'stop-motion',title:'',video:{src:'supplement-stop-motion.mp4',poster:'supplement-stop-motion-poster',width:704,height:882,label:'',controls:false,autoplayOnly:true}});
