@@ -387,3 +387,12 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 
 .world-device-stage .wd-contact{position:absolute;left:19%;width:62%;top:92.6%;height:4.6%;z-index:0;background:radial-gradient(ellipse at 50% 35%,rgba(20,24,28,.85),rgba(20,24,28,.4) 55%,transparent 78%);filter:blur(9px);pointer-events:none}
 .world-device-stage .wd-contact::after{content:"";position:absolute;left:3%;right:3%;top:10%;height:30%;background:rgba(10,12,14,.55);filter:blur(4px);border-radius:50%}
+
+.exp-wall:has(.exp-camera-3d){padding:0}
+.exp-camera.exp-camera-3d{width:clamp(300px,36vw,470px);aspect-ratio:1600/2800;background:none;margin:-2% auto 0;filter:none}
+.exp-camera-3d>img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;pointer-events:none}
+.exp-camera-3d .ec-cord{z-index:0}.exp-camera-3d .ec-body{z-index:2}.exp-camera-3d .ec-glare{z-index:3}
+.exp-camera-3d .exp-screen{position:absolute;left:14.25%;top:6.8571%;width:62.5%;height:47.619%;z-index:1;border-radius:0;background:#050505}
+.exp-camera-3d .exp-count{z-index:2;font-size:clamp(7px,.8vw,10px)}
+.exp-wall:has(.exp-camera-3d) figcaption{position:static;margin:0;padding:0 0 48px;width:100%;text-align:center}
+@media(max-width:700px){.exp-camera.exp-camera-3d{width:min(92vw,380px)}.exp-wall:has(.exp-camera-3d){padding:0}}

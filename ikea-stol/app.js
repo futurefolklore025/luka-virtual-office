@@ -20,7 +20,7 @@ imageSizes['culture-sofa-gradient']=[484,646];imageSizes['culture-group-outline'
 imageSizes['final-offer-street']=[2160,2880];imageSizes['final-offer-city-model']=[2160,2880];
 imageSizes['poem-inside-car']=[2000,1500];imageSizes['poem-night-performance']=[1500,2000];
 imageSizes['world-storyboard']=[1737,980];imageSizes['world-materials']=[1737,980];imageSizes['vogue-summer-cutout-final']=[2250,3000];
-imageSizes['rise-world-glass-1']=[1024,1365];imageSizes['rise-world-glass-2']=[1024,1365];imageSizes['process-world-storyboard']=[1600,428];
+imageSizes['rise-world-glass-1']=[1024,1365];imageSizes['rise-world-glass-2']=[1024,1365];imageSizes['process-world-storyboard']=[1600,428];imageSizes['process-world-storyboard-en']=[1600,428];
 imageSizes['ikea-mobile-l3']=[968,1988];imageSizes['ikea-mobile-l4']=[968,1988];
 imageSizes['ikea-mobile-kitchen']=[968,1988];
 imageSizes['ikea-phone-clean-shell']=[968,1988];imageSizes['ikea-frillesbo-open-still']=[1080,1080];imageSizes['ikea-frillesbo-still']=[1080,1080];
@@ -199,7 +199,7 @@ function applicationSequence(section){
 }
 function cameraSection(section){
  const frames=section.images.map((x,i)=>`<img class="exp-frame${i?'':' on'}" src="${imagePath(x.key)}?v=44" alt="${x.alt}" data-caption="${x.caption||''}" ${i?'loading="lazy"':'fetchpriority="low"'} decoding="async">`).join('');
- return `<section id="case-${section.id}" class="case-chapter exp-camera-chapter">${section.title?`<div class="case-chapter-heading"><h2>${section.title}</h2></div>`:''}<figure class="exp-wall"><div class="exp-camera" role="button" tabindex="0" aria-label="Camera screen showing image experiments. Activate to see the next image."><div class="exp-body"><div class="exp-bezel"><div class="exp-screen">${frames}<div class="exp-glare"></div><div class="exp-flash"></div><span class="exp-count">01/${String(section.images.length).padStart(2,'0')}</span></div></div><i class="exp-side a"></i><i class="exp-side b"></i><i class="exp-dial"></i><i class="exp-btn a"></i><i class="exp-btn b"></i><i class="exp-pad"></i><i class="exp-slide"></i></div><i class="exp-cord"></i></div><figcaption>${section.images[0].caption||''}</figcaption></figure></section>`;
+ return `<section id="case-${section.id}" class="case-chapter exp-camera-chapter">${section.title?`<div class="case-chapter-heading"><h2>${section.title}</h2></div>`:''}<figure class="exp-wall"><div class="exp-camera exp-camera-3d" role="button" tabindex="0" aria-label="Camera screen showing image experiments. Activate to see the next image."><img class="ec-cord" src="assets/camera-device-cord.webp" alt="" decoding="async"><div class="exp-screen">${frames}<div class="exp-flash"></div><span class="exp-count">01/${String(section.images.length).padStart(2,'0')}</span></div><img class="ec-body" src="assets/camera-device-body.webp" alt="" decoding="async"><img class="ec-glare" src="assets/camera-device-glare.webp" alt="" decoding="async"></div><figcaption>${section.images[0].caption||''}</figcaption></figure></section>`;
 }
 function mediaSequence(section){
  if(section.camera)return cameraSection(section);
