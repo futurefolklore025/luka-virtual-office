@@ -439,7 +439,7 @@ cultureProcessCase.credits=[
 cultureProcessCase.heroVideo={driveId:'1z6muUIabSG7K2aPS7BrDHntfOa2-A0gu',width:1920,height:1080,label:'Culture film'};
 
 // V39: self-hosted web encode from Luka’s v6 FINAL GRADE master.
-cultureProcessCase.heroVideo={src:'culture-final-v6.mp4',mobileSrc:'culture-final-v6-mobile.mp4',poster:'culture-2',posterSrc:'culture-final-v6-poster.jpg',width:1920,height:1080,label:'Culture film'};
+cultureProcessCase.heroVideo={src:'culture-final-v6.mp4',poster:'culture-2',posterSrc:'culture-final-v6-poster.jpg',width:1920,height:1080,label:'Culture film'};
 
 // V40: silent ambient opening; starts automatically without Play UI.
 cultureProcessCase.heroVideo.controls=false;
@@ -591,7 +591,7 @@ const petPakCase={
  kind:'Art direction · Photography · Film',category:'Film & direction',
  client:'Pet Pak',services:'Art direction · Photography · Film development',studio:'Future Folklore',
  cover:'thumb-pet-pak',landscape:true,
- heroVideo:{src:'pet-pak-film.mp4',mobileSrc:'pet-pak-film-mobile.mp4',poster:'pet-pak-film-poster',width:1920,height:1080,label:'Manufacturing film · 1:45',controls:true},
+ heroVideo:{src:'pet-pak-film.mp4',poster:'pet-pak-film-poster',width:1920,height:1080,label:'Manufacturing film · 1:45',controls:true},
  intro:'A manufacturing film and photographic series for Bornfight’s Pet Pak website: the rhythm of production meets a closer, more abstract view of the material.',
  role:'Within Future Folklore’s joint creative direction, I contributed to the script and shooting plan, photographed the stills and followed the art direction through the shoot. I guided the collaborating editor through feedback on story and pacing.',
  status:'Commissioned by Bornfight for Pet Pak.',
