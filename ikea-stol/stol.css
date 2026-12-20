@@ -407,3 +407,8 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 .sd-colour{position:absolute;inset:0;background:#D6FF3C;animation:sdCycle 14s infinite}
 @keyframes sdCycle{0%,13%{background:#D6FF3C}16.67%,29.6%{background:#FCC3E1}33.3%,46.3%{background:#EE2868}50%,63%{background:#640046}66.7%,79.6%{background:#B7DCFF}83.3%,96.3%{background:#2A68FF}100%{background:#D6FF3C}}
 @media (prefers-reduced-motion:reduce){.sd-colour{animation:none}}
+
+.sd-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sd-key{position:absolute;z-index:4;width:8.6%;height:13%;padding:0;border:0;border-radius:24%;background:transparent;transform:translate(-50%,-50%);cursor:pointer}
+.sd-key-colour{left:68.82436%;top:63.48082%}.sd-key-mark{left:77.90973%;top:63.14843%}
+.sd-key:focus-visible{outline:1.5px solid #fff;outline-offset:-2px}
