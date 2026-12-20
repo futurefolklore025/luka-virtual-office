@@ -1380,17 +1380,14 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 
 
 <style id="lk-hint-css">
-.lk-spark{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity .1s ease;z-index:5}
-.lk-spark.on{opacity:1}
+.lk-spark{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity .45s ease;z-index:5;filter:blur(7px)}
+.lk-spark.on{opacity:.8}
 .lk-spark path,.lk-spark rect{fill:none;stroke:#fff;stroke-linejoin:round;stroke-linecap:round}
-.lk-spark .b{stroke-width:1.2;opacity:.7;filter:drop-shadow(0 0 2px rgba(255,255,255,.8))}
-.lk-spark .t{stroke-width:1.5;opacity:.4;stroke-dasharray:30 70;animation:lkRun 3s linear infinite}
-.lk-spark.cue .b{stroke-width:2.2;opacity:1;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 1px rgba(0,0,0,.35))}
-.lk-spark.cue .t{opacity:.9;stroke-width:2}
-.lk-spark .h{stroke-width:2;filter:drop-shadow(0 0 2.5px #fff);stroke-dasharray:7 93;animation:lkRunH 3s linear infinite}
-@keyframes lkRun{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
-@keyframes lkRunH{from{stroke-dashoffset:-23}to{stroke-dashoffset:-123}}
-@media(prefers-reduced-motion:reduce){.lk-spark .t,.lk-spark .h{animation:none}}
+.lk-spark .b{stroke-width:11;opacity:.55}
+.lk-spark .t,.lk-spark .h{display:none}
+.lk-spark.cue.on{animation:lkHalo 2.7s ease-in-out}
+@keyframes lkHalo{0%{opacity:0}35%{opacity:.85}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.lk-spark.cue.on{animation:none}}
 .lk-lift{transition:scale .22s cubic-bezier(.2,.7,.2,1),translate .22s cubic-bezier(.2,.7,.2,1)}
 .lk-lift.up{scale:1.035;translate:0 -4px}
 .lk-shd{position:absolute;pointer-events:none;overflow:visible;opacity:0;transition:opacity .22s ease;z-index:-1}
@@ -1443,7 +1440,7 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
   root.addEventListener('mouseover',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&ok(o)){cur=o;const s=mk(o);s.classList.add('on');}});
   root.addEventListener('mouseout',e=>{const o=e.target.closest&&e.target.closest('[data-project]');if(o&&o===cur&&!(e.relatedTarget&&o.contains(e.relatedTarget))){cur=null;if(o.__sp)o.__sp.classList.remove('on');}});
    }
-  const cue=()=>{const vw=innerWidth,vh=innerHeight;[...root.querySelectorAll('[data-project]')].filter(ok).forEach((o,i)=>{const b=o.getBoundingClientRect();if(b.width<8||b.right<0||b.left>vw||b.bottom<0||b.top>vh)return;setTimeout(()=>{const s=mk(o);s.classList.add('on');s.classList.add('cue');setTimeout(()=>{s.classList.remove('on');s.classList.remove('cue')},2700);},i*120);});};
+  const cue=()=>{const vw=innerWidth,vh=innerHeight;let k=0;[...root.querySelectorAll('[data-project]')].filter(ok).forEach(o=>{const b=o.getBoundingClientRect();if(b.width<8||b.right<0||b.left>vw||b.bottom<0||b.top>vh)return;const i=k++;setTimeout(()=>{const s=mk(o);s.classList.add('on');s.classList.add('cue');setTimeout(()=>{s.classList.remove('on');s.classList.remove('cue')},2700);},i*120);});};
   let rounds=0,opened=false,idle;
   const arm=ms=>{clearTimeout(idle);if(rounds>=3||opened)return;idle=setTimeout(()=>{if(document.getElementById('lk-ikea-layer')){arm(9000);return;}rounds++;cue();arm(9000);},ms);};
   ['pointerdown','pointermove','scroll','touchstart','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>arm(ev==='pointermove'?9000:7000),{passive:true}));
