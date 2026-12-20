@@ -375,7 +375,7 @@ body:has(.case-route[data-project="final-offer"]) .table-glass {
 .mammii-tray-stage .mt-tray{transform:rotate(-3deg);-webkit-mask-image:linear-gradient(to right,#000 59%,transparent 61%);mask-image:linear-gradient(to right,#000 59%,transparent 61%)}
 .mammii-tray-stage .mt-box{transform:rotate(-3deg) translate(-1.6%,-1.2%) rotate(2.5deg)}
 .mammii-tray-stage .mt-pol{transform:rotate(-3deg) translate(21%,25%) scale(1.10) translate(-21%,-25%)}
-.case-route[data-project="mammii"] .mammii-opening-strip{margin-top:24px}
+.case-route[data-project="mammii"] .mammii-opening-strip{margin:32px 0 80px}
 
 .world-device{margin:0 auto;padding:0;max-width:1500px}
 .world-device-stage{position:relative;width:100%;aspect-ratio:2400/1350;overflow:hidden}
