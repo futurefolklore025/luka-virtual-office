@@ -14,14 +14,14 @@ function open(link){
   const wrap=document.createElement('div');wrap.id='lk-stone-viewer';wrap.className='mq mt';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','FF LABS maketa');
   wrap.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><button type="button" class="sv-close">Close</button><div class="sv-hint">'+(touch?'Drag to turn':'Drag to turn')+'</div>';
   document.body.append(wrap);document.documentElement.style.overflow='hidden';
-  const cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d');
+  const cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d'),bgc=document.createElement('canvas'),bgx=bgc.getContext('2d'),lc=document.createElement('canvas'),lx2=lc.getContext('2d');
   let fr=[],pos=0,alive=true,drag=false,lx=0,vel=0,auto=true,raf=0,last=performance.now();
   const size=()=>{const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;draw();};
   const draw=()=>{
     if(!fr.length)return;const im=fr[((Math.round(pos)%fr.length)+fr.length)%fr.length];
     const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight);
     const w=im.naturalWidth*s,h=im.naturalHeight*s;
-    if(w>W*1.03||h>H*1.03){const c=Math.min(W/im.naturalWidth,H/im.naturalHeight),cw=im.naturalWidth*c,ch=im.naturalHeight*c;ctx.save();ctx.filter='blur(28px)';ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);ctx.restore();ctx.drawImage(im,(W-cw)/2,(H-ch)/2,cw,ch);}else ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+    if(w>W*1.03||h>H*1.03){const c=Math.min(W/im.naturalWidth,H/im.naturalHeight),cw=im.naturalWidth*c,ch=im.naturalHeight*c;bgc.width=28;bgc.height=Math.max(2,Math.round(28*H/W));bgx.imageSmoothingQuality='high';bgx.drawImage(im,(im.naturalWidth-W/s)/2,(im.naturalHeight-H/s)/2,W/s,H/s,0,0,bgc.width,bgc.height);ctx.imageSmoothingQuality='high';ctx.drawImage(bgc,0,0,W,H);lc.width=Math.round(cw);lc.height=Math.round(ch);lx2.globalCompositeOperation='source-over';lx2.drawImage(im,0,0,lc.width,lc.height);lx2.globalCompositeOperation='destination-in';const portrait=H>W,len=portrait?lc.height:lc.width,g=portrait?lx2.createLinearGradient(0,0,0,len):lx2.createLinearGradient(0,0,len,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.16,'#000');g.addColorStop(.84,'#000');g.addColorStop(1,'rgba(0,0,0,0)');lx2.fillStyle=g;lx2.fillRect(0,0,lc.width,lc.height);ctx.drawImage(lc,(W-cw)/2,(H-ch)/2,cw,ch);}else ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
   };
   const tick=t=>{
     if(!alive)return;const dt=Math.min(.05,(t-last)/1000);last=t;
