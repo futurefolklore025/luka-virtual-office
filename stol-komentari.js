@@ -1,5 +1,5 @@
 // Komentari Luke na raspored stola (desktop). Poziva se na kraju svakog rasporeda iz index.html.
-window.LK_PHONE = window.LK_PHONE || '';   // broj za telefon na stolu, npr. '+385…'
+window.LK_PHONE = window.LK_PHONE || '+38598865939';   // broj za telefon na stolu, npr. '+385…'
 window.LK_NUDGE = function (root, scene, scale) {
  const q = s => root.querySelector(s);
  // 1) Grupa IKEA listovi + vizitka + spajalice + otisak kamena malo ulijevo.

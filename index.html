@@ -153,7 +153,7 @@
 <a class="lk-clay-stone cursor-interaction" href="k-primjeri/K-stone-impression-v014.png" aria-label="Otisak kamena u glini — povećaj"><img src="k-primjeri/clay-stone-imprint-table-v014.webp" alt="Glinena ploča s udubinom korisnikova kamena" width="900" height="900"></a>
 <div class="lk-glass-light" aria-hidden="true"></div>
 <svg class="lk-leads" aria-hidden="true" focusable="false" preserveAspectRatio="none">
- <image data-desktop-src="photos/moment-desktop-lamp-v2.webp" data-desktop-x="-332.0001" data-mobile-src="photos/moment-mobile-lamp-v2.webp" data-mobile-x="-332.0001" y="-299.8750" width="825.0000" height="1399.7500" preserveAspectRatio="none"/>
+ <image data-desktop-src="photos/moment-desktop-lamp-v3.webp" data-desktop-x="-332.0001" data-mobile-src="photos/moment-mobile-lamp-v3.webp" data-mobile-x="-332.0001" y="-299.8750" width="825.0000" height="1399.7500" preserveAspectRatio="none"/>
  <image data-desktop-src="photos/moment-desktop-phone-v2.webp" data-desktop-x="3507.0000" data-mobile-src="photos/moment-mobile-phone-v2.webp" data-mobile-x="1107.0000" y="-299.8750" width="825.0000" height="1399.7500" preserveAspectRatio="none"/>
 </svg>
 <div class="lk-spring">
@@ -1030,7 +1030,11 @@ if(avoidObstacles){
   if(clearance(stepX,stepY)>=minGap){px=stepX;py=stepY;}
   else if(clearance(stepX,py)>=minGap){px=stepX;}
   else if(clearance(px,stepY)>=minGap){py=stepY;}
-  else break;
+  else{
+   const e=2,gx=clearance(px+e,py)-clearance(px-e,py),gy=clearance(px,py+e)-clearance(px,py-e),gl=Math.hypot(gx,gy)||1,nx=gx/gl,ny=gy/gl;
+   const sx=dx/steps,sy=dy/steps,dot=sx*nx+sy*ny,tx=px+sx-dot*nx,ty=py+sy-dot*ny;
+   if(Math.hypot(tx-px,ty-py)>.2&&clearance(tx,ty)>=minGap){px=tx;py=ty;}else break;
+  }
   gap=clearance(px,py);
  }
 }
@@ -1477,6 +1481,7 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 #lk-stone-viewer .sv-shadow{position:absolute;left:50%;top:50%;width:calc(var(--sr,150px)*1.5);height:calc(var(--sr,150px)*.36);transform:translate(-50%,calc(var(--sr,150px)*1.18));border-radius:50%;background:radial-gradient(closest-side,rgba(40,46,60,.26),rgba(40,46,60,0));filter:blur(8px);pointer-events:none}
 #lk-stone-viewer .sv-close{position:absolute;top:18px;right:22px;background:none;border:0;padding:12px;min-height:44px;color:#22252c;font:14px/1 Arial,Helvetica,sans-serif;cursor:pointer;z-index:2}
 #lk-stone-viewer .sv-hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:rgba(34,37,44,.55);font:12px/1 Arial,Helvetica,sans-serif;pointer-events:none;transition:opacity .6s ease}
+#lk-balanced-table .lk-clay-stone.lk-pebble-hit{width:auto;aspect-ratio:auto;left:auto;top:auto;filter:none;transform:none;background:none}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <script type="module" src="stone/stone-viewer.js"></script>

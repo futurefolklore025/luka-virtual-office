@@ -111,3 +111,17 @@ document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a.lk-clay-stone');
   if(!a)return;e.preventDefault();e.stopImmediatePropagation();open(a);
 },true);
+
+// The loose pebble beside the clay imprint is part of the scene picture, so it gets its own invisible hit area.
+(function(){
+  const a=document.querySelector('a.lk-clay-stone');if(!a||!a.parentNode)return;
+  const h=document.createElement('a');h.className='lk-clay-stone lk-pebble-hit cursor-interaction';h.href=a.href;h.setAttribute('aria-label','Kamen — 3D prikaz');
+  h.style.cssText='position:absolute;z-index:6;display:block;background:none;filter:none;transform:none;opacity:1;cursor:zoom-in;pointer-events:auto;aspect-ratio:auto';
+  a.parentNode.insertBefore(h,a.nextSibling);
+  const place=()=>{const par=a.parentNode,pr=par.getBoundingClientRect(),ar=a.getBoundingClientRect();if(!ar.width||!pr.width)return;
+    const s=pr.width/(par.offsetWidth||pr.width),w=ar.width;
+    const cx=ar.left+ar.width/2+w*.505,cy=ar.top+ar.height/2+w*.42,hw=w*.5,hh=w*.66;
+    h.style.width=(hw/s)+'px';h.style.height=(hh/s)+'px';
+    h.style.left=((cx-hw/2-pr.left)/s)+'px';h.style.top=((cy-hh/2-pr.top)/s)+'px';};
+  place();addEventListener('resize',place);setTimeout(place,600);setTimeout(place,2000);
+})();
