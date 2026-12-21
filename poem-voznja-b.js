@@ -7,6 +7,10 @@
  car.setAttribute('aria-label', 'A Poem Unfair — povuci za vožnju ili koristi strelice');
 
 
+ ['h l','h r','beam','t l','t r','rbeam'].forEach(c=>{const e=document.createElement('span');e.className='lk-cl '+c;e.setAttribute('aria-hidden','true');car.append(e);});
+ let lightsOff=0;
+ const lightsOn=()=>{clearTimeout(lightsOff);car.classList.add('lk-lights');};
+ const lightsLater=()=>{clearTimeout(lightsOff);lightsOff=setTimeout(()=>{car.classList.remove('lk-lights','lk-rev');},1400);};
  let drag = null;
  let ignoreClickUntil = 0;
  let angle = null;
@@ -108,6 +112,7 @@
 
  function step(now){
   rolling = 0;
+  car.classList.toggle('lk-rev', speed < -.004);
   const dt = Math.min(40, last ? now - last : 16);
   last = now;
   const box = scene.getBoundingClientRect();
@@ -161,7 +166,7 @@
    } else place(lim.x, lim.y);
   }
   if (drag?.moving || speed !== 0) rolling = requestAnimationFrame(step);
-  else { last = 0; car.classList.remove('is-driving'); }
+  else { last = 0; car.classList.remove('is-driving','lk-rev'); lightsLater(); }
  }
 
  function roll(){ if (!rolling) { last = 0; rolling = requestAnimationFrame(step); } }
@@ -169,6 +174,7 @@
  car.addEventListener('pointerdown', event => {
   if (event.button !== 0 || drag) return;
   ignoreClickUntil = 0;
+  lightsOn();
   drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY, moving: false, offX: 0, offY: 0 };
  });
 
@@ -188,6 +194,7 @@
 
  function release(event) {
   if (event.pointerId !== drag?.id) return;
+  lightsLater();
   if (drag.moving) ignoreClickUntil = performance.now() + 400;
   drag = null;
   roll();   // otkotrlja se do zaustavljanja
@@ -209,6 +216,7 @@
   const step = keys[event.key];
   if (!step) return;
   event.preventDefault();
+  lightsOn();car.classList.toggle('lk-rev',step[0]<0);lightsLater();
   advance(step[0], step[1]);
   const position = car.getBoundingClientRect();
   const viewport = pan.getBoundingClientRect();
