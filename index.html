@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="mammii-table.css">
 <link rel="stylesheet" href="monitor-na-stolu.css?v=render-v017">
 <script src="stol-raspored.js?v=20261217-kugla-zakljucano"></script>
-<script src="table-obstacles.js?v=komentari-1"></script>
+<script src="table-obstacles.js?v=komentari-1"></script><script src="moth-guard.js?v=1"></script>
 <script src="stol-komentari.js?v=8"></script><script src="stol-final.js?v=1"></script>
 <script src="monitor-na-stolu.js?v=top-down" defer></script>
 <link rel="stylesheet" href="mammii-blender.css?v=006box-2">
@@ -1467,10 +1467,10 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
  let el,raf,timer,last=-1,btn;
  const follow=()=>{if(!btn||el.style.opacity==='0')return;const b=btn.getBoundingClientRect();const w=el.offsetWidth,h=el.offsetHeight;
   el.style.transform='translate('+Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-20))+'px,'+Math.max(8,b.top-h-12)+'px)';raf=requestAnimationFrame(follow);};
- window.lkBoris=function(button){
+ window.lkBoris=function(button,custom){
   if(!el){el=document.createElement('div');el.id='lk-boris';document.body.append(el);}
   btn=button;let i;do{i=Math.floor(Math.random()*lines.length)}while(i===last);last=i;
-  el.textContent=lines[i];el.style.opacity='1';cancelAnimationFrame(raf);follow();
+  el.textContent=custom||lines[i];el.style.opacity='1';cancelAnimationFrame(raf);follow();
   clearTimeout(timer);timer=setTimeout(()=>{el.style.opacity='0';},3200);
  };
 })();
