@@ -44,7 +44,7 @@ function rnd(a,b){return a+Math.random()*(b-a)}
 function sizeFor(){return W<700?24:W<1100?34:42}
 function buildTargets(){
   var s=sizeFor(),gap=s*.66;
-  var fs=Math.min(W*(W<700?.34:.3),H*.5);
+  var fs=Math.min(W*(W<700?.5:.3),H*.5);
   var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
   x.font='700 '+fs+'px "Instrument Sans",Arial,sans-serif';x.textBaseline='alphabetic';x.textAlign='left';
   var txt='404',tw=x.measureText(txt).width;
