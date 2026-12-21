@@ -124,3 +124,6 @@
 
 /* World: tekst ne smije ulaziti u monitor */
 .editorial-trial .case-route[data-project="world-world-app"] .project-overview{margin-top:0!important}
+
+/* bez elastičnog pomaka na vrhu (siva crta) */
+html,body{overscroll-behavior:none}
