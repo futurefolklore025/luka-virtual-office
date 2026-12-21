@@ -120,3 +120,7 @@
  .editorial-trial .case-route[data-project="one618"]>.case-opening-film{width:100%;max-width:none;margin:0 0 40px}
  .editorial-trial .case-route[data-project="one618"]>.case-opening-film figcaption{margin:10px 16px 0}
 }
+
+
+/* World: tekst ne smije ulaziti u monitor */
+.editorial-trial .case-route[data-project="world-world-app"] .project-overview{margin-top:0!important}
