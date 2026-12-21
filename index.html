@@ -1521,4 +1521,29 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 #lk-balanced-table .lk-work-menu .lk-nav-panel a{color:#151515;font-size:14px}
 #lk-balanced-table .lk-work-menu .lk-nav-panel a:hover{opacity:.55}
 </style>
+<style id="lk-aboutobj-css">
+#lk-balanced-table .lk-aboutobj{position:absolute;z-index:6;width:8.4%;aspect-ratio:1.78;transform:translate(-50%,-50%) rotate(-3deg);container-type:inline-size;padding:0;border:0;background:none;cursor:pointer;font-family:'Instrument Sans',Arial,Helvetica,sans-serif;text-align:left;color:#151515;filter:drop-shadow(.6px 1.2px .6px #0006) drop-shadow(3px 6px 4px #10182340)}
+#lk-balanced-table .lk-aboutobj .ao-frame{position:absolute;inset:0;border-radius:4.2cqw;background:linear-gradient(155deg,rgba(255,255,255,.75),rgba(206,214,222,.42) 55%,rgba(255,255,255,.6));box-shadow:inset 0 0 0 .5cqw rgba(255,255,255,.75),inset 0 0 3cqw rgba(255,255,255,.55)}
+#lk-balanced-table .lk-aboutobj .ao-screen{position:absolute;inset:5.4cqw 5.4cqw 7cqw;border-radius:1.6cqw;background:#f5f5f3;padding:4.6cqw 5cqw;overflow:hidden;box-shadow:inset 0 0 0 .3cqw rgba(21,21,21,.1)}
+#lk-balanced-table .lk-aboutobj .ao-l{display:block;font-size:3.6cqw;line-height:1;color:rgba(21,21,21,.5);padding-bottom:2.4cqw;margin-bottom:2.8cqw;border-bottom:.3cqw solid rgba(21,21,21,.16)}
+#lk-balanced-table .lk-aboutobj .ao-t{display:block;font-size:5.9cqw;line-height:1.1;letter-spacing:-.03em}
+#lk-balanced-table .lk-aboutobj .ao-foot{position:absolute;left:50%;bottom:1.4cqw;width:9cqw;height:2.2cqw;border-radius:1cqw;transform:translateX(-50%);background:linear-gradient(rgba(255,255,255,.9),rgba(190,198,206,.6))}
+#lk-balanced-table .lk-aboutobj:hover .ao-frame{box-shadow:inset 0 0 0 .5cqw #fff,inset 0 0 3cqw rgba(255,255,255,.9),0 0 5cqw rgba(255,255,255,.55)}
+#lk-balanced-table .lk-aboutobj.ao-b{aspect-ratio:1.18;width:7.4%}
+#lk-balanced-table .lk-aboutobj.ao-b .ao-frame{inset:0 0 18% 0;border-radius:2.6cqw;background:linear-gradient(160deg,#3a3f46,#1d2024);box-shadow:inset 0 0 0 .6cqw #565c64,inset 0 0 0 1.2cqw #1a1c20}
+#lk-balanced-table .lk-aboutobj.ao-b .ao-screen{inset:5cqw 5cqw 23cqw;border-radius:.8cqw;background:#ecefe9;box-shadow:inset 0 0 4cqw rgba(0,0,0,.18)}
+#lk-balanced-table .lk-aboutobj.ao-b .ao-t{font-size:5.3cqw}
+#lk-balanced-table .lk-aboutobj.ao-b .ao-foot{width:30cqw;height:4cqw;bottom:0;border-radius:1.4cqw;background:linear-gradient(#c9ced4,#8e959c)}
+#lk-balanced-table .lk-aboutobj.ao-b::before{content:'';position:absolute;left:50%;top:76%;width:6cqw;height:12cqw;transform:translateX(-50%);background:linear-gradient(90deg,#9aa1a8,#d5d9de,#9aa1a8);z-index:-1}
+</style>
+<script id="lk-aboutobj-js">(()=>{
+const root=document.getElementById('lk-balanced-table');if(!root)return;
+const scene=root.querySelector('.lk-scene');if(!scene||scene.querySelector('.lk-aboutobj'))return;
+const b=document.createElement('button');b.type='button';b.className='lk-aboutobj cursor-interaction'+(/about-b/.test(location.hash)?' ao-b':'');b.setAttribute('aria-label','About Luka Kedžo');
+b.innerHTML='<span class="ao-frame"></span><span class="ao-screen"><span class="ao-l">About</span><span class="ao-t">I’m Luka Kedžo, an independent art director working across ideas, images and experiences.</span></span><span class="ao-foot"></span>';
+const place=()=>{const m=root.getAttribute('data-layout')==='mobile';b.style.left=(m?DESK_M[0]:DESK[0])+'%';b.style.top=(m?DESK_M[1]:DESK[1])+'%';b.style.width=(m?DESK_MW:'');};
+const DESK=[30.0,12.6],DESK_M=[30.0,12.6],DESK_MW='';
+scene.append(b);place();new MutationObserver(place).observe(root,{attributes:true,attributeFilter:['data-layout']});
+b.addEventListener('click',()=>{const s=[...root.querySelectorAll('nav summary')].find(x=>x.textContent.trim()==='About');if(s)s.click();});
+})();</script>
 </body></html>
