@@ -19,7 +19,7 @@ function open(link){
   }
 
   const wrap=document.createElement('div');wrap.id='lk-stone-viewer';wrap.setAttribute('role','dialog');wrap.setAttribute('aria-label','FF LABS — 3D view');
-  wrap.innerHTML='<div class="sv-shadow"></div><canvas></canvas><button type="button" class="sv-close">Close</button><div class="sv-hint"></div>';
+  wrap.classList.add('mq');wrap.innerHTML='<div class="sv-shadow"></div><canvas></canvas><button type="button" class="sv-close">Close</button><div class="sv-hint"></div>';
   document.body.append(wrap);
   document.documentElement.style.overflow='hidden';
   const canvas=wrap.querySelector('canvas'),hint=wrap.querySelector('.sv-hint'),closeBtn=wrap.querySelector('.sv-close');
@@ -37,28 +37,28 @@ function open(link){
   scene.environmentIntensity=0.85;
   const key=new THREE.DirectionalLight(0xfff4ea,1.7);key.position.set(-0.6,1.2,1.4);scene.add(key);
   const fill=new THREE.DirectionalLight(0xdfe6ff,0.35);fill.position.set(1.2,-0.3,0.8);scene.add(fill);
-  const cam=new THREE.PerspectiveCamera(28,1,0.01,10);
+  const cam=new THREE.PerspectiveCamera(30,1,0.01,10);
   const holder=new THREE.Group();scene.add(holder);
 
-  let R=0.06,W=1,H=1;
+  let R=0.06,W=1,H=1,camD=1,camY=0;
   const fit=()=>{
     W=innerWidth;H=innerHeight;renderer.setSize(W,H,false);
     cam.aspect=W/H;
-    // the stone's long side takes about half the height (visually ~40% of the screen); on a narrow phone most of the width
-    const px=W<H?W*0.86:H*0.74;
-    const frac=px/H;
-    const d=R/(frac*Math.tan(THREE.MathUtils.degToRad(cam.fov/2)));wrap.style.setProperty('--sr',(px/2).toFixed(0)+'px');
-    cam.position.set(0,0,d);cam.near=d*0.1;cam.far=d*4;cam.updateProjectionMatrix();
+    // the maquette takes ~70% of the screen width on desktop, most of the width on a phone
+    const px=W<H?W*0.9:Math.min(W*0.62,H*1.05);
+    const frac=px/W;
+    camD=R/(frac*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*cam.aspect);
+    camY=R*0.42;
+    cam.near=camD*0.1;cam.far=camD*6;cam.updateProjectionMatrix();
   };
 
-  // rotation state
-  const drag=new THREE.Quaternion(),tilt=new THREE.Quaternion(),tiltTarget=new THREE.Quaternion();
-  const vel={x:0,y:0};let down=false,lx=0,ly=0,lastMove=0,interacted=false;
-  const ax=new THREE.Vector3(1,0,0),ay=new THREE.Vector3(0,1,0),q=new THREE.Quaternion();
-  const rot=(dx,dy)=>{q.setFromAxisAngle(ay,dx);drag.premultiply(q);q.setFromAxisAngle(ax,dy);drag.premultiply(q);};
-  const pd=e=>{down=true;lx=e.clientX;ly=e.clientY;vel.x=vel.y=0;interacted=true;hint.style.opacity='0';canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);};
-  const pmv=e=>{if(!down)return;const dx=(e.clientX-lx)*0.009,dy=(e.clientY-ly)*0.009;lx=e.clientX;ly=e.clientY;rot(dx,dy);vel.x=dx;vel.y=dy;lastMove=performance.now();};
-  const pu=()=>{down=false;if(performance.now()-lastMove>90){vel.x=vel.y=0;}};
+  // turntable state: yaw around the vertical axis, elevation of the camera; the maquette always stays on the "table"
+  let yaw=0.6,elev=0.30,vYaw=0,vElev=0,down=false,lx=0,ly=0,lastMove=0,interacted=false;
+  let tYaw=0,tElev=0,tiltYaw=0,tiltElev=0;
+  const clampE=v=>Math.max(0.06,Math.min(0.95,v));
+  const pd=e=>{down=true;lx=e.clientX;ly=e.clientY;vYaw=vElev=0;interacted=true;hint.style.opacity='0';canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);};
+  const pmv=e=>{if(!down)return;const dx=(e.clientX-lx)*0.0085,dy=(e.clientY-ly)*0.004;lx=e.clientX;ly=e.clientY;yaw+=dx;elev=clampE(elev+dy);vYaw=dx;vElev=dy;lastMove=performance.now();};
+  const pu=()=>{down=false;if(performance.now()-lastMove>90){vYaw=vElev=0;}};
   canvas.addEventListener('pointerdown',pd);addEventListener('pointermove',pmv);addEventListener('pointerup',pu);addEventListener('pointercancel',pu);
 
   let b0=null,g0=null;
@@ -67,8 +67,7 @@ function open(link){
     if(b0===null){b0=e.beta;g0=e.gamma;tiltEvents=true;}
     tiltOn=true;
     const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
-    const dg=clamp(e.gamma-g0,70)*Math.PI/180,db=clamp(e.beta-b0,60)*Math.PI/180;
-    tiltTarget.setFromEuler(new THREE.Euler(-db*0.9,dg*0.9,0,'YXZ'));
+    tYaw=clamp(e.gamma-g0,70)*Math.PI/180*1.1;tElev=-clamp(e.beta-b0,40)*Math.PI/180*0.5;
   };
   permission.then(ok=>{if(ok)addEventListener('deviceorientation',onTilt);});
 
@@ -76,11 +75,13 @@ function open(link){
   const loop=now=>{
     if(!alive)return;raf=requestAnimationFrame(loop);
     if(!down){
-      if(Math.abs(vel.x)+Math.abs(vel.y)>1e-4){rot(vel.x,vel.y);vel.x*=0.94;vel.y*=0.94;}
-      else if(!interacted&&!tiltOn){rot(0.0035,0.0006);}
+      if(Math.abs(vYaw)+Math.abs(vElev)>1e-4){yaw+=vYaw;elev=clampE(elev+vElev);vYaw*=0.94;vElev*=0.9;}
+      else if(!interacted&&!tiltOn){yaw+=0.0032;}
     }
-    tilt.slerp(tiltTarget,0.12);
-    holder.quaternion.copy(tilt).multiply(drag);
+    tiltYaw+=(tYaw-tiltYaw)*0.12;tiltElev+=(tElev-tiltElev)*0.12;
+    holder.rotation.y=yaw+tiltYaw;
+    const e=clampE(elev+tiltElev),d=cam.position.length?camD:camD;
+    cam.position.set(0,camY+Math.sin(e)*camD*0.9,Math.cos(e)*camD);cam.lookAt(0,camY,0);
     renderer.render(scene,cam);
   };
 
@@ -100,10 +101,19 @@ function open(link){
   loadGlb().then(g=>{
     if(!alive)return;
     const m=g.scene.clone(true);
-    const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
-    m.position.sub(c);R=Math.max(s.x,s.y,s.z)/2*1.04;
-    // start tilted so the stone is seen from above, like on the table
-    holder.add(m);drag.setFromEuler(new THREE.Euler(0.85,0.4,0));
+    const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());
+    m.position.set(-c.x,-box.min.y,-c.z);
+    const base=new THREE.Group();base.add(m);
+    R=Math.max(sz.x,sz.z)/2*1.02;
+    // glossy table: a faint mirrored copy below the surface plus a soft contact shadow
+    const refl=m.clone(true);refl.scale.y=-1;
+    const rg=new THREE.Group();rg.add(refl);
+    refl.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=0.14;o.material.depthWrite=false;o.material.side=THREE.DoubleSide;}});
+    holder.add(base);holder.add(rg);
+    const cv=document.createElement('canvas');cv.width=cv.height=256;const cx=cv.getContext('2d');
+    const gr=cx.createRadialGradient(128,128,10,128,128,128);gr.addColorStop(0,'rgba(10,14,20,.55)');gr.addColorStop(.62,'rgba(10,14,20,.28)');gr.addColorStop(1,'rgba(10,14,20,0)');cx.fillStyle=gr;cx.fillRect(0,0,256,256);
+    const sh=new THREE.Mesh(new THREE.PlaneGeometry(R*2.7,R*2.7),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
+    sh.rotation.x=-Math.PI/2;sh.position.y=0.002*R;scene.add(sh);
     fit();loop(performance.now());wrap.classList.add('ready');
   }).catch(()=>{if(alive){close();bypass=true;link.click();bypass=false;}});
 }
