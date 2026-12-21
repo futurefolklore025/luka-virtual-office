@@ -19,7 +19,7 @@
   border: 0;
   background: transparent;
   pointer-events: auto;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 
 .lk-monitor-screen::after {

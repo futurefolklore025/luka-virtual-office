@@ -116,7 +116,7 @@ document.addEventListener('click',e=>{
 (function(){
   const a=document.querySelector('a.lk-clay-stone');if(!a||!a.parentNode)return;
   const h=document.createElement('a');h.className='lk-clay-stone lk-pebble-hit cursor-interaction';h.href=a.href;h.setAttribute('aria-label','Kamen — 3D prikaz');
-  h.style.cssText='position:absolute;z-index:6;display:block;background:none;filter:none;transform:none;opacity:1;cursor:zoom-in;pointer-events:auto;aspect-ratio:auto';
+  h.style.cssText='position:absolute;z-index:6;display:block;background:none;filter:none;transform:none;opacity:1;cursor:pointer;pointer-events:auto;aspect-ratio:auto';
   a.parentNode.insertBefore(h,a.nextSibling);
   const place=()=>{const par=a.parentNode,pr=par.getBoundingClientRect(),ar=a.getBoundingClientRect();if(!ar.width||!pr.width)return;
     const s=pr.width/(par.offsetWidth||pr.width),w=ar.width;
