@@ -127,3 +127,7 @@
 
 /* bez elastičnog pomaka na vrhu (siva crta) */
 html,body{overscroll-behavior:none}
+
+/* bijela crta na vrhu: blur na rubu viewporta daje liniju; nav bez blura, sjena-blur proširen iznad ruba */
+.nav{backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+.nav::before{inset:-40px 0 -18px !important}

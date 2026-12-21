@@ -591,7 +591,7 @@ const petPakCase={
  kind:'Art direction · Photography · Film',category:'Film & direction',
  client:'Pet Pak',services:'Art direction · Photography · Film development',studio:'Future Folklore',
  cover:'thumb-pet-pak',landscape:true,
- heroVideo:{src:'pet-pak-film.mp4',mobileSrc:'pet-pak-film-mobile.mp4',poster:'pet-pak-film-poster',width:1920,height:1080,label:'Manufacturing film · 1:45',controls:true},
+ heroVideo:{src:'pet-pak-opening.mp4',mobileSrc:'pet-pak-opening-mobile.mp4',poster:'pet-pak-opening-poster',width:1920,height:1080,label:'',controls:false},
  intro:'A manufacturing film and photographic series for Bornfight’s Pet Pak website: the rhythm of production meets a closer, more abstract view of the material.',
  role:'Within Future Folklore’s joint creative direction, I contributed to the script and shooting plan, photographed the stills and followed the art direction through the shoot. I guided the collaborating editor through feedback on story and pacing.',
  status:'Commissioned by Bornfight for Pet Pak.',
