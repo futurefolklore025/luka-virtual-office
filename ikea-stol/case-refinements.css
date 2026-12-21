@@ -131,3 +131,6 @@ html,body{overscroll-behavior:none}
 
 /* bijela crta na vrhu (rub blura u pravim preglednicima): puna bijela traka preko prvih 5px, blur ostaje */
 .nav::after{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:#fff;pointer-events:none}
+
+/* Mammii i Supplement Works: bijela traka fiksirana na vrhu viewporta (crta iznad nav-a) */
+body:has(.case-route[data-project="mammii"])::before,body:has(.case-route[data-project="supplement-works"])::before{content:'';position:fixed;top:0;left:0;right:0;height:6px;background:#fff;z-index:2147483000;pointer-events:none}
