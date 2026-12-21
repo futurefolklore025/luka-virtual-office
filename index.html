@@ -369,9 +369,7 @@
 
 #lk-balanced-table .lk-business-card{z-index:3;transform:translate(-50%,-50%) rotate(-8deg);background:#fce617;padding:0;box-shadow:0 .7px .4px #0006,1px 3px 1.8px #0003;filter:none}
 #lk-balanced-table .lk-business-card img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
-#lk-balanced-table .lk-ff-clip{background:url(photos/ff-paperclips-table-v003.webp) no-repeat}
-#lk-balanced-table .lk-ff-clip[data-f=L]{background-size:445.5% 200.6%;background-position:35.9% 43.9%}
-#lk-balanced-table .lk-ff-clip[data-f=R]{background-size:466.3% 200.6%;background-position:64% 43.9%}
+#lk-balanced-table .lk-ff-clip{background:center/contain no-repeat}#lk-balanced-table .lk-clip-0{background-image:url(photos/ff-clip-F1a.webp)}#lk-balanced-table .lk-clip-1{background-image:url(photos/ff-clip-F2.webp)}#lk-balanced-table .lk-clip-2{background-image:url(photos/ff-clip-F1b.webp)}
 #lk-balanced-table .lk-paperclip{position:absolute;height:auto;pointer-events:none;z-index:7;transform:translate(-50%,-50%) rotate(var(--clip-angle));filter:drop-shadow(.4px .7px .25px #0007) drop-shadow(1px 1.5px .8px #0003)}
 
 #lk-balanced-table .lk-print-4,#lk-balanced-table .lk-print-11{
@@ -579,7 +577,7 @@ function layout(){
  car.style.left=(mobile?237:654)*scale+'px';car.style.top=(mobile?610:492)*scale+'px';
  const card=root.querySelector('.lk-business-card');card.style.width=170*scale+'px';card.style.height=170*648/1000*scale+'px';card.style.left=(mobile?661:1232)*scale+'px';card.style.top=(mobile?731:415)*scale+'px';
  const clips=mobile?[[657,657,9],[1000,566,-19],[1472,319,69]]:[[1250,328,9],[1420,475,-19],[3730,300,69]];
- for(let i=0;i<clips.length;i++){const c=root.querySelector('.lk-clip-'+i),p=clips[i];c.style.width=60*(c.dataset.f==='R'?.553:.579)*scale+'px';c.style.height=60*scale+'px';c.style.left=p[0]*scale+'px';c.style.top=p[1]*scale+'px';c.style.setProperty('--clip-angle',p[2]+'deg');}
+ for(let i=0;i<clips.length;i++){const c=root.querySelector('.lk-clip-'+i),p=clips[i];c.style.width=66*.5828*scale+'px';c.style.height=66*scale+'px';c.style.left=p[0]*scale+'px';c.style.top=p[1]*scale+'px';c.style.setProperty('--clip-angle',p[2]+'deg');}
 
  const chair=root.querySelector('.lk-spaghetti-seat');
  const chairWidth=809.49375*scale;
