@@ -20,7 +20,8 @@ function open(link){
   const draw=()=>{
     if(!fr.length)return;const im=fr[((Math.round(pos)%fr.length)+fr.length)%fr.length];
     const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight);
-    const w=im.naturalWidth*s,h=im.naturalHeight*s;ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+    const w=im.naturalWidth*s,h=im.naturalHeight*s;
+    if(w>W*1.03||h>H*1.03){const c=Math.min(W/im.naturalWidth,H/im.naturalHeight),cw=im.naturalWidth*c,ch=im.naturalHeight*c;ctx.save();ctx.filter='blur(28px)';ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);ctx.restore();ctx.drawImage(im,(W-cw)/2,(H-ch)/2,cw,ch);}else ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
   };
   const tick=t=>{
     if(!alive)return;const dt=Math.min(.05,(t-last)/1000);last=t;
