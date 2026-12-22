@@ -242,12 +242,33 @@ function project(p) {
  <section class="credits"><span class="label">Credits</span>${p.creditGroups?`<div class="credit-groups">${p.creditGroups.map(g=>`<section class="credit-group"><h2>${g.title}</h2>${g.items.map(c=>`<p>${c}</p>`).join('')}</section>`).join('')}</div>`:(['mammii','supplement-works'].includes(p.slug)?p.credits.map(c=>`<p>${c}</p>`).join(''):`<div class="credit-lines">${p.credits.map(c=>`<p>${c}</p>`).join('')}</div>`)}</section><a href="../index.html" class="text-link back-work">Back to the table</a></div></div>`;
 }
 function archiveRows(rows){return rows.map(c=>`<li><span class="archive-year">${c[0]}</span><div>${c[3]?external(c[3],c[1],'index-link'):c[1]}${c[2]?`<span class="archive-context">${c[2]}</span>`:''}</div></li>`).join('');}
+
+let disposeBoris=null;
+function mountBoris(){
+ const lines=[['.info-header','Hello. I am Boris. I live here.'],['#info-reading-the-table','Drag it. Touch it. Do not touch me.'],['#info-the-furniture','The furniture is better looking than me.'],['[id^="info-work"]','All of this opens real work.']];
+ const st=document.createElement('style');
+ st.textContent='.boris-guide{position:fixed;left:24px;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:6px;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.boris-guide img{width:74px;height:auto;display:block;transform:rotate(-12deg);filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-guide span{margin-top:4px;max-width:210px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap{opacity:0}@media(max-width:700px){.boris-guide{left:10px}.boris-guide img{width:46px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px}}';
+ const el=document.createElement('div');el.className='boris-guide';el.setAttribute('aria-hidden','true');
+ el.innerHTML='<img src="../photos/boris-s.webp" alt=""><span></span>';
+ document.head.append(st);document.body.append(el);
+ const bub=el.querySelector('span');let cur=-1,raf=0;
+ function update(){
+  raf=0;const vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh),p=Math.min(1,Math.max(0,scrollY/max));
+  const mob=innerWidth<=700,y=(mob?vh-130:130)+(mob?0:p*(vh-300));
+  el.style.transform='translateY('+Math.round(y)+'px)';
+  let idx=0;lines.forEach((l,i)=>{const t=document.querySelector(l[0]);if(t&&t.getBoundingClientRect().top<vh*0.55)idx=i;});
+  if(idx!==cur){cur=idx;bub.classList.add('is-swap');setTimeout(()=>{bub.textContent=lines[idx][1];bub.classList.remove('is-swap');},180);}
+ }
+ const on=()=>{if(!raf)raf=requestAnimationFrame(update)};
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);update();
+ return ()=>{removeEventListener('scroll',on);removeEventListener('resize',on);el.remove();st.remove();};
+}
 function atlas(){
  const rows=a=>a.map((r,i)=>`<li><span class="archive-year">${String(i+1).padStart(2,'0')}</span><div>${r[2]?`<a class="index-link" href="${r[2]}">${r[0]}</a>`:r[0]}<span class="archive-context">${r[1]}</span></div></li>`).join('');
  const reading=[['Drag','The table is long. Pull it sideways to see the rest.',''],['Touch','Every print, card and object opens the work it belongs to.',''],['Magnifier','It slides across the glass and shows what lies beneath.',''],['Little car','It can be driven. It will not drive over Boris.',''],['Model in the middle','Open it and turn it around.','']];
  const furniture=[['The table','IKEA MOMENT, a long glass table seen from above. Everything on it is a link.',''],['The chair','Spaghetti 109, standing at the glass edge.',''],['The lamp','Ingo Maurer Spring, switched on.','']];
  const index=[['IKEA','','#/work/ikea'],['Vogue Adria','','#/work/vogue-adria'],['Klisab','','#/work/klisab'],['SKYN','','#/work/skyn'],['Mammii','','#/work/mammii'],['Supplement Works','','#/work/supplement-works'],['Pet Pak','','#/work/pet-pak'],['Flabbergast Culture','','#/work/flabbergast-culture'],['World / World App','','#/work/world-world-app'],['Dubrovnik Summer Festival','','#/work/dubrovnik-summer-festival'],['A Poem Unfair','','#/work/a-poem-unfair'],['Final Offer','','#/work/final-offer'],['Ira Rumora','','#/work/ira-rumora']];
- return `<div class="route-enter"><section class="info-header"><p class="eyebrow">Luka Kedžo</p><h1>Legend</h1><div class="intro-statement"><p class="eyebrow">Boris</p><div><p>I live on this table. It is a portfolio, seen from above. I will show you around, and I do not move for cars.</p></div></div></section>${infoSection('Reading the table',`<ul class="archive-list">${rows(reading)}</ul>`)}${infoSection('The furniture',`<ul class="archive-list">${rows(furniture)}</ul>`)}${infoSection('Work, by object',`<ul class="archive-list">${rows(index)}</ul>`)}</div>`;}
+ return `<div class="route-enter"><section class="info-header"><p class="eyebrow">Luka Kedžo</p><h1>Atlas</h1><div class="intro-statement"><p class="eyebrow">Boris</p><div><p>I live on this table. It is a portfolio, seen from above. I will show you around, and I do not move for cars.</p></div></div></section>${infoSection('Reading the table',`<ul class="archive-list">${rows(reading)}</ul>`)}${infoSection('The furniture',`<ul class="archive-list">${rows(furniture)}</ul>`)}${infoSection('Work, by object',`<ul class="archive-list">${rows(index)}</ul>`)}</div>`;}
 function infoSection(title,content){return `<section class="info-section" id="info-${title.toLowerCase().replace(/&/g,'').trim().replace(/\s+/g,'-')}"><h2>${title}</h2><div>${content}</div></section>`;}
 function about(){return `<div class="route-enter"><section class="info-header"><p class="eyebrow">Luka Kedžo</p><h1>About</h1><nav class="info-contents" aria-label="Profile sections"><a href="#/about/experience">Experience</a><a href="#/about/solo-exhibitions">Exhibitions</a><a href="#/about/awards-residencies">Recognition</a><a href="#/about/press-publications">Press</a></nav><div class="intro-statement"><p class="eyebrow">About the practice</p><div><p>I’m Luka Kedžo, an independent art director working across ideas, images and experiences. I’m currently an external art director for IKEA of Sweden, where I help shape and bring creative ideas to life.</p><p class="info-body">I’m drawn to the space between what’s happening now and what could come next: the shifts in culture, behaviour and everyday life that give new ideas their meaning. In my practice, I use creative exploration to make sense of those shifts, find a point of view and turn it into work people can see, feel and connect with.</p><p class="info-body">I work from the first question through to the final image: developing concepts and visual worlds, bringing the right people together, and guiding the work through production. I like staying curious, making room for unexpected perspectives and giving an idea enough care to become real.</p><p class="info-body">My practice is called Future Folklore: a way of looking at how the future grows out of the stories, rituals and choices of everyday life.</p><div class="intro-links">${cv()}${external(linkedIn,'LinkedIn')}${external('https://lukakedzo.com/','Art practice')}</div></div></div></section>
  ${infoSection('Experience',`<div class="experience-list">${profile.experience.map(c=>`<article><p class="experience-date">${c[0]}</p><h3>${c[1]}</h3><p class="experience-role">${c[2]}</p><p>${c[3]}</p></article>`).join('')}</div>`)}
@@ -394,6 +415,7 @@ main.addEventListener('click',event=>{
  }
 });
 function render() {
+ disposeBoris?.();disposeBoris=null;
  const route=(location.hash||'#/').slice(1),isHome=route==='/';
  updateNavigation(route);
  if(stableTrialCases.has(lastRoute)&&route.split('/')[2]===lastRoute&&/^\/work\/(?:klisab|skyn|flabbergast-culture|ira-rumora|vogue-adria|world-world-app|pet-pak|dubrovnik-summer-festival|final-offer|a-poem-unfair)(?:\/[^/]+)?$/.test(route)&&document.body.classList.contains('editorial-trial')){
@@ -406,7 +428,7 @@ function render() {
  document.body.classList.toggle('home-scroll',isHome);
  if(isHome) {main.innerHTML=home();lastRoute='home';document.title='Luka Kedžo — Art direction & image-making';}
  else if(route==='/work') {main.innerHTML=workIndex();lastRoute='work-index';document.title='All Works — Luka Kedžo';}
- else if(route==='/legend') {main.innerHTML=atlas();lastRoute='legend';document.title='Legend — Luka Kedžo';}
+ else if(route==='/atlas') {main.innerHTML=atlas();lastRoute='atlas';document.title='Atlas — Luka Kedžo';disposeBoris=mountBoris();}
  else if(route==='/contact') {main.innerHTML=`<div class="route-enter contact-page">${contact()}${referenceIndex()}</div>`;lastRoute='contact';document.title='Contact — Luka Kedžo';}
  else if(route==='/about'||route.startsWith('/about/')) {main.innerHTML=about();lastRoute='about';document.title='About — Luka Kedžo';}
  else {const p=[...projects,...archivedProjects].find(p=>route==='/work/'+p.slug||route.startsWith('/work/'+p.slug+'/'));if(p){main.innerHTML=project(p);lastRoute=p.slug;document.title=p.name+' — Luka Kedžo';}else{main.innerHTML=`<section class="intro"><h1>Page not found.</h1><a class="text-link" href="#/work">Explore selected work</a></section>`;lastRoute='404';}}
