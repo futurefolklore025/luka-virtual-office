@@ -245,44 +245,59 @@ function archiveRows(rows){return rows.map(c=>`<li><span class="archive-year">${
 
 let disposeBoris=null;
 function mountBoris(){
- const lines=[['.info-header','Hello. I am Boris. I live here.'],['#info-reading-the-table','Drag it. Touch it. Do not touch me.'],['#info-the-furniture','The furniture is better looking than me.'],['#info-the-studio','This is the room. The table is smaller than it looks.'],['[id^="info-work"]','All of this opens real work.']];
+ const SAY={'Drag':'You scroll, I walk. Fair deal.','Touch':'Prints, cards, objects. I prefer the objects.','Magnifier':'It makes me look bigger. I allow it.','Little car':'I was told about the car. I keep my distance.','Model in the middle':'The maquette. Turn it. Gently.','The table':'IKEA MOMENT. I have walked all of it.','The chair':'Spaghetti 109. Nobody lets me sit on it.','The lamp':'Ingo Maurer Spring. A moth and a lamp. Obviously.','IKEA':'Start here.','Vogue Adria':'Dressed up for this one.','Klisab':'Cut paper. I approve.','SKYN':'Soft. Very soft.','Mammii':'Small hands, big work.','Supplement Works':'Pictograms, in good order.','Pet Pak':'I know a few pets. None of them like me.','Flabbergast Culture':'Say it three times fast.','World / World App':'The marble is in the middle of the table. Find it.','Dubrovnik Summer Festival':'Summer. Stone. Light.','A Poem Unfair':'Words on a table.','Final Offer':'Studies, one by one.','Ira Rumora':'Loud name, quiet page.'};
+ const HEAD='Hello. I am Boris. I live here.',STUD1='The whole room. The table is somewhere in the middle.',STUD2='From above I am a speck. Fair.',STUD3='Closer. The table is the small bright part.';
  const st=document.createElement('style');
- st.textContent='.boris-guide{position:fixed;left:24px;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:8px;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.boris-rig{position:relative;width:84px;height:90px;flex:none;transition:transform .5s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}.boris-guide span{margin-top:14px;max-width:210px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap{opacity:0}@media(max-width:700px){.boris-guide{left:8px}.boris-rig{width:52px;height:56px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px;margin-top:8px}}@media(prefers-reduced-motion:reduce){.boris-guide{transition:none}}';
+ st.textContent='.boris-guide{position:fixed;left:0;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:8px;will-change:transform}.boris-guide.is-flip{flex-direction:row-reverse}.boris-rig{position:relative;width:84px;height:90px;flex:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}.boris-guide span{margin-top:14px;max-width:220px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap{opacity:0}@media(max-width:700px){.boris-rig{width:52px;height:56px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px;margin-top:8px}}';
  const el=document.createElement('div');el.className='boris-guide';el.setAttribute('aria-hidden','true');
  const P='assets/boris/';
  el.innerHTML='<div class="boris-rig">'+['mothLeg0','mothLeg1','mothLeg2','mothLeg3','mothBody'].map(n=>'<img src="'+P+n+'.webp" alt="">').join('')+'</div><span></span>';
  document.head.append(st);document.body.append(el);
  const rig=el.querySelector('.boris-rig'),imgs=[...rig.querySelectorAll('img')],legs=imgs.slice(0,4),body=imgs[4],bub=el.querySelector('span');
- const origin=['47.6% 35.2%','38.2% 43.7%','38.8% 48.1%','68.5% 46%'];legs.forEach((l,i)=>l.style.transformOrigin=origin[i]);
+ ['47.6% 35.2%','38.2% 43.7%','38.8% 48.1%','68.5% 46%'].forEach((o,i)=>legs[i].style.transformOrigin=o);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let cur=-1,raf=0,last=scrollY,dir=1,walkUntil=0,t=0,tprev=0,loop=0;
+ let cx=innerWidth<=700?8:24,cy=130,ang=0,tAng=0,tx=cx,ty=cy,cur=null,raf=0,tprev=0,phase=0,flip=false;
+ function say(t){if(bub.textContent===t)return;bub.classList.add('is-swap');setTimeout(()=>{bub.textContent=t;bub.classList.remove('is-swap');},170);}
+ function pick(){
+  const vh=innerHeight,mob=innerWidth<=700,line=vh*0.45;let best=null,bd=1e9;
+  const c=[...document.querySelectorAll('.info-header,.archive-list li,.atlas-studio figure')];
+  c.forEach(n=>{const r=n.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const d=Math.abs((r.top+r.bottom)/2-line);if(d<bd){bd=d;best=n;}});
+  if(!best)return;
+  const r=best.getBoundingClientRect();let txt=HEAD;
+  if(best.matches('li')){const k=best.querySelector('a,div').childNodes[0].textContent.trim();txt=SAY[k]||'';}
+  else if(best.matches('figure')){const i=[...best.parentNode.querySelectorAll('figure')].indexOf(best);txt=[STUD1,STUD2,STUD3][i]||'';}
+  const bw=mob?60:96;
+  if(best.matches('figure')){tx=Math.max(8,Math.min(innerWidth-bw-8,r.left+r.width*0.5-bw/2));ty=Math.max(60,Math.min(vh-120,r.bottom-70));}
+  else if(best.matches('li')){tx=mob?6:Math.max(8,r.left-bw-8);ty=Math.max(60,Math.min(vh-110,r.top+(r.height-90)/2));}
+  else{tx=mob?6:24;ty=mob?vh-120:130;}
+  if(best!==cur){cur=best;say(txt);}
+  flip=tx>innerWidth-330;el.classList.toggle('is-flip',flip);
+ }
  function frame(now){
-  loop=0;const dt=Math.min(.05,(now-tprev)/1000||0);tprev=now;
-  if(now<walkUntil&&!reduce){t+=dt*11;
-   legs.forEach((l,i)=>l.style.transform='rotate('+(Math.sin(t+(i%2?Math.PI:0))*13)+'deg)');
-   body.style.transform='rotate('+(Math.sin(t*2)*1.6)+'deg) translateY('+(Math.sin(t*2)*0.8)+'px)';
-   loop=requestAnimationFrame(frame);
-  }else{legs.forEach(l=>l.style.transform='');body.style.transform='';}
+  raf=0;const dt=Math.min(.05,(now-tprev)/1000||.016);tprev=now;
+  const dx=tx-cx,dy=ty-cy,dist=Math.hypot(dx,dy),k=reduce?1:Math.min(1,dt*3.2);
+  const vx=dx*k/dt,vy=dy*k/dt,speed=Math.hypot(vx,vy);
+  cx+=dx*k;cy+=dy*k;
+  if(dist>14)tAng=Math.atan2(dx,-dy)*180/Math.PI;else tAng=0;
+  let da=((tAng-ang+540)%360)-180;ang+=da*Math.min(1,dt*8);
+  rig.style.transform='rotate('+ang.toFixed(1)+'deg)';
+  const walking=speed>25&&!reduce;
+  if(walking){phase+=dt*Math.min(16,6+speed/60);legs.forEach((l,i)=>l.style.transform='rotate('+(Math.sin(phase+(i%2?Math.PI:0))*14)+'deg)');body.style.transform='translateY('+(Math.sin(phase*2)*0.9)+'px)';}
+  else{legs.forEach(l=>l.style.transform='');body.style.transform='';}
+  el.style.transform='translate('+Math.round(cx)+'px,'+Math.round(cy)+'px)';
+  if(dist>0.6||Math.abs(da)>0.5)raf=requestAnimationFrame(frame);
  }
- function update(){
-  raf=0;const vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh),p=Math.min(1,Math.max(0,scrollY/max));
-  const mob=innerWidth<=700,y=(mob?vh-130:130)+(mob?0:p*(vh-300));
-  el.style.transform='translateY('+Math.round(y)+'px)';
-  const dy=scrollY-last;last=scrollY;
-  if(Math.abs(dy)>0.5){dir=dy>0?1:-1;rig.style.transform='rotate('+(dir>0?170:-8)+'deg)';walkUntil=performance.now()+260;if(!loop){tprev=performance.now();loop=requestAnimationFrame(frame);}}
-  let idx=0;lines.forEach((l,i)=>{const e=document.querySelector(l[0]);if(e&&e.getBoundingClientRect().top<vh*0.55)idx=i;});
-  if(idx!==cur){cur=idx;bub.classList.add('is-swap');setTimeout(()=>{bub.textContent=lines[idx][1];bub.classList.remove('is-swap');},180);}
- }
- const on=()=>{if(!raf)raf=requestAnimationFrame(update)};
- addEventListener('scroll',on,{passive:true});addEventListener('resize',on);rig.style.transform='rotate(-8deg)';update();
- return ()=>{removeEventListener('scroll',on);removeEventListener('resize',on);cancelAnimationFrame(loop);el.remove();st.remove();};
+ const on=()=>{pick();if(!raf){tprev=performance.now();raf=requestAnimationFrame(frame);}};
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);
+ el.style.transform='translate('+cx+'px,'+cy+'px)';setTimeout(on,300);
+ return ()=>{removeEventListener('scroll',on);removeEventListener('resize',on);cancelAnimationFrame(raf);el.remove();st.remove();};
 }
 function atlas(){
  const rows=a=>a.map((r,i)=>`<li><span class="archive-year">${String(i+1).padStart(2,'0')}</span><div>${r[2]?`<a class="index-link" href="${r[2]}">${r[0]}</a>`:r[0]}<span class="archive-context">${r[1]}</span></div></li>`).join('');
  const reading=[['Drag','The table is long. Pull it sideways to see the rest.',''],['Touch','Every print, card and object opens the work it belongs to.',''],['Magnifier','It slides across the glass and shows what lies beneath.',''],['Little car','It can be driven. It will not drive over Boris.',''],['Model in the middle','Open it and turn it around.','']];
  const furniture=[['The table','IKEA MOMENT, a long glass table seen from above. Everything on it is a link.',''],['The chair','Spaghetti 109, standing at the glass edge.',''],['The lamp','Ingo Maurer Spring, switched on.','']];
  const index=[['IKEA','','#/work/ikea'],['Vogue Adria','','#/work/vogue-adria'],['Klisab','','#/work/klisab'],['SKYN','','#/work/skyn'],['Mammii','','#/work/mammii'],['Supplement Works','','#/work/supplement-works'],['Pet Pak','','#/work/pet-pak'],['Flabbergast Culture','','#/work/flabbergast-culture'],['World / World App','','#/work/world-world-app'],['Dubrovnik Summer Festival','','#/work/dubrovnik-summer-festival'],['A Poem Unfair','','#/work/a-poem-unfair'],['Final Offer','','#/work/final-offer'],['Ira Rumora','','#/work/ira-rumora']];
- return `<div class="route-enter"><section class="info-header"><p class="eyebrow">Luka Kedžo</p><h1>Atlas</h1><div class="intro-statement"><p class="eyebrow">Boris</p><div><p>I live on this table. It is a portfolio, seen from above. I will show you around, and I do not move for cars.</p></div></div></section>${infoSection('Reading the table',`<ul class="archive-list">${rows(reading)}</ul>`)}${infoSection('The furniture',`<ul class="archive-list">${rows(furniture)}</ul>`)}${infoSection('The studio',`<div class="atlas-studio" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px"><figure style="margin:0"><img src="assets/atlas/studio-wide.webp" alt="The studio, wide view" loading="lazy" style="width:100%;height:auto;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px">The room, from the front.</figcaption></figure><figure style="margin:0"><img src="assets/atlas/studio-top.webp" alt="The studio from above" loading="lazy" style="width:100%;height:auto;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px">The same room, from above. The table is the small bright rectangle.</figcaption></figure></div>`)}${infoSection('Work, by object',`<ul class="archive-list">${rows(index)}</ul>`)}</div>`;}
+ return `<div class="route-enter"><section class="info-header"><p class="eyebrow">Luka Kedžo</p><h1>Atlas</h1><div class="intro-statement"><p class="eyebrow">Boris</p><div><p>I live on this table. It is a portfolio, seen from above. I will show you around, and I do not move for cars.</p></div></div></section>${infoSection('Reading the table',`<ul class="archive-list">${rows(reading)}</ul>`)}${infoSection('The furniture',`<ul class="archive-list">${rows(furniture)}</ul>`)}${infoSection('The studio',`<div class="atlas-studio" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="grid-column:1/-1"><figure style="margin:0"><img src="assets/atlas/studio-wide.webp" alt="The studio, wide view" loading="lazy" style="width:100%;height:auto;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px">The room, from the front.</figcaption></figure></div><figure style="margin:0"><img src="assets/atlas/studio-top.webp" alt="The studio from above" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:60% 70%;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px">The same room, from above.</figcaption></figure><figure style="margin:0"><img src="assets/atlas/studio-wide.webp" alt="The table in the studio" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:42% 62%;display:block"><figcaption style="font-size:12px;opacity:.6;margin-top:6px">The table, closer.</figcaption></figure></div>`)}${infoSection('Work, by object',`<ul class="archive-list">${rows(index)}</ul>`)}</div>`;}
 function infoSection(title,content){return `<section class="info-section" id="info-${title.toLowerCase().replace(/&/g,'').trim().replace(/\s+/g,'-')}"><h2>${title}</h2><div>${content}</div></section>`;}
 function about(){return `<div class="route-enter"><section class="info-header"><p class="eyebrow">Luka Kedžo</p><h1>About</h1><nav class="info-contents" aria-label="Profile sections"><a href="#/about/experience">Experience</a><a href="#/about/solo-exhibitions">Exhibitions</a><a href="#/about/awards-residencies">Recognition</a><a href="#/about/press-publications">Press</a></nav><div class="intro-statement"><p class="eyebrow">About the practice</p><div><p>I’m Luka Kedžo, an independent art director working across ideas, images and experiences. I’m currently an external art director for IKEA of Sweden, where I help shape and bring creative ideas to life.</p><p class="info-body">I’m drawn to the space between what’s happening now and what could come next: the shifts in culture, behaviour and everyday life that give new ideas their meaning. In my practice, I use creative exploration to make sense of those shifts, find a point of view and turn it into work people can see, feel and connect with.</p><p class="info-body">I work from the first question through to the final image: developing concepts and visual worlds, bringing the right people together, and guiding the work through production. I like staying curious, making room for unexpected perspectives and giving an idea enough care to become real.</p><p class="info-body">My practice is called Future Folklore: a way of looking at how the future grows out of the stories, rituals and choices of everyday life.</p><div class="intro-links">${cv()}${external(linkedIn,'LinkedIn')}${external('https://lukakedzo.com/','Art practice')}</div></div></div></section>
  ${infoSection('Experience',`<div class="experience-list">${profile.experience.map(c=>`<article><p class="experience-date">${c[0]}</p><h3>${c[1]}</h3><p class="experience-role">${c[2]}</p><p>${c[3]}</p></article>`).join('')}</div>`)}
