@@ -388,7 +388,7 @@ main.addEventListener('click',event=>{
  }
 });
 function render() {
- const route=(location.hash||'#/').slice(1),isHome=['/','/contact'].includes(route);
+ const route=(location.hash||'#/').slice(1),isHome=route==='/';
  updateNavigation(route);
  if(stableTrialCases.has(lastRoute)&&route.split('/')[2]===lastRoute&&/^\/work\/(?:klisab|skyn|flabbergast-culture|ira-rumora|vogue-adria|world-world-app|pet-pak|dubrovnik-summer-festival|final-offer|a-poem-unfair)(?:\/[^/]+)?$/.test(route)&&document.body.classList.contains('editorial-trial')){
   jumpToTrialCaseChapter(route);return;
@@ -400,6 +400,7 @@ function render() {
  document.body.classList.toggle('home-scroll',isHome);
  if(isHome) {main.innerHTML=home();lastRoute='home';document.title='Luka Kedžo — Art direction & image-making';}
  else if(route==='/work') {main.innerHTML=workIndex();lastRoute='work-index';document.title='All Works — Luka Kedžo';}
+ else if(route==='/contact') {main.innerHTML=`<div class="route-enter contact-page">${contact()}${referenceIndex()}</div>`;lastRoute='contact';document.title='Contact — Luka Kedžo';}
  else if(route==='/about'||route.startsWith('/about/')) {main.innerHTML=about();lastRoute='about';document.title='About — Luka Kedžo';}
  else {const p=[...projects,...archivedProjects].find(p=>route==='/work/'+p.slug||route.startsWith('/work/'+p.slug+'/'));if(p){main.innerHTML=project(p);lastRoute=p.slug;document.title=p.name+' — Luka Kedžo';}else{main.innerHTML=`<section class="intro"><h1>Page not found.</h1><a class="text-link" href="#/work">Explore selected work</a></section>`;lastRoute='404';}}
  prepareTrialCaseLayout();
