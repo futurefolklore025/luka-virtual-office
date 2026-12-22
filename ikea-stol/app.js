@@ -247,21 +247,35 @@ let disposeBoris=null;
 function mountBoris(){
  const lines=[['.info-header','Hello. I am Boris. I live here.'],['#info-reading-the-table','Drag it. Touch it. Do not touch me.'],['#info-the-furniture','The furniture is better looking than me.'],['[id^="info-work"]','All of this opens real work.']];
  const st=document.createElement('style');
- st.textContent='.boris-guide{position:fixed;left:24px;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:6px;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.boris-guide img{width:74px;height:auto;display:block;transform:rotate(-12deg);filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-guide span{margin-top:4px;max-width:210px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap{opacity:0}@media(max-width:700px){.boris-guide{left:10px}.boris-guide img{width:46px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px}}';
+ st.textContent='.boris-guide{position:fixed;left:24px;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:8px;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.boris-rig{position:relative;width:84px;height:90px;flex:none;transition:transform .5s cubic-bezier(.3,.7,.2,1);filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}.boris-guide span{margin-top:14px;max-width:210px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap{opacity:0}@media(max-width:700px){.boris-guide{left:8px}.boris-rig{width:52px;height:56px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px;margin-top:8px}}@media(prefers-reduced-motion:reduce){.boris-guide{transition:none}}';
  const el=document.createElement('div');el.className='boris-guide';el.setAttribute('aria-hidden','true');
- el.innerHTML='<img src="../photos/boris-s.webp" alt=""><span></span>';
+ const P='assets/boris/';
+ el.innerHTML='<div class="boris-rig">'+['mothLeg0','mothLeg1','mothLeg2','mothLeg3','mothBody'].map(n=>'<img src="'+P+n+'.webp" alt="">').join('')+'</div><span></span>';
  document.head.append(st);document.body.append(el);
- const bub=el.querySelector('span');let cur=-1,raf=0;
+ const rig=el.querySelector('.boris-rig'),imgs=[...rig.querySelectorAll('img')],legs=imgs.slice(0,4),body=imgs[4],bub=el.querySelector('span');
+ const origin=['47.6% 35.2%','38.2% 43.7%','38.8% 48.1%','68.5% 46%'];legs.forEach((l,i)=>l.style.transformOrigin=origin[i]);
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let cur=-1,raf=0,last=scrollY,dir=1,walkUntil=0,t=0,tprev=0,loop=0;
+ function frame(now){
+  loop=0;const dt=Math.min(.05,(now-tprev)/1000||0);tprev=now;
+  if(now<walkUntil&&!reduce){t+=dt*11;
+   legs.forEach((l,i)=>l.style.transform='rotate('+(Math.sin(t+(i%2?Math.PI:0))*13)+'deg)');
+   body.style.transform='rotate('+(Math.sin(t*2)*1.6)+'deg) translateY('+(Math.sin(t*2)*0.8)+'px)';
+   loop=requestAnimationFrame(frame);
+  }else{legs.forEach(l=>l.style.transform='');body.style.transform='';}
+ }
  function update(){
   raf=0;const vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh),p=Math.min(1,Math.max(0,scrollY/max));
   const mob=innerWidth<=700,y=(mob?vh-130:130)+(mob?0:p*(vh-300));
   el.style.transform='translateY('+Math.round(y)+'px)';
-  let idx=0;lines.forEach((l,i)=>{const t=document.querySelector(l[0]);if(t&&t.getBoundingClientRect().top<vh*0.55)idx=i;});
+  const dy=scrollY-last;last=scrollY;
+  if(Math.abs(dy)>0.5){dir=dy>0?1:-1;rig.style.transform='rotate('+(dir>0?170:-8)+'deg)';walkUntil=performance.now()+260;if(!loop){tprev=performance.now();loop=requestAnimationFrame(frame);}}
+  let idx=0;lines.forEach((l,i)=>{const e=document.querySelector(l[0]);if(e&&e.getBoundingClientRect().top<vh*0.55)idx=i;});
   if(idx!==cur){cur=idx;bub.classList.add('is-swap');setTimeout(()=>{bub.textContent=lines[idx][1];bub.classList.remove('is-swap');},180);}
  }
  const on=()=>{if(!raf)raf=requestAnimationFrame(update)};
- addEventListener('scroll',on,{passive:true});addEventListener('resize',on);update();
- return ()=>{removeEventListener('scroll',on);removeEventListener('resize',on);el.remove();st.remove();};
+ addEventListener('scroll',on,{passive:true});addEventListener('resize',on);rig.style.transform='rotate(-8deg)';update();
+ return ()=>{removeEventListener('scroll',on);removeEventListener('resize',on);cancelAnimationFrame(loop);el.remove();st.remove();};
 }
 function atlas(){
  const rows=a=>a.map((r,i)=>`<li><span class="archive-year">${String(i+1).padStart(2,'0')}</span><div>${r[2]?`<a class="index-link" href="${r[2]}">${r[0]}</a>`:r[0]}<span class="archive-context">${r[1]}</span></div></li>`).join('');
