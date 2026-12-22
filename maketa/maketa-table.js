@@ -5,7 +5,7 @@ const MAX=16;
 let framesP=null;
 function frames(){
   if(framesP)return framesP;
-  const all=[];for(let i=0;i<MAX;i++)all.push(new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=new URL('stol/f_'+String(i).padStart(2,'0')+'.webp',BASE).href;}));
+  const all=[];for(let i=0;i<MAX;i++)all.push(new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=new URL('okret/f_'+String(i).padStart(2,'0')+'.webp',BASE).href;}));
   return framesP=Promise.all(all).then(a=>{const out=[];for(const x of a){if(!x)break;out.push(x);}return out;});
 }
 function open(link){
@@ -21,7 +21,7 @@ function open(link){
     if(!fr.length)return;const im=fr[((Math.round(pos)%fr.length)+fr.length)%fr.length];
     const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight);
     const w=im.naturalWidth*s,h=im.naturalHeight*s;
-    if(w>W*1.03||h>H*1.03){const c=Math.min(W/im.naturalWidth,H/im.naturalHeight),cw=im.naturalWidth*c,ch=im.naturalHeight*c;bgc.width=28;bgc.height=Math.max(2,Math.round(28*H/W));bgx.imageSmoothingQuality='high';bgx.drawImage(im,(im.naturalWidth-W/s)/2,(im.naturalHeight-H/s)/2,W/s,H/s,0,0,bgc.width,bgc.height);ctx.imageSmoothingQuality='high';ctx.drawImage(bgc,0,0,W,H);lc.width=Math.round(cw);lc.height=Math.round(ch);lx2.globalCompositeOperation='source-over';lx2.drawImage(im,0,0,lc.width,lc.height);lx2.globalCompositeOperation='destination-in';const portrait=H>W,len=portrait?lc.height:lc.width,g=portrait?lx2.createLinearGradient(0,0,0,len):lx2.createLinearGradient(0,0,len,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.16,'#000');g.addColorStop(.84,'#000');g.addColorStop(1,'rgba(0,0,0,0)');lx2.fillStyle=g;lx2.fillRect(0,0,lc.width,lc.height);ctx.drawImage(lc,(W-cw)/2,(H-ch)/2,cw,ch);}else ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+    if(w>W*1.03||h>H*1.03){const c=Math.min(W/im.naturalWidth,H/im.naturalHeight),cw=im.naturalWidth*c,ch=im.naturalHeight*c;bgc.width=28;bgc.height=Math.max(2,Math.round(28*H/W));bgx.imageSmoothingQuality='high';if(H>W){const k=bgc.width/W,oy=(H-ch)/2*k,bh=ch*k,iw=im.naturalWidth,ih=im.naturalHeight,st=Math.max(2,Math.round(ih*.03));bgx.drawImage(im,0,0,iw,st,0,0,bgc.width,oy+1);bgx.drawImage(im,0,ih-st,iw,st,0,oy+bh-1,bgc.width,bgc.height-oy-bh+1);bgx.drawImage(im,0,oy,bgc.width,bh);}else bgx.drawImage(im,(im.naturalWidth-W/s)/2,(im.naturalHeight-H/s)/2,W/s,H/s,0,0,bgc.width,bgc.height);ctx.imageSmoothingQuality='high';ctx.drawImage(bgc,0,0,W,H);lc.width=Math.round(cw);lc.height=Math.round(ch);lx2.globalCompositeOperation='source-over';lx2.drawImage(im,0,0,lc.width,lc.height);lx2.globalCompositeOperation='destination-in';const portrait=H>W,len=portrait?lc.height:lc.width,g=portrait?lx2.createLinearGradient(0,0,0,len):lx2.createLinearGradient(0,0,len,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.16,'#000');g.addColorStop(.84,'#000');g.addColorStop(1,'rgba(0,0,0,0)');lx2.fillStyle=g;lx2.fillRect(0,0,lc.width,lc.height);ctx.drawImage(lc,(W-cw)/2,(H-ch)/2,cw,ch);}else ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
   };
   const tick=t=>{
     if(!alive)return;const dt=Math.min(.05,(t-last)/1000);last=t;
