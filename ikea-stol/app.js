@@ -247,6 +247,7 @@ let disposeBoris=null;
 function mountBoris(){
  const SAY={'Drag':'You scroll, I walk. Fair deal.','Touch':'Prints, cards, objects. I prefer the objects.','Magnifier':'It makes me look bigger. I allow it.','Little car':'I was told about the car. I keep my distance.','Model in the middle':'The maquette. Turn it. Gently.','The table':'IKEA MOMENT. I have walked all of it.','The chair':'Spaghetti 109. Nobody lets me sit on it.','The lamp':'Ingo Maurer Spring. A moth and a lamp. Obviously.','IKEA':'Start here.','Vogue Adria':'Dressed up for this one.','Klisab':'Cut paper. I approve.','SKYN':'Soft. Very soft.','Mammii':'Small hands, big work.','Supplement Works':'Pictograms, in good order.','Pet Pak':'I know a few pets. None of them like me.','Flabbergast Culture':'Say it three times fast.','World / World App':'The marble is in the middle of the table. Find it.','Dubrovnik Summer Festival':'Summer. Stone. Light.','A Poem Unfair':'Words on a table.','Final Offer':'Studies, one by one.','Ira Rumora':'Loud name, quiet page.'};
  const HEAD='Hello. I am Boris. I live here.',STUD1='The whole room. The table is somewhere in the middle.',STUD2='The Spring lamp. Moths know lamps.',STUD3='Orange cable. I did not do that.';
+ addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
  const st=document.createElement('style');
  st.textContent='.boris-guide{position:fixed;left:0;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:8px;will-change:transform}.boris-guide.is-flip{flex-direction:row-reverse}.boris-rig{position:relative;width:84px;height:90px;flex:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}.boris-guide span{margin-top:14px;max-width:220px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap{opacity:0}@media(max-width:700px){.boris-rig{width:52px;height:56px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px;margin-top:8px}}';
  const el=document.createElement('div');el.className='boris-guide';el.setAttribute('aria-hidden','true');
@@ -256,7 +257,7 @@ function mountBoris(){
  const rig=el.querySelector('.boris-rig'),imgs=[...rig.querySelectorAll('img')],legs=imgs.slice(0,4),body=imgs[4],bub=el.querySelector('span');
  ['47.6% 35.2%','38.2% 43.7%','38.8% 48.1%','68.5% 46%'].forEach((o,i)=>legs[i].style.transformOrigin=o);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=700;
- let x=mob()?8:60,y=140,heading=0,speed=0,cur=null,anchor=null,ox=0,oy=0,nextWander=0,phase=0,tprev=0,raf=0,flip=false;
+ let lastScroll=performance.now(),idle=false,x=mob()?8:60,y=140,heading=0,speed=0,cur=null,anchor=null,ox=0,oy=0,nextWander=0,phase=0,tprev=0,raf=0,flip=false;
  function say(t){if(bub.textContent===t)return;bub.classList.add('is-swap');setTimeout(()=>{bub.textContent=t;bub.classList.remove('is-swap');},170);}
  function pick(){
   const vh=innerHeight,line=vh*0.45;let best=null,bd=1e9;
@@ -280,9 +281,18 @@ function mountBoris(){
  function frame(now){
   raf=requestAnimationFrame(frame);
   const dt=Math.min(.05,(now-tprev)/1000||.016);tprev=now;
-  pick();if(now>nextWander)newWander(now);
-  const [ax,ay]=anchorPoint(),W=innerWidth,H=innerHeight;
-  const tx=Math.max(6,Math.min(W-(mob()?60:100),ax+ox)),ty=Math.max(56,Math.min(H-(mob()?70:110),ay+oy));
+  if(!idle||!cur)pick();if(!idle&&now>nextWander)newWander(now);
+  const W=innerWidth,H=innerHeight,isIdle=now-lastScroll>1200;
+  if(isIdle!==idle){idle=isIdle;nextWander=0;}
+  let tx,ty;
+  if(idle){
+   const m=mob();
+   if(nextWander===0||now>nextWander){ox=m?Math.random()*(W-80):30+Math.random()*Math.max(60,Math.min(560,W*0.4-60));oy=m?H-90-Math.random()*30:70+Math.random()*(H-230);nextWander=now+3500+Math.random()*3500;}
+   tx=ox;ty=oy;
+  }else{
+   const [ax,ay]=anchorPoint();
+   tx=Math.max(6,Math.min(W-(mob()?60:100),ax+ox));ty=Math.max(56,Math.min(H-(mob()?70:110),ay+oy));
+  }
   const dx=tx-x,dy=ty-y,dist=Math.hypot(dx,dy);
   const want=Math.atan2(dx,-dy)*180/Math.PI;
   if(dist>10){let da=((want-heading+540)%360)-180;heading+=da*Math.min(1,dt*(reduce?30:3.2));}
