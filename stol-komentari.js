@@ -75,6 +75,8 @@ function lkMobileStart() {
  const s = sc.offsetWidth / 4000, dx = parseFloat(new URLSearchParams(location.search).get('mx')) || 0;
  p.scrollLeft = Math.max(0, 200 * s - 36 + dx);
 }
+lkMobileStart(); document.addEventListener('DOMContentLoaded', lkMobileStart); requestAnimationFrame(lkMobileStart);
+window.lkMobileStart = lkMobileStart;
 window.addEventListener('load', function () { lkMobileStart(); setTimeout(lkMobileStart, 400); setTimeout(lkMobileStart, 1200); });
 
 // Početni kadar: konstante koje se mogu mijenjati URL-om (?zd= zoom, ?dy= gore/dolje, ?dx= početni pomak desktopa, ?mx= mobilni pomak).
