@@ -137,7 +137,7 @@
 </script>
 <script src="final-offer-transition.js" defer></script>
 <link rel="stylesheet" href="clay-stone-table.css?v=014">
-<style id="lk-ready-css">#lk-balanced-table:not([data-ready]) .lk-pan{visibility:hidden}</style></head><body><script>window.LK_VIEW={zd:1.26,dy:-152,dx:0};</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<style id="lk-ready-css">#lk-balanced-table .lk-moth:not([data-placed]){visibility:hidden}#lk-balanced-table:not([data-ready]) .lk-pan{visibility:hidden}</style></head><body><script>window.LK_VIEW={zd:1.26,dy:-152,dx:0};</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
 <div id="lk-balanced-table" aria-label="Luka Kedžo — predmeti i radovi">
 <header class="lk-signature" lang="en">
  <span class="lk-sign-name">Luka Kedžo</span>
@@ -837,7 +837,7 @@ if(focus&&window.LK_SLUG&&LK_SLUG[key]){
  if(document.getElementById('lk-ikea-layer'))return;
  const L=document.createElement('div');L.id='lk-ikea-layer';
  L.style.cssText='position:fixed;inset:0;z-index:99999;background:#e9eaea;opacity:0;transition:opacity .35s ease';
- const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold&v=20261225b#'+(LK_SLUG[key].charAt(0)==='/'?LK_SLUG[key]:'/work/'+LK_SLUG[key]);fr.title=key;
+ const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold&v=20261225c#'+(LK_SLUG[key].charAt(0)==='/'?LK_SLUG[key]:'/work/'+LK_SLUG[key]);fr.title=key;
  fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#e9eaea';
  const x=document.createElement('button');x.type='button';x.textContent='Close';
  x.style.cssText='position:absolute;right:14px;bottom:22px;z-index:2;font:500 14px system-ui,sans-serif;padding:10px 16px;border:0;border-radius:999px;background:#111;color:#fff;cursor:pointer';
@@ -1140,8 +1140,8 @@ const b=scene.getBoundingClientRect(),oldW=W,oldH=H;
 W=b.width;H=b.height;mw=moth.getBoundingClientRect().width;mh=mw*983/925;
 x=oldW>1?x/oldW*W:70;y=oldH>1?y/oldH*H:145;
 obstacles=tableFootprints(scene);
-if(clearance(x,y)<0){let best=null,d=Infinity;for(let i=1;i<16;i++)for(let j=1;j<16;j++){const px=W*i/16,py=H*j/16,dist=Math.hypot(px-x,py-y);if(clearance(px,py)>0&&dist<d){best={x:px,y:py};d=dist;}}if(best){x=best.x;y=best.y;}}
-goal=null;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
+let out=null;if(clearance(x,y)<0){let best=null,d=Infinity;for(let i=1;i<16;i++)for(let j=1;j<16;j++){const px=W*i/16,py=H*j/16,dist=Math.hypot(px-x,py-y);if(clearance(px,py)>0&&dist<d){best={x:px,y:py};d=dist;}}if(best){if(root.hasAttribute('data-ready')&&Math.abs(W-oldW)<2)out=best;else{x=best.x;y=best.y;}}}
+goal=out;age=0;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 }
 function chooseGoal(){
 if(!(mw>1)||!(W>1)){goal={x:x,y:y};age=0;return;}
@@ -1230,7 +1230,7 @@ speed+=(desired-speed)*(1-Math.exp(-dt*5));
 if(stopped&&speed<.1)speed=0;
 const step=speed*dt;
 let nextX=x+Math.cos(heading)*step,nextY=y+Math.sin(heading)*step;
-if(clearance(nextX,nextY)<-mw*.035){speed*=Math.exp(-dt*12);nextX=x;nextY=y;}
+if(clearance(nextX,nextY)<-mw*.035&&clearance(nextX,nextY)<clearance(x,y)-.001){speed*=Math.exp(-dt*12);nextX=x;nextY=y;}
 const distance=Math.hypot(nextX-x,nextY-y);x=clamp(nextX,margin,W-margin);y=clamp(nextY,margin,H-margin);
 const travelled=distance+Math.abs(turn)*mw*.1;
 phase=(phase+travelled/(mw*.032))%1;
@@ -1246,7 +1246,7 @@ moth.addEventListener('focus',()=>{focus=true;});moth.addEventListener('blur',()
 document.addEventListener('visibilitychange',()=>{last=0;});
 new ResizeObserver(()=>{measure();drawLegs(false);}).observe(scene);
 new MutationObserver(()=>{measure();drawLegs(false);}).observe(scene,{childList:true});
-measure();drawLegs(false);requestAnimationFrame(frame);
+measure();drawLegs(false);moth.setAttribute('data-placed','1');requestAnimationFrame(frame);
 })();
 
 </script>
@@ -1558,4 +1558,4 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
  addEventListener('load',function(){setTimeout(function(){window.__lkIntroOpen=true;document.addEventListener('pointerdown',away,true);c.classList.add('on');},1000);});
 })();
 </script>
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro-options.js?v=2"></script></body></html>
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro-options.js?v=6"></script></body></html>
