@@ -259,12 +259,20 @@ function mountBoris(){
  ['47.6% 35.2%','38.2% 43.7%','38.8% 48.1%','68.5% 46%'].forEach((o,i)=>legs[i].style.transformOrigin=o);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=700;
 
- /* Boris živi na stranici, ne na ekranu: scroll ga ne vuče. Hoda svojim tempom, stane, nešto kaže i krene dalje.
-    Ako ostane izvan kadra, kad se scroll smiri sam ušeta preko najbližeg ruba. */
- const R=(a,b)=>a+Math.random()*(b-a),S=()=>mob()?56:90;
- let lastScroll=performance.now(),x=mob()?R(120,240):R(140,320),y=scrollY+(mob()?innerHeight*.72:innerHeight*.5),heading=R(20,140),speed=0,goal=null,rest=0,pace=60,phase=0,tprev=0,raf=0,cur=null,talkUntil=0,seedT=R(0,9);
+/* Isti hod kao moljac na stolu (index.html): ista brzina, okretanje i noge koje stoje na podlozi.
+    Podloga je stranica, pa ga scroll ne vuče. Ako ostane izvan kadra, ušeta s lijevog ruba. */
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),smooth=t=>t*t*(3-2*t),R=(a,b)=>a+Math.random()*(b-a);
+ const rotate=(px,py,a)=>({x:px*Math.cos(a)-py*Math.sin(a),y:px*Math.sin(a)+py*Math.cos(a)}),FACE=122*Math.PI/180;
+ const hip=[[.476,.352],[.382,.437],[.388,.481],[.685,.46]],toe=[[.511,.179],[.255,.487],[.184,.674],[.778,.408]],offsets=[0,.5,0,.5];
+ const mw=mob()?72:98,mh=mw*983/925;rig.style.width=mw+'px';rig.style.height=mh+'px';
+ const free=()=>mob()?innerWidth:innerWidth*.5;
+ let lastScroll=performance.now(),x=mob()?innerWidth*.62:free()*.45,y=scrollY+innerHeight*(mob()?.74:.6),heading=R(-2.6,-.5),speed=0,phase=0,pause=.8,goal=null,age=0,last=0,raf=0,cur=null,talkUntil=0;
+ let contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
+ const angle=()=>heading+FACE;
+ const l2w=p=>{const v=rotate((p[0]-.5)*mw,(p[1]-.5)*mh,angle());return {x:x+v.x,y:y+v.y};};
+ const w2l=p=>{const v=rotate(p.x-x,p.y-y,-angle());return {x:v.x+mw*.5,y:v.y+mh*.5};};
  bub.classList.add('is-quiet');
- function say(t){if(!t)return;bub.textContent=t;bub.classList.remove('is-quiet');talkUntil=performance.now()+1800+t.length*70;}
+ function say(t){if(!t)return;bub.textContent=t;bub.classList.remove('is-quiet');talkUntil=performance.now()+2200+t.length*70;}
  function topic(){
   const vh=innerHeight,line=vh*.45;let best=null,bd=1e9;
   document.querySelectorAll('.info-header,.archive-list li,.atlas-studio figure').forEach(n=>{const r=n.getBoundingClientRect();if(r.bottom<60||r.top>vh-60)return;const d=Math.abs((r.top+r.bottom)/2-line);if(d<bd){bd=d;best=n;}});
@@ -276,51 +284,58 @@ function mountBoris(){
   return HEAD;
  }
  function chooseGoal(){
-  const W=innerWidth,H=innerHeight,m=mob(),s=S();let gx,gy;
-  for(let i=0;i<8;i++){
-   const n=topic(),near=n&&Math.random()<.45;
-   if(near){const r=n.getBoundingClientRect();gx=m?R(6,W-s-6):n.matches('figure')?R(r.left,r.right-s):R(r.left-330,r.left-s-30);gy=R(r.top-30,r.bottom+20);}
-   else{gx=m?R(6,W-s-6):R(30,W*(Math.random()<.8?.42:.9));gy=R(80,H-s-(m?90:40));}
-   gx=Math.max(4,Math.min(W-s-6,gx));gy=Math.max(66,Math.min(H-s-(m?70:20),gy));
-   if(Math.hypot(gx-x,gy+scrollY-y)>(m?70:130))break;
-  }
-  goal={x:gx,y:gy+scrollY};pace=R(m?34:46,m?62:92);
+  const m=mw*.55,W=free(),H=innerHeight;
+  for(let i=0;i<12;i++){goal={x:R(m,W-m),y:scrollY+R(70+m,H-m-(mob()?70:20))};if(Math.hypot(goal.x-x,goal.y-y)>Math.min(W,H)*.4)break;}
+  age=0;
+ }
+ function drawLegs(walking){
+  const stride=mw*.032;
+  legs.forEach((leg,i)=>{
+   const s=contacts[i],p=(phase+offsets[i])%1,stance=p<.69,natural=l2w(toe[i]),fx=Math.cos(heading)*stride*.34,fy=Math.sin(heading)*stride*.34;
+   if(!s.foot){s.foot={...natural};s.stance=stance;s.from={...natural};s.landing={...natural};}
+   if(walking){
+    if(stance){if(!s.stance)s.foot=s.landing||natural;}
+    else{if(s.stance){s.from={...s.foot};s.landing={x:natural.x+fx,y:natural.y+fy};}
+     const t=smooth((p-.69)/.31);s.foot={x:s.from.x+(s.landing.x-s.from.x)*t,y:s.from.y+(s.landing.y-s.from.y)*t};}
+    s.stance=stance;
+   }
+   const target=w2l(s.foot),h={x:hip[i][0]*mw,y:hip[i][1]*mh},o={x:(toe[i][0]-hip[i][0])*mw,y:(toe[i][1]-hip[i][1])*mh};
+   const turn=clamp(wrap(Math.atan2(target.y-h.y,target.x-h.x)-Math.atan2(o.y,o.x)),-.27,.27),v=rotate(o.x,o.y,turn);
+   const dx=clamp(target.x-h.x-v.x,-mw*.04,mw*.04),dy=clamp(target.y-h.y-v.y,-mw*.04,mw*.04);
+   leg.style.transform=`translate(${dx.toFixed(3)}px,${dy.toFixed(3)}px) rotate(${turn.toFixed(5)}rad)`;
+  });
+  rig.style.transform=`rotate(${angle().toFixed(6)}rad)`;
+ }
+ function place(){
+  const flip=!mob()&&x>free()-mw/2-235;el.classList.toggle('is-flip',flip);
+  el.style.transform=`translate(${(flip?x+mw/2-el.offsetWidth:x-mw/2).toFixed(2)}px,${(y-mh/2).toFixed(2)}px)`;
+ }
+ function update(dt){
+  if(!goal)chooseGoal();age+=dt;
+  const d=Math.hypot(goal.x-x,goal.y-y);
+  if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=.55+Math.random()*1.25;chooseGoal();}
+  if(pause>0)pause-=dt;
+  const delta=wrap(Math.atan2(goal.y-y,goal.x-x)-heading),stopped=pause>0,turn=stopped?0:clamp(delta,-.92*dt,.92*dt);
+  heading+=turn;
+  const desired=stopped?0:mw*.10*Math.pow(Math.max(0,Math.cos(delta)),2)*clamp(d/(mw*.28),.25,1);
+  speed+=(desired-speed)*(1-Math.exp(-dt*5));if(stopped&&speed<.1)speed=0;
+  const step=speed*dt;x+=Math.cos(heading)*step;y+=Math.sin(heading)*step;
+  const travelled=step+Math.abs(turn)*mw*.1;phase=(phase+travelled/(mw*.032))%1;
+  drawLegs(travelled>.00001);
  }
  function frame(now){
   raf=requestAnimationFrame(frame);
-  const dt=Math.min(.05,(now-tprev)/1000||.016);tprev=now;
-  const H=innerHeight,s=S(),calm=now-lastScroll,sy=y-scrollY,off=sy<-s-20||sy>H+20;
+  const dt=Math.min(.035,last?(now-last)/1000:0),H=innerHeight,sy=y-scrollY,calm=now-lastScroll;last=now;
   if(now>talkUntil)bub.classList.add('is-quiet');
-  if(off){
-   bub.classList.add('is-quiet');
-   if(calm>450){const up=sy<0;y=scrollY+(up?-s-14:H+14);heading=up?R(150,210):R(-30,30);rest=0;speed=40;chooseGoal();}
-   else return;
+  if(sy<-mh*.6||sy>H+mh*.6){
+   bub.classList.add('is-quiet');if(calm<400)return;
+   x=-mw*.5;y=scrollY+R(H*.3,H*.7);heading=R(-.4,.4);speed=mw*.10;pause=0;goal=null;contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
   }
-  const n=calm>350&&sy>40&&sy<H-40?topic():null;
-  if(n&&n!==cur){cur=n;if(speed<6)say(words(n));else goal&&(goal.talk=n);}
-  if(reduce){el.style.transform='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';return;}
-  if(!goal&&now>rest)chooseGoal();
-  let vt=0;
-  if(goal){
-   const dx=goal.x-x,dy=goal.y-y,d=Math.hypot(dx,dy);
-   if(d<12){const tk=goal.talk;goal=null;rest=now+(tk?R(2600,4200):Math.random()<.3?R(200,600):R(900,3200));if(tk)say(words(tk));}
-   else{
-    const wob=(Math.sin(now/1300+seedT)*16+Math.sin(now/560+seedT*2)*6)*Math.min(1,d/90);
-    const da=((Math.atan2(dx,-dy)*180/Math.PI+wob-heading+540)%360+360)%360-180;
-    const lim=125*dt;heading+=Math.max(-lim,Math.min(lim,da*dt*3));
-    vt=pace*Math.max(.12,Math.cos(Math.min(90,Math.abs(da))*Math.PI/180))*Math.min(1,.3+d/70)*(.88+.12*Math.sin(now/430));
-   }
-  }
-  speed+=(vt-speed)*Math.min(1,dt*5);if(!goal&&speed<1)speed=0;
-  const h=heading*Math.PI/180;x+=Math.sin(h)*speed*dt;y-=Math.cos(h)*speed*dt;
-  x=Math.max(2,Math.min(innerWidth-s-2,x));y=Math.max(60,Math.min(document.documentElement.scrollHeight-s-10,y));
-  phase+=speed*dt/(mob()?4.2:6);const k=Math.min(1,speed/18);
-  legs.forEach((l,i)=>l.style.transform='rotate('+(Math.sin(phase+(i%2?Math.PI:0))*13*k).toFixed(2)+'deg)');
-  rig.style.transform='rotate('+heading.toFixed(1)+'deg)';
-  el.classList.toggle('is-flip',x>innerWidth-330);
-  el.style.transform='translate('+(el.classList.contains('is-flip')?(x+s-el.offsetWidth):x).toFixed(1)+'px,'+y.toFixed(1)+'px)';
+  if(calm>400&&x>0&&sy>30&&sy<H-30){const n=topic();if(n&&n!==cur){cur=n;say(words(n));}}
+  if(!reduce&&!document.hidden)update(dt);
+  place();
  }
- tprev=performance.now();raf=requestAnimationFrame(frame);
+ drawLegs(false);place();raf=requestAnimationFrame(frame);
  return ()=>{cancelAnimationFrame(raf);el.remove();bub.remove();st.remove();};
 }
 function atlas(){
