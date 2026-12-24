@@ -837,7 +837,7 @@ if(focus&&window.LK_SLUG&&LK_SLUG[key]){
  if(document.getElementById('lk-ikea-layer'))return;
  const L=document.createElement('div');L.id='lk-ikea-layer';
  L.style.cssText='position:fixed;inset:0;z-index:99999;background:#e9eaea;opacity:0;transition:opacity .35s ease';
- const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold&v=20261222f#'+(LK_SLUG[key].charAt(0)==='/'?LK_SLUG[key]:'/work/'+LK_SLUG[key]);fr.title=key;
+ const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold&v=20261225b#'+(LK_SLUG[key].charAt(0)==='/'?LK_SLUG[key]:'/work/'+LK_SLUG[key]);fr.title=key;
  fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#e9eaea';
  const x=document.createElement('button');x.type='button';x.textContent='Close';
  x.style.cssText='position:absolute;right:14px;bottom:22px;z-index:2;font:500 14px system-ui,sans-serif;padding:10px 16px;border:0;border-radius:999px;background:#111;color:#fff;cursor:pointer';
@@ -1547,7 +1547,7 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 (function(){
  var K='lk-intro-seen-v1',q=location.search;try{q+=' '+performance.getEntriesByType('navigation')[0].name;}catch(e){}
  var seen=false;try{seen=localStorage.getItem(K)==='1';}catch(e){}
- if(/[?&]intro=0/.test(q)||(seen&&!/[?&]intro=1/.test(q))||location.hash.length>2)return;
+ if(/[?&]intro=[0abc]/.test(q)||(seen&&!/[?&]intro=1/.test(q))||location.hash.length>2)return;
  var c=document.getElementById('lk-intro');if(!c)return;
  function close(){window.__lkIntroOpen=false;document.removeEventListener('pointerdown',away,true);c.classList.remove('on');try{localStorage.setItem(K,'1');}catch(e){}removeEventListener('keydown',key);}
  function key(e){if(e.key==='Escape')close();}
@@ -1558,4 +1558,4 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
  addEventListener('load',function(){setTimeout(function(){window.__lkIntroOpen=true;document.addEventListener('pointerdown',away,true);c.classList.add('on');},1000);});
 })();
 </script>
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script></body></html>
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro-options.js?v=2"></script></body></html>
