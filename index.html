@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="mammii-table.css">
 <link rel="stylesheet" href="monitor-na-stolu.css?v=render-v017">
 <script src="stol-raspored.js?v=20261217-kugla-zakljucano"></script>
-<script src="table-obstacles.js?v=komentari-1"></script><script src="moth-guard.js?v=1"></script>
+<script src="table-obstacles.js?v=20261226b"></script><script src="moth-guard.js?v=1"></script>
 <script src="stol-komentari.js?v=10"></script><script src="stol-final.js?v=1"></script>
 <script src="monitor-na-stolu.js?v=top-down" defer></script>
 <link rel="stylesheet" href="mammii-blender.css?v=006box-2">
@@ -139,7 +139,7 @@
 <link rel="stylesheet" href="clay-stone-table.css?v=014">
 <style id="lk-corners-css">
  #lk-balanced-table .lk-signature nav>details:nth-child(1),#lk-balanced-table .lk-signature nav>details:nth-child(3){position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));color:#151515}#lk-balanced-table .lk-signature nav>details:nth-child(1){left:clamp(16px,2.1vw,32px)}#lk-balanced-table .lk-signature nav>details:nth-child(3){right:clamp(16px,2.1vw,32px)}#lk-balanced-table .lk-signature nav>details:nth-child(1) summary{justify-content:flex-start}#lk-balanced-table .lk-signature nav>details:nth-child(3) summary,#lk-balanced-table .lk-signature nav>details:nth-child(2) summary{justify-content:flex-end}
- @media(min-width:701px){#lk-balanced-table .lk-signature nav>details:nth-child(odd){bottom:16px;padding:0 14px;border-radius:2px;background:rgba(246,246,244,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}#lk-balanced-table .lk-signature nav>details:nth-child(odd) summary{min-height:38px}#lk-balanced-table .lk-signature nav>details:nth-child(1){margin-left:-14px}#lk-balanced-table .lk-signature nav>details:nth-child(3){margin-right:-14px}}
+ #lk-balanced-table .lk-signature nav>details:nth-child(odd){bottom:calc(12px + env(safe-area-inset-bottom));padding:0 13px;border-radius:12px;background:rgba(240,242,242,.56);-webkit-backdrop-filter:blur(9px) saturate(.48);backdrop-filter:blur(9px) saturate(.48)}#lk-balanced-table .lk-signature nav>details:nth-child(odd) summary{min-height:38px}#lk-balanced-table .lk-signature nav>details:nth-child(1){margin-left:-13px}#lk-balanced-table .lk-signature nav>details:nth-child(3){margin-right:-13px}#lk-balanced-table .lk-signature nav>.lk-mailmenu .lk-nav-panel{border-radius:18px}
  #lk-balanced-table .lk-signature nav>.lk-mailmenu .lk-nav-panel{position:absolute!important;top:auto!important;bottom:calc(100% + 10px)!important;left:auto!important;right:0!important;margin:0!important;width:min(300px,calc(100vw - 32px))!important;box-sizing:border-box}
 </style><style id="lk-ready-css">#lk-balanced-table .lk-moth:not([data-placed]){visibility:hidden}#lk-balanced-table:not([data-ready]) .lk-pan{visibility:hidden}</style></head><body><script>window.LK_VIEW={zd:1.26,dy:-152,dx:0};</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
 <div id="lk-balanced-table" aria-label="Luka Kedžo — predmeti i radovi">
@@ -1129,7 +1129,7 @@ const toe=[[.511,.179],[.255,.487],[.184,.674],[.778,.408]];
 const offsets=[0,.5,0,.5];
 let W=1,H=1,mw=1,mh=1,obstacles=[],hover=false,focus=false;
 let x=0,y=0,heading=-122*Math.PI/180,speed=0,phase=0,pause=.8,goal=null,age=0,last=0;
-let waypoints=[],patrol=1,freeing=false,still=0,leaving=null,cardBox=null;
+let waypoints=[],patrol=1,freeing=false,still=0,leaving=null,cardBox=null,watchT=0;
 window.__lkCardGone=()=>{if(!cardBox)return;obstacles=obstacles.filter(o=>o!==cardBox);cardBox=null;};
 window.__lkMothLeave=c=>{const b=scene.getBoundingClientRect(),k=mw*.42,p=nearestFree(0,{l:c.left-b.left-k,r:c.right-b.left+k,t:c.top-b.top-k,b:c.bottom-b.top+k,view:[-b.left+mw*.6,innerWidth-b.left-mw*.6,-b.top+80,innerHeight-b.top-60]});if(p){patrol=-1;leaving=p;cardBox={left:c.left-b.left,top:c.top-b.top,right:c.right-b.left,bottom:c.bottom-b.top+400};obstacles.push(cardBox);goal=p;waypoints=[];freeing=true;age=0;pause=0;}};
 window.__lkMothPlace=(cx,cy)=>{const b=scene.getBoundingClientRect(),nx=cx-b.left,ny=cy-b.top;if(Math.hypot(nx-x,ny-y)<.5)return;x=nx;y=ny;pause=.5;speed=0;measure();drawLegs(false);};
@@ -1149,11 +1149,28 @@ for(let px=mw*.5;px<W-mw*.5;px+=s)for(let py=mw*.5;py<H-mw*.5;py+=s){const dist=
 if(best)return best;}
 return null;
 }
+// Autić i kugla se miču, pa Boris stalno gleda gdje su sada. Oko autića drži veći razmak.
+function lookAround(){
+const list=tableFootprints(scene,'.lk-moth'),car=scene.querySelector('.lk-print-7');
+if(car&&Number.isFinite(carGap(scene,0,0))){const q=car.getBoundingClientRect(),o=scene.getBoundingClientRect(),k=mw*.6-Math.min(q.width,q.height)*.12;list.push({left:q.left-o.left-k,right:q.right-o.left+k,top:q.top-o.top-k,bottom:q.bottom-o.top+k,car:true});}
+if(cardBox)list.push(cardBox);
+return list;
+}
+function watch(dt){
+if((watchT+=dt)<.2)return;watchT=0;
+const now=lookAround(),moved=now.length!==obstacles.length||now.some((o,i)=>Math.abs(o.left-obstacles[i].left)>2||Math.abs(o.top-obstacles[i].top)>2);
+if(!moved)return;obstacles=now;
+if(leaving)return;
+if(clearance(x,y)<-mw*.05){goal=nearestFree(0);freeing=!!goal;waypoints=[];age=0;return;}
+if(!goal)return;
+const pts=[{x,y},goal,...waypoints];
+for(let i=1;i<pts.length;i++)for(let k=0;k<=12;k++){const t=k/12;if(clearance(pts[i-1].x+(pts[i].x-pts[i-1].x)*t,pts[i-1].y+(pts[i].y-pts[i-1].y)*t)<-mw*.05){goal=null;waypoints=[];return;}}
+}
 function measure(){
 const b=scene.getBoundingClientRect(),oldW=W,oldH=H;
 W=b.width;H=b.height;mw=moth.getBoundingClientRect().width;mh=mw*983/925;
 x=oldW>1?x/oldW*W:70;y=oldH>1?y/oldH*H:145;
-obstacles=tableFootprints(scene);if(cardBox)obstacles.push(cardBox);
+obstacles=lookAround();
 let out=null;if(clearance(x,y)<0){const best=nearestFree(0);if(best){if(root.hasAttribute('data-ready')&&Math.abs(W-oldW)<2)out=best;else{x=best.x;y=best.y;}}}
 if(leaving&&oldW>1){leaving.x*=W/oldW;leaving.y*=H/oldH;}
 goal=leaving||out;freeing=!!goal;age=0;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
@@ -1221,6 +1238,7 @@ rig.style.transform=`rotate(${a.toFixed(6)}rad)`;
 moth.style.left=`${x.toFixed(3)}px`;moth.style.top=`${y.toFixed(3)}px`;
 }
 function update(dt){
+watch(dt);
 if(!goal)chooseGoal();age+=dt;
 const dx=goal.x-x,dy=goal.y-y,d=Math.hypot(dx,dy);
 if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=freeing?0:.55+random()*1.25;freeing=false;leaving=null;chooseGoal();}
@@ -1248,6 +1266,7 @@ const step=speed*dt;
 let nextX=x+Math.cos(heading)*step,nextY=y+Math.sin(heading)*step;
 if(stopped||speed>cruise*.15)still=0;else if((still+=dt)>4){still=0;waypoints=[];goal=nearestFree(mw*.4);freeing=!!goal;age=0;}
 if(!freeing&&clearance(nextX,nextY)<-mw*.035&&clearance(nextX,nextY)<clearance(x,y)-.001){speed*=Math.exp(-dt*12);nextX=x;nextY=y;}
+{const g=carGap(scene,nextX,nextY);if(g<mw*.84&&g<carGap(scene,x,y)){speed*=Math.exp(-dt*12);nextX=x;nextY=y;}}
 const distance=Math.hypot(nextX-x,nextY-y);x=clamp(nextX,margin,W-margin);y=clamp(nextY,margin,H-margin);
 const travelled=distance+Math.abs(turn)*mw*.1;
 phase=(phase+travelled/(mw*.032))%1;
@@ -1532,4 +1551,4 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 </style>
 <script>document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#lk-balanced-table nav details summary');if(!sm||!/^(About|Atlas)$/.test(sm.textContent.trim()))return;e.preventDefault();e.stopPropagation();var d=sm.parentElement;d.removeAttribute('open');if(window.lkShow)window.lkShow(sm.textContent.trim()==='Atlas'?'atlas':'about',true);},true);</script>
 
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=6"></script></body></html>
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=8"></script></body></html>
