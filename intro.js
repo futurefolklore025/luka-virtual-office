@@ -29,12 +29,12 @@
  @media(prefers-reduced-motion:reduce){#lki *{transition:none!important}}`;document.head.appendChild(st);
  var o=document.createElement('div');o.id='lki';o.setAttribute('role','dialog');o.setAttribute('aria-label','How this table works');
  var S=function(p){return '<svg viewBox="0 0 30 30" aria-hidden="true">'+p+'</svg>'};
- var calm=/[?&]intro=2/.test(q);if(calm)o.className='calm';
- o.innerHTML='<div class="card">'+(calm?'<h2>The table</h2><p class="sub">Luka’s portfolio, seen from above.</p>':'<h2>Boris</h2><p class="sub">A moth. He lives here and shows you around.</p>')+'<dl>'
+ o.className='calm';
+ o.innerHTML='<div class="card"><h2>The table</h2><p class="sub">Portfolio, top-down view.</p><dl>'
   +'<div>'+S('<path d="M4 15h22M8 11l-4 4 4 4M22 11l4 4-4 4"/>')+'<dt>Drag</dt><dd>to see the rest of the table</dd></div>'
   +'<div>'+S('<path d="M12 14V7a2 2 0 014 0v7M16 12a2 2 0 014 0v3M20 14a2 2 0 014 0v4c0 5-3 8-8 8h-1c-3 0-5-2-7-5l-2-4a2 2 0 013-2l2 2"/>')+'<dt>Touch</dt><dd>to open a work</dd></div>'
   +'<div>'+S('<circle cx="13" cy="13" r="7.5"/><path d="M18.5 18.5L26 26"/>')+'<dt>Look</dt><dd>under the lens</dd></div>'
-  +(calm?'<div>'+S('<path d="M15 8v15M15 11C11 6 5 7 4 9c0 6 4 9 11 9M15 11c4-5 10-4 11-2 0 6-4 9-11 9M13 5l2 3 2-3"/>')+'<dt>Boris</dt><dd>the moth, he lives here</dd></div>':'')
+  +'<div>'+S('<path d="M15 8v15M15 11C11 6 5 7 4 9c0 6 4 9 11 9M15 11c4-5 10-4 11-2 0 6-4 9-11 9M13 5l2 3 2-3"/>')+'<dt>Boris</dt><dd>the moth, he lives here</dd></div>'
   +'</dl><div class="end"><button type="button">Close</button></div></div>';
  document.body.appendChild(o);
  var card=o.querySelector('.card'),twin=null,shown=false,gone=false,raf=0;
