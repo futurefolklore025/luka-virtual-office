@@ -10,13 +10,13 @@
  #lki{position:fixed;inset:0;z-index:60;pointer-events:none;font:400 13px/1.4 'Instrument Sans',Arial,sans-serif;color:#151515}
  #lki *{box-sizing:border-box}
  #lki .card{position:absolute;left:12px;right:12px;bottom:calc(58px + env(safe-area-inset-bottom));padding:16px 18px 14px;opacity:0;transition:opacity .45s ease;cursor:pointer;
-  background:linear-gradient(rgba(206,208,208,.8),rgba(238,239,239,.86));-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+  border-radius:18px;background:linear-gradient(rgba(236,238,238,.5),rgba(243,244,244,.56));-webkit-backdrop-filter:blur(9px) saturate(.48);backdrop-filter:blur(9px) saturate(.48)}
  #lki.on .card{opacity:1;pointer-events:auto}
  #lki h2{margin:0;font-size:46px;font-weight:500;line-height:1.03;letter-spacing:-.05em}
  #lki .sub{margin:8px 0 16px;font-size:20px;line-height:1.25;letter-spacing:-.03em;max-width:270px}
  #lki dl{margin:0;padding:11px 0;border:solid rgba(21,21,21,.34);border-width:1px 0;display:grid;gap:7px}
  #lki dl div{display:grid;grid-template-columns:28px 56px 1fr;align-items:center}
- #lki dt{color:#5f5f5f}#lki dd{margin:0}
+ #lki dt{color:#4c4c4c}#lki dd{margin:0}
  #lki dl svg{width:18px;height:18px;display:block;margin-left:-1px;fill:none;stroke:#151515;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
  #lki .end{display:flex;justify-content:flex-end;padding-top:14px}
  #lki .end button{border:0;border-radius:999px;background:#111;color:#fff;font:500 14px/1.2 'Instrument Sans',Arial,sans-serif;padding:10px 16px;cursor:pointer}
