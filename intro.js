@@ -1,48 +1,63 @@
-/* Uvodna kartica (prvi posjet). Boris stoji na njoj i odande krene po stolu. ?intro=1 je uvijek prikaže, ?intro=0 nikad. */
+/* Uvodna kartica (prvi posjet), složena kao zaglavlje casea. Boris krene s nje na stol, a dodir bilo gdje je makne.
+   ?intro=1 je uvijek prikaže, ?intro=0 nikad. */
 (function(){
- var K='lk-intro-seen-v2',q=location.search,seen=false;try{q+=' '+performance.getEntriesByType('navigation')[0].name;}catch(e){}
+ var K='lk-intro-seen-v3',q=location.search,seen=false;try{q+=' '+performance.getEntriesByType('navigation')[0].name;}catch(e){}
  try{seen=localStorage.getItem(K)==='1';}catch(e){}
- var force=/[?&]intro=[1abc]/.test(q);
- if(/[?&]intro=0/.test(q)||(seen&&!force)||location.hash.length>2)return;
+ if(/[?&]intro=0/.test(q)||(seen&&!/[?&]intro=[1abc]/.test(q))||location.hash.length>2)return;
  var root=document.getElementById('lk-balanced-table'),moth=root&&root.querySelector('.lk-moth'),html=document.documentElement;if(!moth)return;
  window.__lkIntroOpen=true;html.classList.add('lki-hold');
  var st=document.createElement('style');st.textContent=`
- #lki{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .45s ease;font:400 15px/1.3 'Instrument Sans',Arial,sans-serif;color:#151515;letter-spacing:-.015em}
- #lki.on{opacity:1}#lki *{box-sizing:border-box}
- #lki button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
- #lki.on button{pointer-events:auto}
- #lki .card{left:50%;transform:translateX(-50%);bottom:calc(58px + env(safe-area-inset-bottom));width:min(540px,calc(100vw - 24px))}
- @media(min-width:900px){#lki .card{left:clamp(32px,8.6vw,170px);transform:none}}
- #lki .card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:20px 20px 19px}#lki .card .top p{margin:0;font-size:15px;line-height:1.4;color:#5c5c5c}#lki .card .top b{font-size:24px;line-height:1.1;letter-spacing:-.035em;color:#151515;margin-bottom:7px}#lki .card .top .ok{margin:-8px -8px 0 0;padding:8px}
- #lki .card .row{display:grid;grid-template-columns:repeat(3,1fr);margin:0 20px;border-top:1px solid rgba(21,21,21,.14)}
- #lki .card .row>*{padding:16px 0 20px}
- #lki .card .row svg{width:26px;height:26px;display:block;margin:0 0 12px -3px;stroke:#151515;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
- #lki .card .row .g{font-size:14px}
- @media(prefers-reduced-motion:reduce){#lki,#lki *{transition:none}}
- #lki .card{background:rgba(246,246,244,.92);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1);border-radius:2px;box-shadow:0 18px 50px -18px rgba(20,24,28,.45),0 0 0 1px rgba(21,21,21,.06);position:absolute}
- #lki b{font-weight:400;display:block;font-size:17px;line-height:1.3;letter-spacing:-.02em}#lki .g{color:#5c5c5c;display:block;line-height:1.4;margin-top:3px}
- #lki .card .top{min-height:124px}#lki .card .top p{max-width:min(190px,48%)}
- @media(min-width:701px){#lki .card .top{min-height:136px}#lki .card .top p{max-width:260px}}
- #lki .moth{position:absolute;transition:none;filter:drop-shadow(.6px 1px .6px #0008) drop-shadow(2px 3px 1.6px #0004)}
+ #lki{position:fixed;inset:0;z-index:60;pointer-events:none;font:400 13px/1.4 'Instrument Sans',Arial,sans-serif;color:#151515}
+ #lki *{box-sizing:border-box}
+ #lki .card{position:absolute;left:12px;right:12px;bottom:calc(58px + env(safe-area-inset-bottom));padding:16px 18px 14px;opacity:0;transition:opacity .45s ease;cursor:pointer;
+  background:linear-gradient(rgba(206,208,208,.8),rgba(238,239,239,.86));-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px)}
+ #lki.on .card{opacity:1;pointer-events:auto}
+ #lki h2{margin:0;font-size:46px;font-weight:500;line-height:1.03;letter-spacing:-.05em}
+ #lki .sub{margin:8px 0 16px;font-size:20px;line-height:1.25;letter-spacing:-.03em;max-width:270px}
+ #lki dl{margin:0;padding:11px 0;border:solid rgba(21,21,21,.34);border-width:1px 0;display:grid;gap:7px}
+ #lki dl div{display:grid;grid-template-columns:28px 56px 1fr;align-items:center}
+ #lki dt{color:#5f5f5f}#lki dd{margin:0}
+ #lki dl svg{width:18px;height:18px;display:block;margin-left:-1px;fill:none;stroke:#151515;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ #lki .end{display:flex;justify-content:flex-end;padding-top:14px}
+ #lki .end button{border:0;border-radius:999px;background:#111;color:#fff;font:500 14px/1.2 'Instrument Sans',Arial,sans-serif;padding:10px 16px;cursor:pointer}
+ @media(min-width:701px){#lki .card{left:clamp(32px,8.6vw,170px);right:auto;width:min(620px,calc(100vw - 64px));padding:18px 22px 16px}
+  #lki h2{font-size:64px}#lki .sub{max-width:none;margin:8px 0 20px}#lki dl{grid-template-columns:repeat(3,auto);justify-content:space-between}#lki dl div{grid-template-columns:26px auto auto;column-gap:0}#lki dt{margin-right:8px}}
+ #lki .moth{position:absolute;filter:drop-shadow(.6px 1px .6px #0008) drop-shadow(2px 3px 1.6px #0004);opacity:0;transition:opacity .45s ease}#lki.on .moth{opacity:1}
  #lki .moth *{position:absolute;inset:0;width:100%;height:100%}#lki .moth img{object-fit:contain}#lki .moth .lk-body{z-index:2}
- .lki-hold #lk-balanced-table .lk-moth{visibility:hidden}`;document.head.appendChild(st);
+ .lki-hold #lk-balanced-table .lk-moth{visibility:hidden}
+ @media(prefers-reduced-motion:reduce){#lki *{transition:none!important}}`;document.head.appendChild(st);
  var o=document.createElement('div');o.id='lki';o.setAttribute('role','dialog');o.setAttribute('aria-label','How this table works');
- o.innerHTML='<div class="card"><div class="top"><p><b>Boris, a moth</b><span>He lives here and shows you around.</span></p><button class="ok" type="button">Close</button></div><div class="row"><div><svg viewBox="0 0 30 30"><path d="M4 15h22M8 11l-4 4 4 4M22 11l4 4-4 4"/></svg><b>Drag</b><span class="g">to see the rest</span></div><div><svg viewBox="0 0 30 30"><path d="M12 14V7a2 2 0 014 0v7M16 12a2 2 0 014 0v3M20 14a2 2 0 014 0v4c0 5-3 8-8 8h-1c-3 0-5-2-7-5l-2-4a2 2 0 013-2l2 2"/></svg><b>Touch</b><span class="g">to open a work</span></div><div><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="7.5"/><path d="M18.5 18.5L26 26"/></svg><b>Look</b><span class="g">under the lens</span></div></div>';
+ var S=function(p){return '<svg viewBox="0 0 30 30" aria-hidden="true">'+p+'</svg>'};
+ o.innerHTML='<div class="card"><h2>Boris</h2><p class="sub">A moth. He lives here and shows you around.</p><dl>'
+  +'<div>'+S('<path d="M4 15h22M8 11l-4 4 4 4M22 11l4 4-4 4"/>')+'<dt>Drag</dt><dd>to see the rest of the table</dd></div>'
+  +'<div>'+S('<path d="M12 14V7a2 2 0 014 0v7M16 12a2 2 0 014 0v3M20 14a2 2 0 014 0v4c0 5-3 8-8 8h-1c-3 0-5-2-7-5l-2-4a2 2 0 013-2l2 2"/>')+'<dt>Touch</dt><dd>to open a work</dd></div>'
+  +'<div>'+S('<circle cx="13" cy="13" r="7.5"/><path d="M18.5 18.5L26 26"/>')+'<dt>Look</dt><dd>under the lens</dd></div>'
+  +'</dl><div class="end"><button type="button">Close</button></div></div>';
  document.body.appendChild(o);
- var card=o.querySelector('.card'),twin=null,open=true,raf=0;
- // Boris je na kartici i na stolu na istoj točki ekrana, pa se pri zatvaranju ništa ne pomakne.
- function spot(){var r=card.getBoundingClientRect(),s=card.querySelector('.ok').getBoundingClientRect(),w=moth.offsetWidth;return {x:s.left-w*.62-(innerWidth>700?26:0),y:r.top+card.querySelector('.top').offsetHeight*.52};}
- function sync(){var p=spot();if(window.__lkMothPlace)window.__lkMothPlace(p.x,p.y);
-  if(!twin){twin=document.createElement('div');twin.className='moth';twin.appendChild(moth.querySelector('.lk-rig').cloneNode(true));o.appendChild(twin);}
-  var a=moth.querySelector('.lk-rig'),c=twin.firstChild,w=moth.offsetWidth,h=moth.offsetHeight;c.style.cssText=a.style.cssText;
-  a.querySelectorAll('img').forEach(function(m,i){var n=c.children[i];if(n.getAttribute('src')!==m.getAttribute('src'))n.src=m.src;n.style.cssText=m.style.cssText;n.style.transformOrigin=getComputedStyle(m).transformOrigin;});
-  twin.style.cssText='width:'+w+'px;height:'+h+'px;left:'+(p.x-w/2)+'px;top:'+(p.y-h/2)+'px';}
- function loop(){if(!open)return;sync();raf=requestAnimationFrame(loop);}
- function close(){if(!open)return;sync();open=false;cancelAnimationFrame(raf);html.classList.remove('lki-hold');if(twin)twin.remove();window.__lkIntroOpen=false;o.classList.remove('on');
+ var card=o.querySelector('.card'),twin=null,shown=false,gone=false,raf=0;
+ function spot(){var r=card.getBoundingClientRect(),h=o.querySelector('h2').getBoundingClientRect(),w=moth.offsetWidth;
+  return innerWidth>700?{x:r.right-w*1.15,y:h.top+h.height*.72}:{x:r.right-w*.95,y:h.top+h.height*.62};}
+ // Dok je iznad kartice, vidi se njegov dvojnik na istoj točki ekrana. Čim siđe s nje, ostaje samo Boris na stolu.
+ function mirror(){
+  var a=moth.querySelector('.lk-rig'),w=moth.offsetWidth,h=moth.offsetHeight,m=moth.getBoundingClientRect();
+  if(!twin){twin=document.createElement('div');twin.className='moth';twin.appendChild(a.cloneNode(true));o.appendChild(twin);twin.offsetWidth;}
+  var c=twin.firstChild;c.style.cssText=a.style.cssText;
+  a.querySelectorAll('img').forEach(function(s,i){var n=c.children[i];if(n.getAttribute('src')!==s.getAttribute('src'))n.src=s.src;n.style.cssText=s.style.cssText;n.style.transformOrigin=getComputedStyle(s).transformOrigin;});
+  twin.style.width=w+'px';twin.style.height=h+'px';twin.style.left=(m.left+m.width/2-w/2)+'px';twin.style.top=(m.top+m.height/2-h/2)+'px';
+  var r=card.getBoundingClientRect(),k=Math.max(w,h)*.62,cx=m.left+m.width/2,cy=m.top+m.height/2,on=!gone&&cx>r.left-k&&cx<r.right+k&&cy>r.top-k&&cy<r.bottom+k;
+  twin.style.display=on?'':'none';html.classList.toggle('lki-hold',on);
+ }
+ function loop(){if(gone)return;mirror();raf=requestAnimationFrame(loop);}
+ function close(){if(!shown||gone)return;gone=true;cancelAnimationFrame(raf);if(window.__lkCardGone)window.__lkCardGone();html.classList.remove('lki-hold');if(twin)twin.remove();o.classList.remove('on');
   try{localStorage.setItem(K,'1');}catch(e){}document.removeEventListener('pointerdown',away,true);removeEventListener('keydown',key);setTimeout(function(){o.remove();},500);}
  function key(e){if(e.key==='Escape')close();}
- function away(e){if(!o.contains(e.target)&&e.target.closest('#lk-balanced-table'))close();}
- o.querySelector('.ok').onclick=close;
- function start(){setTimeout(function(){document.addEventListener('pointerdown',away,true);addEventListener('keydown',key);loop();o.classList.add('on');},600);}
+ function away(e){if(!o.contains(e.target))close();}
+ card.addEventListener('click',close);
+ function start(){setTimeout(function(){
+  var p=spot();if(window.__lkMothPlace)window.__lkMothPlace(p.x,p.y);
+  mirror();o.classList.add('on');shown=true;document.addEventListener('pointerdown',away,true);addEventListener('keydown',key);loop();
+  // Kratko stoji uz svoje ime, a onda krene preko ruba kartice na stol.
+  setTimeout(function(){window.__lkIntroOpen=false;if(!gone&&window.__lkMothLeave)window.__lkMothLeave(card.getBoundingClientRect());},900);
+ },600);}
  if(document.readyState==='complete')start();else addEventListener('load',start);
 })();

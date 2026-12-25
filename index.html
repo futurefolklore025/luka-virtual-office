@@ -1129,7 +1129,9 @@ const toe=[[.511,.179],[.255,.487],[.184,.674],[.778,.408]];
 const offsets=[0,.5,0,.5];
 let W=1,H=1,mw=1,mh=1,obstacles=[],hover=false,focus=false;
 let x=0,y=0,heading=-122*Math.PI/180,speed=0,phase=0,pause=.8,goal=null,age=0,last=0;
-let waypoints=[],patrol=1,freeing=false,still=0;
+let waypoints=[],patrol=1,freeing=false,still=0,leaving=null,cardBox=null;
+window.__lkCardGone=()=>{if(!cardBox)return;obstacles=obstacles.filter(o=>o!==cardBox);cardBox=null;};
+window.__lkMothLeave=c=>{const b=scene.getBoundingClientRect(),k=mw*.42,p=nearestFree(0,{l:c.left-b.left-k,r:c.right-b.left+k,t:c.top-b.top-k,b:c.bottom-b.top+k,view:[-b.left+mw*.6,innerWidth-b.left-mw*.6,-b.top+80,innerHeight-b.top-60]});if(p){patrol=-1;leaving=p;cardBox={left:c.left-b.left,top:c.top-b.top,right:c.right-b.left,bottom:c.bottom-b.top+400};obstacles.push(cardBox);goal=p;waypoints=[];freeing=true;age=0;pause=0;}};
 window.__lkMothPlace=(cx,cy)=>{const b=scene.getBoundingClientRect(),nx=cx-b.left,ny=cy-b.top;if(Math.hypot(nx-x,ny-y)<.5)return;x=nx;y=ny;pause=.5;speed=0;measure();drawLegs(false);};
 let contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 function angle(){return heading+122*Math.PI/180;}
@@ -1141,9 +1143,9 @@ for(const o of obstacles)d=Math.min(d,footprintDistance(o,px,py)-mw*.25);
 return d;
 }
 // Najbliže mjesto s dovoljno zraka da odande može planirati put.
-function nearestFree(minDist){
+function nearestFree(minDist,skip){
 for(const room of [.14,.06,0]){let best=null,d=Infinity;const s=mw*.3;
-for(let px=mw*.5;px<W-mw*.5;px+=s)for(let py=mw*.5;py<H-mw*.5;py+=s){const dist=Math.hypot(px-x,py-y);if(dist>=minDist&&dist<d&&clearance(px,py)>mw*room){best={x:px,y:py};d=dist;}}
+for(let px=mw*.5;px<W-mw*.5;px+=s)for(let py=mw*.5;py<H-mw*.5;py+=s){const dist=Math.hypot(px-x,py-y);if(dist>=minDist&&dist<d&&!(skip&&px>skip.l&&px<skip.r&&py>skip.t&&py<skip.b)&&(!skip||(px>skip.view[0]&&px<skip.view[1]&&py>skip.view[2]&&py<skip.view[3]))&&clearance(px,py)>mw*room){best={x:px,y:py};d=dist;}}
 if(best)return best;}
 return null;
 }
@@ -1151,9 +1153,10 @@ function measure(){
 const b=scene.getBoundingClientRect(),oldW=W,oldH=H;
 W=b.width;H=b.height;mw=moth.getBoundingClientRect().width;mh=mw*983/925;
 x=oldW>1?x/oldW*W:70;y=oldH>1?y/oldH*H:145;
-obstacles=tableFootprints(scene);
+obstacles=tableFootprints(scene);if(cardBox)obstacles.push(cardBox);
 let out=null;if(clearance(x,y)<0){const best=nearestFree(0);if(best){if(root.hasAttribute('data-ready')&&Math.abs(W-oldW)<2)out=best;else{x=best.x;y=best.y;}}}
-goal=out;freeing=!!out;age=0;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
+if(leaving&&oldW>1){leaving.x*=W/oldW;leaving.y*=H/oldH;}
+goal=leaving||out;freeing=!!goal;age=0;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 }
 function chooseGoal(){
 if(!(mw>1)||!(W>1)){goal={x:x,y:y};age=0;return;}
@@ -1220,7 +1223,7 @@ moth.style.left=`${x.toFixed(3)}px`;moth.style.top=`${y.toFixed(3)}px`;
 function update(dt){
 if(!goal)chooseGoal();age+=dt;
 const dx=goal.x-x,dy=goal.y-y,d=Math.hypot(dx,dy);
-if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=freeing?0:.55+random()*1.25;freeing=false;chooseGoal();}
+if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=freeing?0:.55+random()*1.25;freeing=false;leaving=null;chooseGoal();}
 if(pause>0)pause-=dt;
 let vx=(goal.x-x),vy=(goal.y-y),length=Math.hypot(vx,vy)||1;vx/=length;vy/=length;
 const safe=mw*.28,range=safe+mw*.15;
@@ -1529,4 +1532,4 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 </style>
 <script>document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#lk-balanced-table nav details summary');if(!sm||!/^(About|Atlas)$/.test(sm.textContent.trim()))return;e.preventDefault();e.stopPropagation();var d=sm.parentElement;d.removeAttribute('open');if(window.lkShow)window.lkShow(sm.textContent.trim()==='Atlas'?'atlas':'about',true);},true);</script>
 
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=1"></script></body></html>
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=5"></script></body></html>
