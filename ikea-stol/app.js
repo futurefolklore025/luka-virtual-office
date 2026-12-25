@@ -249,13 +249,13 @@ function mountBoris(){
  const HEAD='Take your time. I am just walking.',STUD1='The whole room. The table is somewhere in the middle.',STUD2='The Spring lamp. Moths know lamps.',STUD3='Orange cable. I did not do that.';
  addEventListener('scroll',()=>{lastScroll=performance.now();},{passive:true});
  const st=document.createElement('style');
- st.textContent='.boris-guide{position:absolute;left:0;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:8px;will-change:transform}.boris-guide.is-flip{flex-direction:row-reverse}.boris-rig{position:relative;width:84px;height:90px;flex:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}.boris-guide span{margin-top:14px;max-width:220px;padding:8px 13px;border-radius:16px;background:#fff;color:#111;font:500 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);transition:opacity .25s}.boris-guide span.is-swap,.boris-guide span.is-quiet,.boris-cap.is-quiet{opacity:0}.boris-cap{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:21;max-width:calc(100vw - 140px);padding:10px 14px;border-radius:4px;background:#fff;color:#151515;font:400 14px/1.3 "Instrument Sans",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.14);pointer-events:none;transition:opacity .25s}.boris-cap.is-swap,.boris-cap:empty{opacity:0}@media(max-width:700px){.boris-rig{width:52px;height:56px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px;margin-top:8px}}';
+ st.textContent='.boris-guide{position:absolute;left:0;top:0;z-index:20;pointer-events:none;display:flex;align-items:flex-start;gap:8px;will-change:transform}.boris-guide.is-flip{flex-direction:row-reverse}.boris-rig{position:relative;width:84px;height:90px;flex:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.18))}.boris-rig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform}.boris-guide span{margin-top:14px;max-width:220px;padding:8px 13px;border-radius:2px;background:rgba(246,246,244,.96);color:#151515;font:400 14px/1.35 "Instrument Sans",Arial,sans-serif;box-shadow:0 14px 34px -14px rgba(20,24,28,.45),0 0 0 1px rgba(21,21,21,.06);transition:opacity .25s}.boris-guide span.is-swap,.boris-guide span.is-quiet,.boris-cap.is-quiet{opacity:0}.boris-cap{position:absolute;left:0;top:0;z-index:21;max-width:210px;padding:9px 12px;border-radius:2px;background:rgba(246,246,244,.96);color:#151515;font:400 14px/1.35 "Instrument Sans",Arial,sans-serif;box-shadow:0 14px 34px -14px rgba(20,24,28,.45),0 0 0 1px rgba(21,21,21,.06);pointer-events:none;transition:opacity .25s}.boris-cap.is-swap,.boris-cap:empty{opacity:0}@media(max-width:700px){.boris-rig{width:52px;height:56px}.boris-guide span{max-width:150px;font-size:12px;padding:6px 10px;margin-top:8px}}';
  const el=document.createElement('div');el.className='boris-guide';el.setAttribute('aria-hidden','true');
  const P='assets/boris/';
  el.innerHTML='<div class="boris-rig">'+['mothLeg0','mothLeg1','mothLeg2','mothLeg3','mothBody'].map(n=>'<img src="'+P+n+'.webp" alt="">').join('')+'</div><span></span>';
  document.head.append(st);document.body.append(el);
  const rig=el.querySelector('.boris-rig'),imgs=[...rig.querySelectorAll('img')],legs=imgs.slice(0,4),body=imgs[4],bub=el.querySelector('span');
- if(innerWidth<=700){bub.className='boris-cap';document.body.append(bub);}
+ if(innerWidth<=700){bub.className='boris-cap is-quiet';document.body.append(bub);}
  ['47.6% 35.2%','38.2% 43.7%','38.8% 48.1%','68.5% 46%'].forEach((o,i)=>legs[i].style.transformOrigin=o);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=()=>innerWidth<=700;
 
@@ -326,14 +326,17 @@ function mountBoris(){
  function frame(now){
   raf=requestAnimationFrame(frame);
   const dt=Math.min(.035,last?(now-last)/1000:0),H=innerHeight,sy=y-scrollY,calm=now-lastScroll;last=now;
-  if(now>talkUntil)bub.classList.add('is-quiet');
+  /* Govori samo dok se cijeli vidi. */
+  const seen=x>mw*.4&&x<innerWidth-mw*.4&&sy>64+mh*.4&&sy<H-mh*.45;
+  if(now>talkUntil||!seen)bub.classList.add('is-quiet');
   if(sy<-mh*.6||sy>H+mh*.6){
    bub.classList.add('is-quiet');if(calm<400)return;
    x=-mw*.5;y=scrollY+R(H*.3,H*.7);heading=R(-.4,.4);speed=mw*.10;pause=0;goal=null;contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
   }
-  if(calm>400&&x>0&&sy>30&&sy<H-30){const n=topic();if(n&&n!==cur){cur=n;say(words(n));}}
+  if(calm>400&&seen){const n=topic();if(n&&n!==cur){cur=n;say(words(n));}}
   if(!reduce&&!document.hidden)update(dt);
   place();
+  if(bub.className.includes('boris-cap')){const w=bub.offsetWidth,h=bub.offsetHeight,up=sy-mh*.5-h-6>66;bub.style.transform=`translate(${clamp(x-w/2,12,innerWidth-w-12).toFixed(1)}px,${(up?y-mh*.5-h-6:y+mh*.5+6).toFixed(1)}px)`;}
  }
  drawLegs(false);place();raf=requestAnimationFrame(frame);
  return ()=>{cancelAnimationFrame(raf);el.remove();bub.remove();st.remove();};

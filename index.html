@@ -137,7 +137,11 @@
 </script>
 <script src="final-offer-transition.js" defer></script>
 <link rel="stylesheet" href="clay-stone-table.css?v=014">
-<style id="lk-ready-css">#lk-balanced-table .lk-moth:not([data-placed]){visibility:hidden}#lk-balanced-table:not([data-ready]) .lk-pan{visibility:hidden}</style></head><body><script>window.LK_VIEW={zd:1.26,dy:-152,dx:0};</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
+<style id="lk-corners-css">
+ #lk-balanced-table .lk-signature nav>details:nth-child(1),#lk-balanced-table .lk-signature nav>details:nth-child(3){position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));color:#151515}#lk-balanced-table .lk-signature nav>details:nth-child(1){left:clamp(16px,2.1vw,32px)}#lk-balanced-table .lk-signature nav>details:nth-child(3){right:clamp(16px,2.1vw,32px)}#lk-balanced-table .lk-signature nav>details:nth-child(1) summary{justify-content:flex-start}#lk-balanced-table .lk-signature nav>details:nth-child(3) summary,#lk-balanced-table .lk-signature nav>details:nth-child(2) summary{justify-content:flex-end}
+ @media(min-width:701px){#lk-balanced-table .lk-signature nav>details:nth-child(odd){bottom:16px;padding:0 14px;border-radius:2px;background:rgba(246,246,244,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}#lk-balanced-table .lk-signature nav>details:nth-child(odd) summary{min-height:38px}#lk-balanced-table .lk-signature nav>details:nth-child(1){margin-left:-14px}#lk-balanced-table .lk-signature nav>details:nth-child(3){margin-right:-14px}}
+ #lk-balanced-table .lk-signature nav>.lk-mailmenu .lk-nav-panel{position:absolute!important;top:auto!important;bottom:calc(100% + 10px)!important;left:auto!important;right:0!important;margin:0!important;width:min(300px,calc(100vw - 32px))!important;box-sizing:border-box}
+</style><style id="lk-ready-css">#lk-balanced-table .lk-moth:not([data-placed]){visibility:hidden}#lk-balanced-table:not([data-ready]) .lk-pan{visibility:hidden}</style></head><body><script>window.LK_VIEW={zd:1.26,dy:-152,dx:0};</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
 <div id="lk-balanced-table" aria-label="Luka Kedžo — predmeti i radovi">
 <header class="lk-signature" lang="en">
  <span class="lk-sign-name">Luka Kedžo</span>
@@ -837,7 +841,7 @@ if(focus&&window.LK_SLUG&&LK_SLUG[key]){
  if(document.getElementById('lk-ikea-layer'))return;
  const L=document.createElement('div');L.id='lk-ikea-layer';
  L.style.cssText='position:fixed;inset:0;z-index:99999;background:#e9eaea;opacity:0;transition:opacity .35s ease';
- const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold&v=20261225d#'+(LK_SLUG[key].charAt(0)==='/'?LK_SLUG[key]:'/work/'+LK_SLUG[key]);fr.title=key;
+ const fr=document.createElement('iframe');fr.src='ikea-stol/index.html?mockup=fold&v=20261225e#'+(LK_SLUG[key].charAt(0)==='/'?LK_SLUG[key]:'/work/'+LK_SLUG[key]);fr.title=key;
  fr.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#e9eaea';
  const x=document.createElement('button');x.type='button';x.textContent='Close';
  x.style.cssText='position:absolute;right:14px;bottom:22px;z-index:2;font:500 14px system-ui,sans-serif;padding:10px 16px;border:0;border-radius:999px;background:#111;color:#fff;cursor:pointer';
@@ -1125,7 +1129,8 @@ const toe=[[.511,.179],[.255,.487],[.184,.674],[.778,.408]];
 const offsets=[0,.5,0,.5];
 let W=1,H=1,mw=1,mh=1,obstacles=[],hover=false,focus=false;
 let x=0,y=0,heading=-122*Math.PI/180,speed=0,phase=0,pause=.8,goal=null,age=0,last=0;
-let waypoints=[],patrol=1;
+let waypoints=[],patrol=1,freeing=false,still=0;
+window.__lkMothPlace=(cx,cy)=>{const b=scene.getBoundingClientRect(),nx=cx-b.left,ny=cy-b.top;if(Math.hypot(nx-x,ny-y)<.5)return;x=nx;y=ny;pause=.5;speed=0;measure();drawLegs(false);};
 let contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 function angle(){return heading+122*Math.PI/180;}
 function localToWorld(p){const v=rotate((p[0]-.5)*mw,(p[1]-.5)*mh,angle());return {x:x+v.x,y:y+v.y};}
@@ -1135,13 +1140,20 @@ let d=Math.min(px,W-px,py,H-py)-mw*.34;
 for(const o of obstacles)d=Math.min(d,footprintDistance(o,px,py)-mw*.25);
 return d;
 }
+// Najbliže mjesto s dovoljno zraka da odande može planirati put.
+function nearestFree(minDist){
+for(const room of [.14,.06,0]){let best=null,d=Infinity;const s=mw*.3;
+for(let px=mw*.5;px<W-mw*.5;px+=s)for(let py=mw*.5;py<H-mw*.5;py+=s){const dist=Math.hypot(px-x,py-y);if(dist>=minDist&&dist<d&&clearance(px,py)>mw*room){best={x:px,y:py};d=dist;}}
+if(best)return best;}
+return null;
+}
 function measure(){
 const b=scene.getBoundingClientRect(),oldW=W,oldH=H;
 W=b.width;H=b.height;mw=moth.getBoundingClientRect().width;mh=mw*983/925;
 x=oldW>1?x/oldW*W:70;y=oldH>1?y/oldH*H:145;
 obstacles=tableFootprints(scene);
-let out=null;if(clearance(x,y)<0){let best=null,d=Infinity;for(let i=1;i<16;i++)for(let j=1;j<16;j++){const px=W*i/16,py=H*j/16,dist=Math.hypot(px-x,py-y);if(clearance(px,py)>0&&dist<d){best={x:px,y:py};d=dist;}}if(best){if(root.hasAttribute('data-ready')&&Math.abs(W-oldW)<2)out=best;else{x=best.x;y=best.y;}}}
-goal=out;age=0;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
+let out=null;if(clearance(x,y)<0){const best=nearestFree(0);if(best){if(root.hasAttribute('data-ready')&&Math.abs(W-oldW)<2)out=best;else{x=best.x;y=best.y;}}}
+goal=out;freeing=!!out;age=0;waypoints=[];contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 }
 function chooseGoal(){
 if(!(mw>1)||!(W>1)){goal={x:x,y:y};age=0;return;}
@@ -1173,7 +1185,7 @@ if(route?.length){waypoints=route;patrol*=-1;goal=waypoints.shift();}
 else{
 let fallback=null;
 for(let i=0;i<90;i++){const p={x:margin+random()*(W-2*margin),y:margin+random()*(H-2*margin)};if(clearance(p.x,p.y)>mw*.06&&visible({x,y},p)){fallback=p;break;}}
-goal=fallback||{x,y};
+goal=fallback||nearestFree(mw*.4)||{x,y};freeing=!fallback;
 }
 age=0;
 }
@@ -1208,11 +1220,12 @@ moth.style.left=`${x.toFixed(3)}px`;moth.style.top=`${y.toFixed(3)}px`;
 function update(dt){
 if(!goal)chooseGoal();age+=dt;
 const dx=goal.x-x,dy=goal.y-y,d=Math.hypot(dx,dy);
-if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=.55+random()*1.25;chooseGoal();}
+if(d<mw*.09||age>Math.max(45,d/(mw*.10)*3)){pause=freeing?0:.55+random()*1.25;freeing=false;chooseGoal();}
 if(pause>0)pause-=dt;
 let vx=(goal.x-x),vy=(goal.y-y),length=Math.hypot(vx,vy)||1;vx/=length;vy/=length;
 const safe=mw*.28,range=safe+mw*.15;
 for(const o of obstacles){
+if(freeing)break;
 const nx=o.r?o.cx:clamp(x,o.left,o.right),ny=o.r?o.cy:clamp(y,o.top,o.bottom);
 const ox=x-nx,oy=y-ny,len=Math.hypot(ox,oy),gap=footprintDistance(o,x,y);
 if(gap<range&&len>.01){const f=Math.pow(1-Math.max(gap,0)/range,2)*7;vx+=ox/len*f;vy+=oy/len*f;}
@@ -1230,7 +1243,8 @@ speed+=(desired-speed)*(1-Math.exp(-dt*5));
 if(stopped&&speed<.1)speed=0;
 const step=speed*dt;
 let nextX=x+Math.cos(heading)*step,nextY=y+Math.sin(heading)*step;
-if(clearance(nextX,nextY)<-mw*.035&&clearance(nextX,nextY)<clearance(x,y)-.001){speed*=Math.exp(-dt*12);nextX=x;nextY=y;}
+if(stopped||speed>cruise*.15)still=0;else if((still+=dt)>4){still=0;waypoints=[];goal=nearestFree(mw*.4);freeing=!!goal;age=0;}
+if(!freeing&&clearance(nextX,nextY)<-mw*.035&&clearance(nextX,nextY)<clearance(x,y)-.001){speed*=Math.exp(-dt*12);nextX=x;nextY=y;}
 const distance=Math.hypot(nextX-x,nextY-y);x=clamp(nextX,margin,W-margin);y=clamp(nextY,margin,H-margin);
 const travelled=distance+Math.abs(turn)*mw*.1;
 phase=(phase+travelled/(mw*.032))%1;
@@ -1241,7 +1255,7 @@ const dt=Math.min(.035,last?(t-last)/1000:0);last=t;
 if(!reduced.matches&&!home.hidden&&!document.hidden)update(dt);
 requestAnimationFrame(frame);
 }
-moth.addEventListener('pointerenter',()=>{hover=true;});moth.addEventListener('pointerleave',()=>{hover=false;});
+let hoverTimer=0;moth.addEventListener('pointermove',e=>{if(!e.movementX&&!e.movementY)return;hover=true;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{hover=false;},1600);});moth.addEventListener('pointerleave',()=>{clearTimeout(hoverTimer);hover=false;});
 moth.addEventListener('focus',()=>{focus=true;});moth.addEventListener('blur',()=>{focus=false;});
 document.addEventListener('visibilitychange',()=>{last=0;});
 new ResizeObserver(()=>{measure();drawLegs(false);}).observe(scene);
@@ -1514,48 +1528,5 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 #lk-balanced-table .lk-work-menu .lk-nav-panel a:hover{opacity:.55}
 </style>
 <script>document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#lk-balanced-table nav details summary');if(!sm||!/^(About|Atlas)$/.test(sm.textContent.trim()))return;e.preventDefault();e.stopPropagation();var d=sm.parentElement;d.removeAttribute('open');if(window.lkShow)window.lkShow(sm.textContent.trim()==='Atlas'?'atlas':'about',true);},true);</script>
-<style id="lk-intro-css">
-#lk-intro{position:fixed;left:50%;bottom:clamp(14px,3vh,32px);z-index:60;width:min(760px,calc(100vw - 24px));transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);background:rgba(238,240,240,.86);-webkit-backdrop-filter:blur(22px) saturate(1.05);backdrop-filter:blur(22px) saturate(1.05);color:#151515;border:1px solid rgba(21,21,21,.1);border-radius:6px;padding:20px 24px 16px;font:400 15px/1.4 'Instrument Sans',Arial,Helvetica,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.12)}
-#lk-intro.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-#lk-intro .hd{display:grid;grid-template-columns:150px 1fr;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(21,21,21,.14)}
-#lk-intro .lb{color:#6b6b6b;font-size:15px;display:flex;align-items:flex-start;gap:10px}
-#lk-intro .lb img{width:34px;height:auto;margin-top:-6px}
-#lk-intro h2{margin:0;font-weight:400;font-size:clamp(20px,2.6vw,27px);line-height:1.12;letter-spacing:-.035em}
-#lk-intro ul{list-style:none;margin:0;padding:0}
-#lk-intro li{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:11px 0;border-bottom:1px solid rgba(21,21,21,.08)}
-#lk-intro li i{display:flex;align-items:center;gap:10px;font-style:normal;color:#151515;font-size:17px}
-#lk-intro li svg{width:24px;height:24px;flex:none;stroke:#151515;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-#lk-intro li span{color:#6b6b6b;font-size:15px}
-#lk-intro .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-#lk-intro button{font:inherit;font-size:16px;letter-spacing:-.02em;cursor:pointer;background:none;border:0;color:#151515;padding:2px 0;border-bottom:1px solid #151515}
-#lk-intro .at{color:#151515}
-#lk-intro .x{display:none}
-@media(max-width:700px){#lk-intro li:nth-child(n+3){display:none}#lk-intro{padding:14px 16px 10px;bottom:10px}#lk-intro .hd,#lk-intro li{grid-template-columns:1fr;gap:4px}#lk-intro .lb img{display:none}#lk-intro li{padding:9px 0}#lk-intro h2{font-size:20px}}
-@media(prefers-reduced-motion:reduce){#lk-intro{transition:opacity .2s}}
-</style>
-<div id="lk-intro" role="dialog" aria-label="How this table works">
-<div class="hd"><div class="lb">Boris</div><h2>I live on this table. It is a portfolio, seen from above.</h2></div>
-<ul>
-<li><i><svg viewBox="0 0 30 30"><path d="M4 15h22M8 11l-4 4 4 4M22 11l4 4-4 4"/></svg>Drag</i><span>The table is long. Pull it sideways to see the rest.</span></li>
-<li><i><svg viewBox="0 0 30 30"><path d="M12 14V7a2 2 0 014 0v7M16 12a2 2 0 014 0v3M20 14a2 2 0 014 0v4c0 5-3 8-8 8h-1c-3 0-5-2-7-5l-2-4a2 2 0 013-2l2 2"/></svg>Touch</i><span>Every print, card and object opens the work it belongs to.</span></li>
-<li><i><svg viewBox="0 0 30 30"><circle cx="13" cy="13" r="7.5"/><path d="M18.5 18.5L26 26"/></svg>Magnifier</i><span>It slides across the glass and shows what lies beneath.</span></li>
-<li><i><svg viewBox="0 0 30 30"><path d="M5 20c0-6 5-12 12-12 5 0 8 4 8 8 0 5-5 8-11 8-5 0-9-1-9-4z"/><path d="M12 13c2-1 4-1 6 0" opacity=".5"/></svg>Model</i><span>The stone in the middle opens. Turn it around.</span></li>
-</ul>
-<div class="ft"><button class="at" type="button">Atlas: the guide to this table</button><button class="ok" type="button">Close</button></div>
-</div>
-<script>
-(function(){
- var K='lk-intro-seen-v1',q=location.search;try{q+=' '+performance.getEntriesByType('navigation')[0].name;}catch(e){}
- var seen=false;try{seen=localStorage.getItem(K)==='1';}catch(e){}
- if(/[?&]intro=[0abc]/.test(q)||(seen&&!/[?&]intro=1/.test(q))||location.hash.length>2)return;
- var c=document.getElementById('lk-intro');if(!c)return;
- function close(){window.__lkIntroOpen=false;document.removeEventListener('pointerdown',away,true);c.classList.remove('on');try{localStorage.setItem(K,'1');}catch(e){}removeEventListener('keydown',key);}
- function key(e){if(e.key==='Escape')close();}
- function away(e){if(!c.contains(e.target)&&(e.target.closest('#lk-balanced-table')))close();}
- c.querySelector('.ok').onclick=close;
- c.querySelector('.at').onclick=function(){close();if(window.lkShow)window.lkShow('atlas',true);};
- addEventListener('keydown',key);
- addEventListener('load',function(){setTimeout(function(){window.__lkIntroOpen=true;document.addEventListener('pointerdown',away,true);c.classList.add('on');},1000);});
-})();
-</script>
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro-options.js?v=8"></script></body></html>
+
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=1"></script></body></html>
