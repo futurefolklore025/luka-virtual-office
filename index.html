@@ -1131,6 +1131,7 @@ let W=1,H=1,mw=1,mh=1,obstacles=[],hover=false,focus=false;
 let x=0,y=0,heading=-122*Math.PI/180,speed=0,phase=0,pause=.8,goal=null,age=0,last=0;
 let waypoints=[],patrol=1,freeing=false,still=0,leaving=null,cardBox=null,watchT=0;
 window.__lkCardGone=()=>{if(!cardBox)return;obstacles=obstacles.filter(o=>o!==cardBox);cardBox=null;};
+window.__lkMothSet=(u,v,a)=>{x=u*W;y=v*H;heading=a;speed=0;pause=.4;goal=null;waypoints=[];contacts.forEach(s=>{s.foot=null;});measure();drawLegs(false);};
 window.__lkCardOpen=c=>{const b=scene.getBoundingClientRect();cardBox={left:c.left-b.left,top:c.top-b.top,right:c.right-b.left,bottom:c.bottom-b.top+400};};
 let contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 function angle(){return heading+122*Math.PI/180;}
@@ -1550,4 +1551,4 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 </style>
 <script>document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#lk-balanced-table nav details summary');if(!sm||!/^(About|Atlas)$/.test(sm.textContent.trim()))return;e.preventDefault();e.stopPropagation();var d=sm.parentElement;d.removeAttribute('open');if(window.lkShow)window.lkShow(sm.textContent.trim()==='Atlas'?'atlas':'about',true);},true);</script>
 
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=10"></script></body></html>
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=11"></script><script src="pov/entry.js?v=1"></script></body></html>

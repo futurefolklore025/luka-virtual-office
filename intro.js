@@ -3,7 +3,7 @@
 (function(){
  var K='lk-intro-seen-v3',q=location.search,seen=false;try{q+=' '+performance.getEntriesByType('navigation')[0].name;}catch(e){}
  try{seen=localStorage.getItem(K)==='1';}catch(e){}
- if(/[?&]intro=0/.test(q)||(seen&&!/[?&]intro=[12abc]/.test(q))||location.hash.length>2)return;
+ if(/[?&](intro=0|pov\b)/.test(q)||(seen&&!/[?&]intro=[12abc]/.test(q))||location.hash.length>2)return;
  var st=document.createElement('style');st.textContent=`
  #lki{position:fixed;inset:0;z-index:60;pointer-events:none;font:400 13px/1.4 'Instrument Sans',Arial,sans-serif;color:#151515}
  #lki *{box-sizing:border-box}
