@@ -1131,8 +1131,7 @@ let W=1,H=1,mw=1,mh=1,obstacles=[],hover=false,focus=false;
 let x=0,y=0,heading=-122*Math.PI/180,speed=0,phase=0,pause=.8,goal=null,age=0,last=0;
 let waypoints=[],patrol=1,freeing=false,still=0,leaving=null,cardBox=null,watchT=0;
 window.__lkCardGone=()=>{if(!cardBox)return;obstacles=obstacles.filter(o=>o!==cardBox);cardBox=null;};
-window.__lkMothLeave=c=>{const b=scene.getBoundingClientRect(),k=mw*.42,p=nearestFree(0,{l:c.left-b.left-k,r:c.right-b.left+k,t:c.top-b.top-k,b:c.bottom-b.top+k,view:[-b.left+mw*.6,innerWidth-b.left-mw*.6,-b.top+80,innerHeight-b.top-60]});if(p){patrol=-1;leaving=p;cardBox={left:c.left-b.left,top:c.top-b.top,right:c.right-b.left,bottom:c.bottom-b.top+400};obstacles.push(cardBox);goal=p;waypoints=[];freeing=true;age=0;pause=0;}};
-window.__lkMothPlace=(cx,cy)=>{const b=scene.getBoundingClientRect(),nx=cx-b.left,ny=cy-b.top;if(Math.hypot(nx-x,ny-y)<.5)return;x=nx;y=ny;pause=.5;speed=0;measure();drawLegs(false);};
+window.__lkCardOpen=c=>{const b=scene.getBoundingClientRect();cardBox={left:c.left-b.left,top:c.top-b.top,right:c.right-b.left,bottom:c.bottom-b.top+400};};
 let contacts=legs.map(()=>({stance:false,foot:null,from:null,landing:null}));
 function angle(){return heading+122*Math.PI/180;}
 function localToWorld(p){const v=rotate((p[0]-.5)*mw,(p[1]-.5)*mh,angle());return {x:x+v.x,y:y+v.y};}
@@ -1551,4 +1550,4 @@ window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.
 </style>
 <script>document.addEventListener('click',function(e){var sm=e.target.closest&&e.target.closest('#lk-balanced-table nav details summary');if(!sm||!/^(About|Atlas)$/.test(sm.textContent.trim()))return;e.preventDefault();e.stopPropagation();var d=sm.parentElement;d.removeAttribute('open');if(window.lkShow)window.lkShow(sm.textContent.trim()==='Atlas'?'atlas':'about',true);},true);</script>
 
-<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=9"></script></body></html>
+<script>setTimeout(function(){var r=document.getElementById("lk-balanced-table");if(r)r.setAttribute("data-ready","1")},2500)</script><script src="intro.js?v=10"></script></body></html>
