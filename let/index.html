@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Luka Kedžo — the studio</title>
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<style>
+@font-face{font-family:'Instrument Sans';src:url('../ikea-stol/assets/fonts/InstrumentSans-Variable.ttf') format('truetype');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#16191b;color:#fff;font:15px/1.35 'Instrument Sans',Arial,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}
+#pogled{position:fixed;inset:0;touch-action:none;cursor:grab}#pogled:active{cursor:grabbing}
+canvas,video{position:absolute;inset:0;width:100%;height:100%;display:block}video{object-fit:cover;opacity:0;pointer-events:none}video.on{opacity:1}
+.t{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:48px;height:48px;margin:-24px 0 0 -24px;will-change:transform}
+.t i{display:block;border-radius:50%;transition:transform .25s}
+.t.rad i{width:11px;height:11px;background:#fff;box-shadow:0 0 0 1px #0005,0 1px 6px #0007}
+.t.put i{width:18px;height:18px;background:radial-gradient(circle,#ffe7c9 0 22%,#ffcf9c88 45%,#ffcf9c00 72%);width:44px;height:44px;animation:dah 3.2s ease-in-out infinite}
+.t.svj i{width:22px;height:22px;border:1.5px solid #fff;box-shadow:0 0 0 1px #0004,inset 0 0 0 1px #0003}
+.t.svj.off i{background:#fff3}
+.t.auto i{width:22px;height:22px;background:#f2511f;border:2px solid #fff}
+.t span{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;padding:5px 11px;border-radius:14px;background:#f3f4f4e6;color:#15181a;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+.t.ime span{opacity:1}.t:hover i{transform:scale(1.25)}:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+@keyframes dah{50%{transform:scale(1.22)}}
+.p{height:44px;padding:0 16px;white-space:nowrap;border-radius:22px;background:#f3f4f4e6;color:#15181a}
+#gore{position:fixed;left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:center;pointer-events:none}#gore>*{pointer-events:auto}
+#gdje{font-size:15px;text-shadow:0 1px 8px #000a}
+#dolje{position:fixed;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px;align-items:flex-end;pointer-events:none}#dolje>*{pointer-events:auto}
+#uputa{position:fixed;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 32px);margin:auto;padding:7px 14px;border-radius:16px;background:#15181ab8;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+#dolje.voz{justify-content:space-between}#gas{width:92px;height:92px;border-radius:50%;background:#f3f4f4e6;color:#15181a;touch-action:none;transition:transform .15s}#gas.on{transform:scale(.92);background:#f2511f;color:#fff}#nazad{width:60px;height:60px;border-radius:50%;background:#f3f4f4e6;color:#15181a;touch-action:none;font-size:14px}#nazad.on{background:#f2511f;color:#fff}
+#start{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#0b0d0e55}
+#karta{width:min(420px,100%);border-radius:18px;padding:24px;color:#15181a;background:rgba(240,242,242,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#karta h1{font-weight:500;font-size:34px;line-height:1.05;margin:0 0 6px;letter-spacing:-.02em}#karta p{margin:0 0 20px;font-size:17px}
+#karta button{display:flex;justify-content:space-between;width:100%;min-height:52px;align-items:center;border-top:1px solid #15181a40;text-align:left;font-size:17px}#karta small{font-size:14px;opacity:.65}
+#rad{position:fixed;inset:0;background:#e9eaea}#rad iframe{width:100%;height:100%;border:0}#rad .p{position:absolute;right:16px;bottom:max(18px,env(safe-area-inset-bottom));background:#15181a;color:#fff}
+#ucit{position:fixed;left:0;top:0;height:2px;background:#ffc995;width:0;transition:width .3s,opacity .5s}
+@media(prefers-reduced-motion:reduce){.t i{animation:none!important}}
+</style></head><body>
+<div id="pogled"><canvas id="c"></canvas><video id="v0" muted playsinline preload="auto"></video><video id="v1" muted playsinline preload="auto"></video><div id="tocke"></div></div>
+<div id="gore"><button class="p" id="van">Back to the table</button><span id="gdje"></span></div>
+<div id="uputa"></div>
+<div id="dolje"></div>
+<div id="start"><div id="karta"><h1>The studio</h1><p>You choose where to go.</p><button id="s1"><span>Fly with Boris</span><small>look, touch, pick a light</small></button><button id="s2"><span>Sit behind the car</span><small>hold to drive</small></button></div></div>
+<div id="rad" hidden><iframe title="Work"></iframe><button class="p">Close</button></div>
+<div id="ucit"></div>
+<script src="let.js?v=6"></script></body></html>
