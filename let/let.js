@@ -25,7 +25,7 @@ const oslobodi=()=>{const z=new Set([st,(st+1)%NS,(st+NS-1)%NS].flatMap(i=>['p'+
 const fov=()=>{const a=innerWidth/innerHeight,h=18/22,v=h*9/16;return a>16/9?[h,h/a]:[v*a,v]};
 const vel=()=>{c.width=Math.round(innerWidth*mj);c.height=Math.round(innerHeight*mj);g.viewport(0,0,c.width,c.height)};addEventListener('resize',vel);vel();
 // ---------- filmovi
-const blob={},film=n=>blob[n]||(blob[n]=fetch('m/'+n+'.mp4?v=1').then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{delete blob[n];throw e})),V=[$('v0'),$('v1')];let vi=0;
+const blob={},film=n=>blob[n]||(blob[n]=fetch('m/'+n+'.mp4?v=3').then(r=>{if(!r.ok)throw r.status;return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{delete blob[n];throw e})),V=[$('v0'),$('v1')];let vi=0;
 const cekaj=(v,d)=>new Promise(ok=>{if(d())return ok();const f=()=>{if(d()){for(const e of['loadeddata','canplay','seeked','timeupdate'])v.removeEventListener(e,f);ok()}};for(const e of['loadeddata','canplay','seeked','timeupdate'])v.addEventListener(e,f)});
 async function spremi(n,t=0){const v=V[vi^=1];v.src=await film(n);v.load();await cekaj(v,()=>v.readyState>=2);if(t){v.currentTime=t;await cekaj(v,()=>!v.seeking)}return v}
 const prvi=v=>new Promise(ok=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(ok):v.addEventListener('timeupdate',ok,{once:true}));
