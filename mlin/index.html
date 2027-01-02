@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Luka Kedžo — a game with Boris</title>
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:'Instrument Sans';src:url('../ikea-stol/assets/fonts/InstrumentSans-Variable.ttf') format('truetype');font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:#8d6a4b;color:#15181a;font:16px/1.35 'Instrument Sans',Arial,sans-serif;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}[hidden]{display:none!important}
+#okvir{position:fixed;inset:0;overflow:hidden}#scena{position:absolute;left:0;top:0;touch-action:none}#scena>img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.polje{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.polje i{position:absolute;left:50%;top:50%;width:26%;height:26%;border-radius:50%;transform:translate(-50%,-50%) scale(0);background:#15181a;transition:transform .2s}
+.bira .polje.slobodno{pointer-events:auto;cursor:pointer}.bira .polje.slobodno i{transform:translate(-50%,-50%) scale(1)}.polje.cilj i{transform:translate(-50%,-50%) scale(1.9)!important}
+.kamen{position:absolute;left:0;top:0;border-radius:50%;display:block;will-change:transform}
+.kamen i,.kamen img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none}
+.kamen i{background:#1b140c;opacity:.42;filter:blur(3px);transform:translate(-10%,14%);transition:transform .2s,opacity .2s}
+.kamen img{transition:transform .2s}.kamen.dignut img{transform:translateY(-7%) scale(1.13)}.kamen.dignut i{transform:translate(-22%,32%) scale(1.06);opacity:.28}
+.kamen.moj{cursor:grab}.kamen.moj::after{content:"";position:absolute;inset:-55%;border-radius:50%}.kamen.pobjeda img{outline:2px solid #f2511f;outline-offset:3px}
+#boris{position:absolute;left:0;top:0;will-change:transform;pointer-events:none}#boris>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+#boris .sj{filter:brightness(0) blur(3px);opacity:.3}#boris img{will-change:transform}
+#dodir{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%}
+#rijec{position:fixed;left:16px;right:16px;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 58px);margin:auto;width:max-content;max-width:min(360px,calc(100% - 32px));padding:11px 16px;text-wrap:balance;border-radius:3px;background:rgba(246,246,244,.97);box-shadow:0 14px 34px -14px rgba(20,24,28,.55);font-size:17px;transition:opacity .25s,transform .25s;pointer-events:none}
+#rijec.tiho{opacity:0;transform:translateY(6px)}
+.p{height:44px;padding:0 16px;border-radius:22px;background:#f3f4f4f0;white-space:nowrap}
+#dolje{position:fixed;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;pointer-events:none}#dolje>*{pointer-events:auto}
+#red{pointer-events:none!important;padding:5px 12px;border-radius:14px;background:#15181ac9;color:#fff;font-size:14px}
+:focus-visible{outline:2px solid #f2511f;outline-offset:3px}
+#red:empty{display:none}#red{white-space:nowrap}@media(max-width:430px){.p{padding:0 12px;font-size:15px}#red{font-size:13px;padding:5px 9px}}@media(max-width:374px){#dolje{left:10px;right:10px}.p{padding:0 10px;font-size:14px}}@media(orientation:landscape) and (max-height:520px){#rijec{margin:0;right:auto;left:max(16px,env(safe-area-inset-left));max-width:230px;font-size:15px}}
+</style></head><body>
+<div id="okvir"><main id="scena" aria-label="Nine men's morris board"><img src="m/podloga.webp" alt="Low table with a game board, seen from above"></main></div>
+<div id="rijec" class="tiho" role="status" aria-live="polite"></div>
+<div id="dolje"><a class="p" href="../portfolio/?p=2" style="display:flex;align-items:center;color:inherit;text-decoration:none">Back to the table</a><span id="red"></span><button class="p" id="nova">Start again</button></div>
+<script src="misli.js?v=1"></script><script src="mlin.js?v=3"></script></body></html>
